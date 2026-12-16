@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zosha Apps: małe aplikacje na codzienne sprawy</title>
+<meta name="description" content="Aplikacje Zosi: Wishstep do celów na 2027, Czaromarownik z ludową mądrością na każdy dzień, HOME CLEAN HOME do porządku w domu i kalendarze adwentowe. Działają w przeglądarce, instalują się na telefonie.">
+<meta property="og:title" content="Zosha Apps: małe aplikacje na codzienne sprawy">
+<meta property="og:description" content="Cele, dom, kalendarz z ziołami i Księżycem, adwent. Otwierasz w przeglądarce, dodajesz do ekranu telefonu.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zofiarende.github.io/apps/og.jpg">
+<meta name="theme-color" content="#1f2b45">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#fbfbf8;      /* biel ściany */
+  --navy:#1f2b45;      /* granat mat */
+  --ink:#27324a;
+  --olive:#6b7341;     /* oliwka */
+  --olive-soft:#e8ead9;
+  --shelf:#d9d2bf;     /* jasne drewno półki */
+  --muted:#667085;
+  --display:"Gloock", Georgia, serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.5rem}
+
+/* nagłówek */
+.top{padding:1.5rem 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.brand{font-family:var(--display);font-size:1.35rem;color:var(--navy);text-decoration:none;letter-spacing:.01em}
+.top a.jump{font-size:.95rem;color:var(--olive);text-decoration:underline;text-underline-offset:.25em}
+
+/* hero: półka z ikonami */
+.hero{padding:3.5rem 0 0}
+h1{font-family:var(--display);font-weight:400;color:var(--navy);font-size:clamp(2.3rem,6.2vw,4.1rem);line-height:1.04;margin:0;max-width:14ch;letter-spacing:-.01em}
+.lede{max-width:34rem;margin:1.4rem 0 0;font-size:1.15rem;color:var(--ink)}
+.shelf{margin:3rem 0 0;position:relative;padding:0 .25rem}
+.shelf ul{list-style:none;margin:0;padding:0 .5rem;display:flex;gap:clamp(.9rem,3.2vw,2rem);align-items:flex-end}
+.shelf li{flex:0 1 7.5rem}
+.shelf a{display:block;border-radius:22.5%;outline-offset:6px}
+.shelf img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:22.5%;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 18px -12px rgba(31,43,69,.55);transition:transform .18s ease}
+.shelf a:hover img,.shelf a:focus-visible img{transform:translateY(-6px)}
+.shelf li:nth-child(2) img{transform:rotate(-2.5deg)}
+.shelf li:nth-child(2) a:hover img,.shelf li:nth-child(2) a:focus-visible img{transform:translateY(-6px) rotate(-2.5deg)}
+.plank{height:14px;margin-top:10px;background:linear-gradient(#e3dccb,#cfc7b1);border-radius:3px;box-shadow:0 10px 16px -10px rgba(31,43,69,.45)}
+
+/* lista aplikacji */
+section{padding:4.5rem 0 0}
+h2{font-family:var(--display);font-weight:400;color:var(--navy);font-size:clamp(1.6rem,3.4vw,2.1rem);line-height:1.15;margin:0 0 .4rem}
+.sub{margin:0 0 1.5rem;color:var(--muted);max-width:36rem}
+.app{display:grid;grid-template-columns:5.5rem 1fr auto;gap:1.5rem;align-items:center;padding:1.75rem 0;border-top:1px solid #e4e1d6}
+.app:last-of-type{border-bottom:1px solid #e4e1d6}
+.app img{width:5.5rem;height:5.5rem;border-radius:22.5%;display:block;box-shadow:0 8px 14px -10px rgba(31,43,69,.5)}
+.app h3{font-family:var(--display);font-weight:400;font-size:1.5rem;color:var(--navy);margin:0 0 .25rem;line-height:1.15}
+.app p{margin:0;max-width:34rem}
+.app .note{margin-top:.45rem;font-size:.95rem;color:var(--olive);font-weight:500}
+.btn{display:inline-block;white-space:nowrap;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:1rem;padding:.8rem 1.35rem;border-radius:999px;transition:background .15s ease}
+.btn:hover{background:#2c3c61}
+.btn:focus-visible,.shelf a:focus-visible,.top a:focus-visible{outline:3px solid var(--olive)}
+.btn.quiet{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.quiet:hover{background:var(--olive-soft)}
+.later{color:var(--muted);font-size:.95rem;white-space:nowrap}
+.placeholder{width:5.5rem;height:5.5rem;border-radius:22.5%;background:var(--olive-soft);display:grid;place-items:center;font-family:var(--display);font-size:2rem;color:var(--olive)}
+
+/* instalacja */
+.install{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:1.5rem}
+.install h3{font-size:1.05rem;font-weight:600;margin:0 0 .5rem;color:var(--navy)}
+.install ol{margin:0;padding-left:1.2rem}
+.install li{margin:.3rem 0}
+
+footer{margin-top:5rem;padding:2rem 0 3rem;border-top:1px solid #e4e1d6;color:var(--muted);font-size:.95rem}
+footer p{margin:.2rem 0}
+
+@media (max-width:640px){
+  .hero{padding-top:2.5rem}
+  .app{grid-template-columns:4.25rem 1fr;gap:1rem 1.1rem;align-items:start}
+  .app img,.placeholder{width:4.25rem;height:4.25rem}
+  .app .action{grid-column:2}
+  .install{grid-template-columns:1fr;gap:1.5rem}
+  .shelf ul{padding:0 .25rem}
+}
+@media (prefers-reduced-motion:reduce){.shelf img,.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./">Zosha Apps</a>
+    <a class="jump" href="#telefon">Jak dodać do telefonu</a>
+  </header>
+
+  <div class="hero">
+    <h1>Małe aplikacje na codzienne sprawy</h1>
+    <p class="lede">Cele na nowy rok, porządek w domu, kartka z kalendarza z ziołami i Księżycem. Każda aplikacja otwiera się w przeglądarce i daje się dodać do ekranu telefonu, bez sklepu i bez zakładania konta na start.</p>
+
+    <div class="shelf" aria-label="Aplikacje">
+      <ul>
+        <li><a href="https://wishstep.app/" title="Wishstep"><img src="wish.png" alt="Wishstep" width="256" height="256"></a></li>
+        <li><a href="https://czaromarownik.netlify.app/" title="Czaromarownik"><img src="czaro.png" alt="Czaromarownik" width="256" height="256"></a></li>
+        <li><a href="https://dom-na-blysk-app.netlify.app/" title="HOME CLEAN HOME"><img src="home.png" alt="HOME CLEAN HOME" width="256" height="256"></a></li>
+        <li><a href="https://draupadi-adwent.netlify.app/" title="Adwent na macie"><img src="adwent.png" alt="Adwent na macie" width="256" height="256"></a></li>
+      </ul>
+      <div class="plank"></div>
+    </div>
+  </div>
+
+  <section id="aplikacje">
+    <h2>Na co dzień</h2>
+    <p class="sub">Trzy aplikacje, z których można korzystać od razu.</p>
+
+    <article class="app">
+      <img src="wish.png" alt="" width="256" height="256" loading="lazy">
+      <div>
+        <h3>Wishstep</h3>
+        <p>Planujesz rok 2027 w siedmiu krokach, a potem robisz jeden mały krok dziennie. W środku cele, seria dni, zeszyt afirmacji i medytacje.</p>
+        <p class="note">7 dni za darmo</p>
+      </div>
+      <div class="action"><a class="btn" href="https://wishstep.app/">Otwórz Wishstep</a></div>
+    </article>
+
+    <article class="app">
+      <img src="czaro.png" alt="" width="256" height="256" loading="lazy">
+      <div>
+        <h3>Czaromarownik</h3>
+        <p>Kalendarz zdzierak na telefon. Codziennie jedna kartka: zioła, rytuały, dawne przesądy i to, co robi Księżyc.</p>
+        <p class="note">Kalendarz Jagi na 2027</p>
+      </div>
+      <div class="action"><a class="btn" href="https://czaromarownik.netlify.app/">Otwórz kalendarz</a></div>
+    </article>
+
+    <article class="app">
+      <img src="home.png" alt="" width="256" height="256" loading="lazy">
+      <div>
+        <h3>HOME CLEAN HOME</h3>
+        <p>Plan sprzątania ułożony pod Twój dom i domowników. Codziennie trochę, bez wielkich porządków. Działa po polsku, angielsku, niemiecku i ukraińsku.</p>
+        <p class="note">Wersja testowa, zapraszam do sprawdzenia</p>
+      </div>
+      <div class="action"><a class="btn" href="https://dom-na-blysk-app.netlify.app/">Otwórz plan domu</a></div>
+    </article>
+  </section>
+
+  <section>
+    <h2>Na grudzień</h2>
+    <p class="sub">Kalendarze adwentowe wracają co roku pod koniec listopada.</p>
+
+    <article class="app">
+      <img src="adwent.png" alt="" width="256" height="256" loading="lazy">
+      <div>
+        <h3>Adwent na macie</h3>
+        <p>Kalendarz adwentowy studia jogi Draupadi. Każdego dnia jedno okienko: asana, mudra albo oddech.</p>
+        <p class="note">Trwa do 24 grudnia</p>
+      </div>
+      <div class="action"><a class="btn quiet" href="https://draupadi-adwent.netlify.app/">Otwórz okienko</a></div>
+    </article>
+
+    <article class="app">
+      <div class="placeholder" aria-hidden="true">2</div>
+      <div>
+        <h3>Kalendarz we dwoje</h3>
+        <p>Adwent dla par. Codziennie krótkie zadanie do zrobienia razem, także na odległość.</p>
+      </div>
+      <div class="action"><span class="later">Wróci w listopadzie 2027</span></div>
+    </article>
+  </section>
+
+  <section id="telefon">
+    <h2>Jak dodać aplikację do telefonu</h2>
+    <p class="sub">Po dodaniu ma własną ikonę i otwiera się jak zwykła aplikacja.</p>
+    <div class="install">
+      <div>
+        <h3>iPhone, przeglądarka Safari</h3>
+        <ol>
+          <li>Otwórz aplikację przyciskiem z tej strony.</li>
+          <li>Dotknij ikony udostępniania na pasku przeglądarki.</li>
+          <li>Wybierz „Do ekranu początkowego” i potwierdź.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Android, przeglądarka Chrome</h3>
+        <ol>
+          <li>Otwórz aplikację przyciskiem z tej strony.</li>
+          <li>Dotknij menu z trzema kropkami.</li>
+          <li>Wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Aplikacje projektuje i rozwija Zosia Rende.</p>
+    <p>Pytania i uwagi: <a href="mailto:hello@wishstep.app">hello@wishstep.app</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
