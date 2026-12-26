@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=115afee4-23c8-4fc7-9856-503a80e31804
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dom na błysk</title><meta name="claude:search" content="Rodzinna aplikacja do codziennego utrzymania porządku w domu. Domownicy odhaczają krótkie zadania przypisane do dni tygodnia, widzą plan tygodnia, zadania sezonowe i zasady przeciw zagracaniu. Wygląda jak kolorowa tablica z domkiem, w którym zapalają się okna, z awatarami i serią dni.">
+<meta name="theme-color" content="#0f5a40"><link rel="icon" href="icon.png?v=5"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dom na błysk">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE wesoły, rodzinny, motywujący — jak naklejki na lodówce
+IDEA świąteczna karta zadań z naklejkami: każde odhaczenie zapala okno w domku
+PICTURE rysunkowy domek w śniegu, okna zapalają się z postępem; trzy postacie-awatary
+COLOUR zieleń choinki (dominanta), śnieżna biel, czerwień jarzębiny, złote gwiazdki
+TYPE Baloo 2 do tytułów, Nunito do treści; LAYOUT jedna kolumna jak na telefonie, do 760px */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8f5,#0b1f18);--card:light-dark(#fff,#123328);--ink:light-dark(#10241c,#eef6f1);--soft:light-dark(#5d7368,#a9c2b6);--pine:#0f5a40;--pine2:#0a3f2d;--red:#e0393e;--gold:#f6b730;--line:light-dark(#dce8e1,#22473a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(180deg,#0a3f2d,#0f5a40 70%,#13704f);color:#fff;padding:18px 0 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(34px,7vw,50px);font-weight:800}.hero p{margin:6px 0 0;opacity:.92;max-width:34em}
+.scene{display:block;width:100%;height:auto;margin-top:8px}
+.bar{height:16px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd76a);border-radius:99px;transition:width .6s}
+.big{font:800 22px "Baloo 2",sans-serif}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:-34px 0 0;position:relative}
+.pc{background:var(--card);border-radius:20px;padding:10px 8px 12px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.12);border:3px solid transparent;color:var(--ink)}
+.pc.me{border-color:var(--gold)}.pc svg{width:64px;height:64px}.pc b{display:block;font:800 18px "Baloo 2",sans-serif}
+.pc small{display:block;color:var(--soft);font-size:13px}.pc .ttl{display:block;font-size:12px;font-weight:800;font-style:italic;color:var(--c,#555);margin:-2px 0 4px;line-height:1.2}.sect .ttl{font-size:13px;font-style:italic;font-weight:700;color:var(--soft)}.mini{height:8px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.mini i{display:block;height:100%;background:var(--red)}
+.lvl{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;color:var(--pine);background:light-dark(#e6f3ec,#1b4637);padding:2px 9px;border-radius:99px}:root[data-theme=dark] .lvl,.lvl{color:light-dark(#0f5a40,#9fe0c1)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 15px;font-weight:800;min-height:44px}
+.tab.on{background:var(--pine);border-color:var(--pine);color:#fff}
+.sect{margin:18px 0 6px;display:flex;align-items:center;gap:10px}.sect svg{width:40px;height:40px;flex:none}.sect h2{font-size:26px}.sect span{color:var(--soft);font-size:14px;margin-left:auto;white-space:nowrap}
+.task{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin:8px 0;width:100%;text-align:left;color:var(--ink);transition:transform .15s}
+.task:active{transform:scale(.98)}.task .t{font-weight:800;font-size:14px;color:var(--soft);white-space:nowrap;width:48px;flex:none}
+.task .x{flex:1}.task .x em{display:block;font-style:normal;font-size:13px;color:var(--soft)}
+.chk{width:38px;height:38px;flex:none;border-radius:12px;border:3px solid var(--line);display:grid;place-items:center;background:var(--bg)}
+.task.done{background:light-dark(#eaf7ef,#16402f);border-color:light-dark(#b9e3c9,#2c6b52)}.task.done .x>span{text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
+.task.done .chk{background:var(--pine);border-color:var(--pine)}.chk svg{width:24px;height:24px;opacity:0}.task.done .chk svg{opacity:1}
+.pts{font:800 13px "Baloo 2",sans-serif;color:#9a6a00;background:#fff1cc;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.rew{display:flex;gap:8px;align-items:center;background:var(--card);border:2px dashed var(--gold);border-radius:16px;padding:8px 12px;margin:6px 0 4px}.rew b{white-space:nowrap}
+.rew input{flex:1;border:0;background:transparent;color:var(--ink);font:16px Nunito,sans-serif;min-height:40px}
+.foot{color:var(--soft);font-size:13px;text-align:center;padding:24px 0 40px}
+.who{position:fixed;inset:0;background:rgba(6,30,22,.82);display:grid;place-items:center;z-index:9;padding:16px}
+.who .box{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;max-width:420px;width:100%;text-align:center}.who h3{font-size:28px}
+.who .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.who button{background:var(--bg);border:3px solid var(--line);border-radius:18px;padding:10px 4px;color:var(--ink);font-weight:800}.who button svg{width:60px;height:60px;display:block;margin:0 auto 4px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--red);color:#fff;font:800 18px "Baloo 2",sans-serif;padding:12px 20px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .35s;z-index:8;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}.toast.up{transform:translate(-50%,0)}
+.run{position:fixed;bottom:4px;left:-130px;width:96px;z-index:6;pointer-events:none;animation:dash var(--d,7s) linear forwards}.run.rev{left:auto;right:-130px;animation-name:dashr}.run.rev .fl{transform:scaleX(-1)}
+@keyframes dash{to{transform:translateX(calc(100vw + 260px))}}@keyframes dashr{to{transform:translateX(calc(-100vw - 260px))}}
+.run svg{display:block;animation:bob .32s ease-in-out infinite alternate;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}@keyframes bob{to{transform:translateY(-7px) rotate(-3deg)}}
+.la,.lb{transform-box:fill-box;transform-origin:50% 0;animation:leg .28s linear infinite alternate}.lb{animation-direction:alternate-reverse}@keyframes leg{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
+.say{position:absolute;bottom:94px;left:4px;background:#fff;color:#10241c;font:800 13px Nunito,sans-serif;padding:4px 10px;border-radius:12px 12px 12px 2px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.gl{transform-box:fill-box;transform-origin:center;animation:gl 1.7s ease-in-out infinite}@keyframes gl{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}.wh{transform-box:fill-box;transform-origin:center;animation:wh .4s linear infinite}@keyframes wh{to{transform:rotate(360deg)}}
+.tw{animation:tw 1.8s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1}}
+.smoke circle{animation:smk 3s ease-out infinite}@keyframes smk{from{transform:translate(0,8px)}to{transform:translate(8px,-14px);opacity:0}}
+.hero{background:linear-gradient(180deg,#06283a 0,#0a3f2d 45%,#0f5a40 100%)}
+.pc{transition:transform .2s}.pc:active{transform:scale(.96)}.pc svg{filter:drop-shadow(0 3px 3px rgba(0,0,0,.15))}
+.task{box-shadow:0 2px 0 var(--line)}.task.done .chk{animation:pop .35s}@keyframes pop{50%{transform:scale(1.3) rotate(-8deg)}}
+.hero{background:linear-gradient(180deg,#06162e,#0a2c44);padding-bottom:26px}.scene{border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.4);margin-top:14px}
+.flk circle{animation:flk 10s linear infinite}@keyframes flk{from{transform:translate(0,-8px)}to{transform:translate(14px,262px)}}
+.people{margin-top:-38px}.pc{border-radius:24px;box-shadow:0 10px 24px rgba(8,30,50,.16);padding:12px 8px 14px}.pc.me{box-shadow:0 0 0 3px var(--gold),0 10px 24px rgba(8,30,50,.2);border-color:transparent}
+.ring{display:inline-grid;padding:4px;border-radius:50%;background:conic-gradient(var(--c) var(--p),var(--line) 0)}.ring svg,.pc .ring svg{width:74px;height:74px;display:block;filter:none}
+.sect svg{width:46px;height:46px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}.who button svg{width:72px;height:72px}
+.task{border-radius:20px;border-width:1.5px;box-shadow:0 3px 10px rgba(8,30,50,.06)}
+.chk{border-radius:50%;border:0;position:relative;background:radial-gradient(circle at 35% 30%,light-dark(#fff,#3a5a4d),light-dark(#dfe9e4,#1c3a2f));box-shadow:inset 0 -2px 4px rgba(0,0,0,.12),0 0 0 2px var(--line)}
+.chk::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:7px;margin-left:-5px;border-radius:2px 2px 0 0;background:var(--gold)}
+.task.done .chk{background:radial-gradient(circle at 35% 30%,#ff9a9a,#d7333a 55%,#9c1c23);box-shadow:inset 0 -2px 5px rgba(0,0,0,.25),0 0 0 2px #b8252c,0 3px 8px rgba(215,51,58,.4)}
+.pts{background:linear-gradient(180deg,#fff4d1,#ffe29a);box-shadow:inset 0 -1px 0 rgba(154,106,0,.2)}
+@media(max-width:420px){.ring svg,.pc .ring svg{width:60px;height:60px}}
+@media(max-width:420px){.task .t{width:42px;font-size:13px}.pc svg{width:52px;height:52px}.sect h2{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.toast:empty{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bab{border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:99px;padding:7px 14px;font-weight:800}
+.bab.on{background:#a55fd6;border-color:#d7b6f2}
+.sum{display:flex;justify-content:space-between;margin-top:6px;gap:8px;flex-wrap:wrap}
+.lab{margin:14px 0 4px;color:var(--soft);font-weight:700}
+.note,.rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.rule p{margin:4px 0 0;color:var(--soft)}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.week{display:grid;gap:10px;margin-top:10px}.wd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}.wd.now{border:3px solid var(--gold)}
+.wd h3{font-size:20px}.wd small{font:600 14px Nunito,sans-serif;color:var(--soft)}.wl{margin-top:6px}.wl span{color:var(--soft);font-size:14px}
+.wl ul{margin:2px 0 0;padding-left:18px}.wl li.ok{text-decoration:line-through;opacity:.6}.wl li.mut{color:var(--soft);list-style:none;margin-left:-18px}
+.year{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.ym{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-size:14px}.ym.now{border:3px solid var(--gold)}.ym span{display:block;color:var(--soft)}
+input[type=date]{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.pick{position:fixed;inset:0;background:rgba(5,25,18,.72);display:grid;place-items:center;z-index:9;padding:16px}.pick>div{background:var(--card);border-radius:24px;padding:20px;max-width:420px;text-align:center}
+.pick .row{justify-content:center}.pick button{background:none;border:2px solid var(--line);border-radius:18px;padding:8px;color:var(--ink)}.pick button svg{width:70px;height:70px;display:block}
+.prev{background:#f6b730;color:#10241c;border-radius:12px;padding:6px 12px;font-weight:700;font-size:14px}
+.vac{display:inline-block;margin:-4px 0 10px 56px;background:var(--pine);color:#fff;border-radius:99px;padding:8px 16px;font-weight:800;text-decoration:none}
+.task.kara{border:2px dashed var(--red)}.task.kara .t{color:var(--red)}.task.nagr{border:2px solid var(--gold);background:light-dark(#fff8e4,#2a2610)}.task.nagr .t{color:#b37b00}
+.pts:empty{display:none}
+.addx{width:100%;margin:12px 0 4px;padding:12px;border-radius:16px;border:2px dashed var(--pine);background:transparent;color:var(--ink);font-weight:800}
+.form input[type=text],.form #exn{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.opt{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-weight:700}
+.task.prosba{border:2px solid #ff8fb3;background:light-dark(#fff0f5,#2c1620)}.task.prosba .t{color:#d4467a}
+.del{background:none;border:0;color:var(--soft);font-size:13px;margin:-6px 0 8px 56px;text-decoration:underline}
+.bab.sel.on{background:#e0457b;border-color:#ffb3cf}
+.selin{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#ffe3ee,#fff3d6);color:#3a1424;border-radius:20px;padding:10px 14px;margin-top:12px}
+.selin svg{width:72px;height:72px;flex:none;animation:bob 2.4s ease-in-out infinite}.selin b{display:block;font:800 20px "Baloo 2",sans-serif}.selin span{font-size:15px}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}@media (prefers-reduced-motion:reduce){.selin svg{animation:none}}
+.sw{display:flex;align-items:center;gap:10px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:8px 12px;text-align:left;font-weight:800}
+.sw span{display:flex;flex-direction:column;line-height:1.2}.sw small{font-weight:600;font-size:13px;opacity:.85}
+.sw i{flex:none;width:46px;height:26px;border-radius:99px;background:rgba(255,255,255,.3);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on i{background:#2fae7a}.sw.on i::after{left:23px}.sw.on{border-color:#7fe0b4;background:rgba(47,174,122,.18)}
+.sw.sel.on i{background:#e0457b}.sw.sel.on{border-color:#ffb3cf;background:rgba(224,69,123,.18)}
+.selin.off{background:linear-gradient(90deg,#e8eefc,#f3e8fb);padding:6px 12px}.selin.off svg{width:44px;height:44px;opacity:.75;animation:none}.selin.off b{font-size:17px}.selin.off span{font-size:14px}
+.streak{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#fff3dd,#ffe1c4);color:#3b1d00;border-radius:20px;padding:12px 14px;margin:8px 0 10px}
+.streak .flame{display:flex;flex-direction:column;align-items:center;min-width:76px;filter:grayscale(.85);opacity:.75}.streak.lit .flame{filter:none;opacity:1}
+.flame span{font-size:40px;line-height:1}.flame b{font:800 34px/1 "Baloo 2",sans-serif;color:#ff7a00}.flame small{font-size:12px;font-weight:700}
+.sinfo{flex:1;display:flex;flex-direction:column;gap:6px}.ice{display:flex;align-items:center;gap:4px}.ice span{font-size:20px;filter:grayscale(1);opacity:.35}.ice span.on{filter:none;opacity:1}.ice small{margin-left:6px;font-weight:700;font-size:13px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.sd{display:flex;flex-direction:column;align-items:center;font-size:11px}.sd b{font-weight:700;opacity:.7}.sd i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:15px}
+.sd.done i{background:#ffd9a8}.sd.ice i{background:#d7ecff}.sd.lost i{background:#ffd0d0;color:#c0392b;font-weight:800}.sd.now i{outline:2px solid #ff7a00}.sd.fut i{background:rgba(255,255,255,.5)}
+.hint{font-size:12.5px;opacity:.85}
+.rep{background:#fff0f0;border:2px solid #e57373;color:#4a1010;border-radius:16px;padding:10px 12px;margin:0 0 10px;display:flex;flex-direction:column;gap:6px}.rep span{font-size:14px}.rep.wait{background:#fffbe6;border-color:#f6b730;color:#3b2a00}
+</style></head><body><div id="root"></div>
+<script>
+{
+const P={zosia:{n:"Zosia",c:"#e0393e",t:"Frau General Armii Mikołajowej"},kuba:{n:"Kuba",c:"#2b7de9",t:"Porządkowy Bebok"},babcia:{n:"Babcia",c:"#a55fd6",t:"Honorowy Bebok Senior"}};
+const rnd=i=>((Math.sin(i*127.1+3.3)*43758.5453)%1+1)%1;
+const grad=(id,a,b,t)=>t?`<radialGradient id="${id}" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`:`<linearGradient id="${id}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const medal=(k,defs,body)=>`<svg viewBox="0 0 100 100"><defs>${defs}<clipPath id="${k}k"><circle cx="50" cy="50" r="47"/></clipPath></defs><circle cx="50" cy="50" r="47" fill="url(#${k}b)"/><g clip-path="url(#${k}k)"><g fill="#fff" opacity=".6"><circle cx="15" cy="28" r="1.4"/><circle cx="87" cy="60" r="1.6"/><circle cx="17" cy="68" r="1.1"/><circle cx="82" cy="18" r="1.2"/></g><g transform="translate(50 60) scale(1.1) translate(-50 -60)">${body}</g></g><circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-width="3"/></svg>`;
+/* oko: kolorowa tęczówka, źrenica, dwa błyski; lash=1 dodaje rzęsy */
+const eye=(x,y,c,lash)=>`<ellipse cx="${x}" cy="${y}" rx="3.6" ry="4.1" fill="#fff"/><ellipse cx="${x}" cy="${y+.3}" rx="3" ry="3.5" fill="${c}"/><circle cx="${x}" cy="${y+.5}" r="1.7" fill="#1d140f"/><circle cx="${x+1.1}" cy="${y-1}" r="1.1" fill="#fff"/><circle cx="${x-1}" cy="${y+1.6}" r=".45" fill="#fff" opacity=".8"/><path d="M${x-3.9} ${y-.6}q3.9-5.2 7.8 0" stroke="#2a1b14" stroke-width="${lash?1.6:1.2}" fill="none" stroke-linecap="round"/>${lash?`<path d="M${x+(x<50?-3.7:3.7)} ${y-.9}l${x<50?-1.6:1.6}-1.3" stroke="#2a1b14" stroke-width="1.2" stroke-linecap="round"/>`:''}`;
+const face=(k,shade)=>`<ellipse cx="32.3" cy="54" rx="3" ry="4.3" fill="${shade}"/><ellipse cx="67.7" cy="54" rx="3" ry="4.3" fill="${shade}"/><path d="M44 65h12v15q-6 5-12 0z" fill="${shade}"/><path d="M33 51c0-13 7.5-22 17-22s17 9 17 22c0 13-7.5 22.5-17 22.5S33 64 33 51z" fill="url(#${k}s)"/>`;
+const blush=(y)=>`<ellipse cx="38.5" cy="${y}" rx="3.6" ry="2.1" fill="#ff8a8a" opacity=".32"/><ellipse cx="61.5" cy="${y}" rx="3.6" ry="2.1" fill="#ff8a8a" opacity=".32"/>`;
+const nose=`<path d="M49 59.3q1 1.4 2.6.7" stroke="#c98d6c" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+/* warkocz: łańcuszek ogniw od (x0,y0) do (x1,y1) */
+const braid=(x0,y0,x1,y1,n)=>{let s='';for(let i=0;i<n;i++){const t=i/(n-1),x=x0+(x1-x0)*t,y=y0+(y1-y0)*t;s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.3" ry="2.9" transform="rotate(${i%2?28:-28} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#kh)" stroke="#b5892f" stroke-width=".6"/>`}return s+`<rect x="${(x1-1.8).toFixed(1)}" y="${(y1+2).toFixed(1)}" width="3.6" height="2" rx="1" fill="#1c1d22"/><path d="M${x1-1} ${y1+4}l-.6 3M${x1+1} ${y1+4}l.6 3" stroke="#e2bd62" stroke-width="1.3" stroke-linecap="round"/>`};
+const AV={
+zosia:medal('z',grad('zb','#fff1ec','#f4a7a0',1)+grad('zs','#fff3ea','#f2c6aa',1)+grad('zh','#fbe8a8','#cf9d44')+grad('zc','#f45f66','#b3202a')+grad('zw','#34b07e','#12624a'),
+`<path d="M27 52c-3-18 7-29 23-29s26 11 23 29c1 17 3 30 6 52H21c3-22 5-35 6-52z" fill="url(#zh)"/>
+<path d="M12 104c2-16 15-23 38-23s36 7 38 23z" fill="url(#zw)"/><path d="M40 81q10 7 20 0l1.5 4q-11.5 8-23 0z" fill="#f4f1ea"/>
+${face('z','#ecb595')}
+<path d="M33 49c-3 12-3 25 1 35-6-7-9-20-7-33zM67 49c3 12 3 25-1 35 6-7 9-20 7-33z" fill="url(#zh)"/>
+<path d="M32.5 50c0-14 8-22 18.5-22 9 0 15.5 6 17 15-7-1.5-13-5.5-17-11-3 8-10 14-18.5 18z" fill="url(#zh)"/>
+<path d="M38 38q6-6 13-6M57 34q5 2 7 6" stroke="#fff5d2" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+${eye(42,53.5,'#3f8a66',1)}${eye(58,53.5,'#3f8a66',1)}
+<path d="M37.5 46.8q4.5-2 8.5-.4M54 46.4q4-1.6 8.5.4" stroke="#b88a3e" stroke-width="1.5" fill="none" stroke-linecap="round"/>${nose}${blush(61)}
+<path d="M44.5 63.6q5.5 5.6 11 0q-5.5 1.6-11 0z" fill="#c4474a"/><path d="M46 64.3q4 1 8 0" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+`),
+kuba:medal('k',grad('kb','#e8f3ff','#80b5f2',1)+grad('ks','#ffece0','#efbf9c',1)+grad('kh','#fbe39c','#d6a646')+grad('kc','#3d414b','#101115')+grad('kw','#3a6fd8','#1b3b8a'),
+`<path d="M11 104c2-17 16-24 39-24s37 7 39 24z" fill="url(#kw)"/><path d="M29 85q21-15 42 0l-4 7q-17-10-34 0z" fill="#2a52ad"/>
+<path d="M45 88v10M55 88v10" stroke="#f2f4f8" stroke-width="1.6" stroke-linecap="round"/><circle cx="45" cy="98.5" r="1.3" fill="#f2f4f8"/><circle cx="55" cy="98.5" r="1.3" fill="#f2f4f8"/>
+${face('k','#e6ad88')}
+${braid(31,43,27.5,73,8)}${braid(34.5,43,32,70,7)}${braid(69,43,72.5,73,8)}${braid(65.5,43,68,70,7)}
+<path d="M37 42q3 4 7 4.5M46 42q2 3.5 5 4M55 42q2 3 5 3.6" stroke="#e2b553" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M28 39c0-17 10-27 22-27s22 10 22 27z" fill="url(#kc)"/><path d="M37 17q13-6 26 0" stroke="#7d8290" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/>
+<rect x="26" y="33" width="48" height="10" rx="5" fill="#22252c"/><path d="M32 34.5v7M38 34.5v7M44 34.5v7M50 34.5v7M56 34.5v7M62 34.5v7M68 34.5v7" stroke="#0b0c0f" stroke-width="1.4" stroke-linecap="round"/>
+${eye(42,54.5,'#6f4b2c',0)}${eye(58,54.5,'#6f4b2c',0)}
+<path d="M37.5 48.2q4.5-1.8 8.5 0M54 47.6q4.5-1.6 8.5.6" stroke="#b88a3a" stroke-width="2" fill="none" stroke-linecap="round"/>${nose}
+<g fill="#d39673" opacity=".55"><circle cx="37" cy="60" r=".7"/><circle cx="39.5" cy="61.5" r=".7"/><circle cx="60.5" cy="61.5" r=".7"/><circle cx="63" cy="60" r=".7"/></g>${blush(62)}
+<path d="M43.5 63.8q6.5 7 13 0q-6.5 2.2-13 0z" fill="#8e3329"/><path d="M45.2 64.6q4.8 1.4 9.6 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>`),
+babcia:medal('b',grad('bb','#f5eeff','#c3a2ea',1)+grad('bs','#fff4ec','#f0cdb5',1)+grad('bh','#fbecc4','#cfab68')+grad('bw','#d9b48a','#9c7650'),
+`<path d="M29 57c-4-20 5-32 21-32s25 12 21 32c-.5 4-2 7-4 9H33c-2-2-3.5-5-4-9z" fill="url(#bh)"/>
+<path d="M12 104c2-17 16-24 38-24s36 7 38 24z" fill="url(#bw)"/><path d="M50 82l-12 22h-6l9-24zM50 82l12 22h6l-9-24z" fill="#8a6644" opacity=".55"/>
+<path d="M41 71h18v11q-9 5-18 0z" fill="#f4ede2"/><path d="M41.5 75q8.5 3 17 0M41.5 78.5q8.5 3 17 0" stroke="#e2d8c8" stroke-width="1" fill="none"/>
+${face('b','#e9b99c')}
+<circle cx="32" cy="58.6" r="1.6" fill="#fffdf7" stroke="#d8d2c4" stroke-width=".4"/><circle cx="68" cy="58.6" r="1.6" fill="#fffdf7" stroke="#d8d2c4" stroke-width=".4"/>
+<path d="M31.5 52c-2-15 6-25 18.5-25 12 0 20 8 19.5 21-3-6-8-10-14-11 2.5 2 4 4.5 4.5 7.5-7-5-17-6-23 0-2.5 2-4.2 4.5-5.5 7.5z" fill="url(#bh)"/>
+<path d="M30.5 50c-1.5 5-1 10 1.5 14-3.5-1.5-5-6-4.5-10zM69.5 50c1.5 5 1 10-1.5 14 3.5-1.5 5-6 4.5-10z" fill="url(#bh)"/>
+<path d="M37 38q5-6 12-6.5M53 31q7 1 11 6" stroke="#fff6dc" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".9"/>
+<path d="M45 36q5-2 9 1" stroke="#b8924d" stroke-width="1" fill="none" stroke-linecap="round" opacity=".6"/>
+${eye(42,55,'#5a8cbe',1)}${eye(58,55,'#5a8cbe',1)}
+<path d="M37.8 48.4q4.3-1.8 8.2-.2M54 48.2q4-1.6 8.2.2" stroke="#b39060" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M36.3 57.3l-1.6.7M63.7 57.3l1.6.7" stroke="#d5a68a" stroke-width=".9" stroke-linecap="round" opacity=".8"/>${nose}${blush(62)}
+<path d="M45 64.4q2.5-1.3 5 0q2.5-1.3 5 0q-5 4.4-10 0z" fill="#c9737b"/><path d="M45 64.4q5 1.6 10 0" stroke="#ad5c65" stroke-width=".7" fill="none"/>`)};
+const TICK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function toast(m){const e=document.getElementById('toast');if(!e)return;e.textContent=m;e.classList.add('up');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('up'),1800)}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let cv,cx,parts=[],raf=0;
+function star(c,r){c.beginPath();for(let i=0;i<10;i++){const q=i%2?r*.45:r,a=i*Math.PI/5-Math.PI/2;c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}c.closePath();c.fill()}
+function burst(x,y,n,pw){if(calm)return;if(!cv){cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7';document.body.appendChild(cv);cx=cv.getContext('2d')}
+const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);
+const cs=["#e0393e","#f6b730","#ffd76a","#2fae7a","#5ec8ff","#ffffff","#ff8fb3"];
+for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,v=(Math.random()*9+5)*(pw||1);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*5+5,a:Math.random()*6.3,va:(Math.random()-.5)*.35,c:cs[i%cs.length],s:i%4,l:1,f:Math.random()*6.3})}
+if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l>0&&p.y<innerHeight+30);
+for(const p of parts){p.vy+=.38;p.vx*=.985;p.x+=p.vx+Math.sin(p.f+=.12)*.8;p.y+=p.vy;p.a+=p.va;p.l-=.009;cx.save();cx.globalAlpha=Math.min(1,p.l*2.2);cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=cx.strokeStyle=p.c;
+if(p.s===0)star(cx,p.r+2);else if(p.s===1){cx.beginPath();cx.arc(0,0,p.r*.6,0,6.3);cx.fill()}else if(p.s===2){cx.scale(1,Math.cos(p.f*1.6));cx.fillRect(-p.r,-p.r*.35,p.r*2,p.r*.7)}else{cx.lineWidth=1.8;cx.lineCap='round';for(let k=0;k<3;k++){cx.rotate(Math.PI/3);cx.beginPath();cx.moveTo(-p.r,0);cx.lineTo(p.r,0);cx.stroke()}}
+cx.restore()}
+raf=parts.length?requestAnimationFrame(tick):0}
+
+function scene(r){const on=Math.round(r*8);const W=[[150,120],[190,120],[290,120],[330,120],[150,178],[190,178],[290,178],[330,178]];
+const win=(x,y,i)=>{const l=i<on;return `${l?`<rect x="${x-8}" y="${y-8}" width="40" height="44" rx="8" fill="#ffd76a" opacity=".45" filter="url(#gl)"/>`:''}<rect x="${x}" y="${y}" width="24" height="28" rx="3" fill="${l?'url(#wl)':'#2e5a4a'}" stroke="#fff" stroke-width="3"/><path d="M${x+12} ${y}v28M${x} ${y+14}h24" stroke="#fff" stroke-width="2"/>`};
+const bell=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0q-2-30 8-46" stroke="#3f9a5c" stroke-width="2.4" fill="none"/><path d="M-6 2q-10-26 2-40q10 18-2 40z" fill="#58b36e"/>${[0,1,2,3].map(k=>`<path d="M${8-k*3} ${-44+k*10}q${4+k} 2 ${3+k} 8" stroke="#3f9a5c" stroke-width="1.2" fill="none"/><circle cx="${11+k*1.2}" cy="${-34+k*10}" r="${3.4-k*.3}" fill="#fff"/>`).join('')}</g>`;
+const sp=[...Array(14)].map((_,i)=>`<circle cx="${(rnd(i)*480).toFixed(0)}" cy="${(rnd(i+9)*70).toFixed(0)}" r="${(1+rnd(i+3)*1.6).toFixed(1)}" fill="#fff" opacity="${(.3+rnd(i+5)*.5).toFixed(2)}"/>`).join('');
+return `<svg class="scene" viewBox="0 0 480 260" role="img" aria-label="Domek, w którym zapala się ${on} z 8 okien"><defs><filter id="gl"><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffc24a"/></linearGradient><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f3ea"/><stop offset="1" stop-color="#e3dccd"/></linearGradient></defs>
+${sp}<circle cx="412" cy="52" r="${18+r*10}" fill="#ffd76a" opacity="${.35+r*.6}"/>
+<path d="M0 238q120-24 240-6t240-8v36H0z" fill="#1d7a55"/>
+<rect x="130" y="100" width="240" height="138" rx="6" fill="url(#wall)"/>
+<path d="M116 106L250 30l134 76z" fill="#c0503f"/><path d="M116 106L250 30l134 76" stroke="#8f3527" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<rect x="320" y="44" width="20" height="40" fill="#8f3527"/>${r>=1?`<circle cx="330" cy="34" r="6" fill="#fff" opacity=".6"/><circle cx="338" cy="20" r="8" fill="#fff" opacity=".4"/>`:''}
+${W.map((w,i)=>win(w[0],w[1],i)).join('')}
+<rect x="232" y="170" width="36" height="68" rx="4" fill="#0f5a40"/><circle cx="260" cy="206" r="3" fill="#f6b730"/>
+<path d="M0 252q240-14 480 0v8H0z" fill="#17694a"/>
+${bell(70,240,1.1)}${bell(96,244,.9)}${bell(400,240,1.05)}${bell(426,246,.85)}${bell(206,246,.7)}${bell(296,246,.7)}
+</svg>`}
+
+/* ===== Dom na błysk – wersja całoroczna ===== */
+P.zosia.t="Generałowa Porządku";P.kuba.t="Strażnik Okien i Śmieci";P.babcia.t="Honorowa Seniorka Domu";
+const DB='https://swieta-na-blysk-default-rtdb.europe-west1.firebasedatabase.app/dom';
+const OFF=/claude/.test(location.hostname);
+const NT='dnb-5c79a78146';
+function notify(msg){if(OFF)return;for(const p of ['zosia','kuba','babcia'])if(p!==who)fetch('https://ntfy.sh/'+NT+'-'+p,{method:'POST',body:msg}).catch(()=>{})}
+function notifyTo(p,msg){if(OFF||p===who)return;fetch('https://ntfy.sh/'+NT+'-'+p,{method:'POST',body:msg}).catch(()=>{})}
+let form=false;
+const DN=['nd','pn','wt','śr','cz','pt','sb'],DL=['Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'];
+const MN=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const MNOM=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+/* o: zosia | kuba | B>kuba (Babcia, gdy jest) | B>zosia ;  w: 'd' codziennie, [dni 0-6], 'trash', 'cleaner', 'pre' */
+const R=[
+ {id:'reset',o:'B>zosia',w:'d',m:10,n:'Wieczorne sprawdzanie kuchni',d:'blaty puste i przetarte, zlew pusty i suchy, zmywarka włączona — rano kuchnia czysta'},
+ {id:'obchod',o:'zosia',w:'d',m:5,n:'Obchód 5 minut',d:'stół, schody, szafka przy wejściu: każda rzecz wraca na swój adres, nic nie zostaje na noc'},
+ {id:'robot',o:'B>zosia',w:'d',m:3,n:'Puścić odkurzacz Xiaomi',d:'najpierw zebrać rzeczy z podłogi, potem przycisk ▶; w sobotę opróżnić pojemnik i przeczyścić szczotkę',vac:1},
+ {id:'zmyw',o:'B>kuba',w:'d',m:5,n:'Opróżnić zmywarkę',d:'czyste naczynia na miejsce, żeby brudne od razu szły do środka, nie do zlewu'},
+ {id:'kosze',o:'kuba',w:'d',m:5,n:'Kosze: sprawdzić i wynieść',d:'pełne worki do pojemników na zewnątrz, segregacja, nowy worek do kosza'},
+ {id:'kuweta',o:'kuba',w:'d',m:3,n:'Fritzy: zgarnąć kuwetę',d:'zgrudki do worka, dosypać żwirku, jeśli trzeba'},
+ {id:'pokojk',o:'kuba',w:'d',m:5,n:'Mój pokój: 5 minut',d:'łóżko pościelone, ubrania do kosza na pranie lub do szafy, kubki do kuchni'},
+ {id:'wc',o:'zosia',w:[1],m:25,n:'Łazienki na szybko',d:'oba WC, umywalki, krany i lustra w małej i dużej łazience'},
+ {id:'schody',o:'zosia',w:[2],m:25,n:'Schody, poręcze i korytarz na górze',d:'2 biegi schodów i poręcze (mleczko do drewna co miesiąc), szafka „9 kwadratów”, podłoga korytarza'},
+ {id:'kuchnia',o:'zosia',w:[3],m:20,n:'Kuchnia: fronty i lodówka',d:'fronty szafek, płyta, okap, mikrofala; z lodówki wyrzucić przeterminowane przed zakupami'},
+ {id:'mopk',o:'B>zosia',w:[3],m:10,n:'Umyć podłogę w kuchni',d:'po odkurzaczu, od okna do drzwi'},
+ {id:'lazd',o:'zosia',w:[4],m:30,n:'Duża łazienka gruntownie',d:'prysznic i kabina (ściągaczka), wanna, fugi przetrzeć, podłoga'},
+ {id:'syp',o:'zosia',w:[5],m:25,n:'Sypialnia i zmiana pościeli',d:'świeża pościel, kurze, szafki nocne, ubrania na swoje miejsce'},
+ {id:'mopp',o:'B>zosia',w:[6],m:20,n:'Umyć podłogi na parterze',d:'salon, jadalnia, wejście i mała łazienka'},
+ {id:'strefa',o:'zosia',w:[6],m:10,n:'Strefa tygodnia: odgracanie',d:'',zone:1},
+ {id:'okna',o:'kuba',w:[0],m:20,n:'Okna robotem',d:'',win:1},
+ {id:'studio',o:'kuba',w:[5],m:30,n:'Studio jogi: odkurzyć i umyć podłogę',d:'piątek wieczorem, po ostatnich zajęciach: odkurzyć całą salę, umyć podłogę, maty równo na miejsce'},
+ {id:'auto',o:'kuba',w:[6],m:25,n:'Umyć Mamie auto',d:'wiadro i gąbka przed domem albo myjnia razem z Mamą; zimą myjnia bezdotykowa, w środku odkurzyć dywaniki'},
+ {id:'popiol',o:'kuba',w:[6],m:5,n:'Kominek: wynieść popiół',d:'tylko zimny popiół, do metalowego wiadra',heat:1},
+ {id:'salon',o:'zosia',w:[0],m:20,n:'Salon: kurze i sofa',d:'kurze, sofa odkurzona końcówką, poduszki, stolik, kominek z zewnątrz, kwiaty podlane'},
+ {id:'plan',o:'zosia',w:[0],m:5,n:'Plan tygodnia',d:'zerknij w „Tydzień”: kto ma ciężki dzień, czy Babcia przyjeżdża, czy coś przełożyć. Jeśli od miesiąca nie było sprzątaczki — umów ją i wpisz datę w Ustawieniach'},
+ {id:'pokojk2',o:'kuba',w:[4],m:15,n:'Mój pokój: tygodniowe sprzątanie',d:'odkurzyć, kurze, biurko, zmiana pościeli'},
+ {id:'zwirek',o:'kuba',w:[0],m:15,n:'Fritzy: pełna wymiana żwirku',d:'wysypać cały żwirek, umyć kuwetę, nowy żwirek',even:1},
+ {id:'pojemniki',o:'kuba',w:'trash',m:5,n:'Śmieci dla Alby: wystawić pojemniki',d:'Alba odbiera we wtorek rano — dziś wieczorem wszystkie worki do pojemników i pojemniki przed bramę; we wtorek po odbiorze wstawić z powrotem'},
+ {id:'przed',o:'zosia',w:'pre',m:10,n:'Jutro sprzątaczka: odsłonić powierzchnie',d:'zebrać graty z blatów i podłóg, żeby sprzątała, a nie przekładała rzeczy'}
+];
+const ZONES=['Szafa przy wejściu: buty, kurtki, torebki — czego nie nosisz od sezonu, do pudła „wychodzi”','Kuchnia: przyprawy, herbaty, spiżarka — przeterminowane do kosza, duplikaty razem','Łazienki: szuflady i kosmetyki — otwarte i nieużywane od pół roku wychodzą','Szafki pod TV, dokumenty i kable — papiery do segregatora albo do niszczarki','Pod schodami, walizki i schowek w sofie — co tam leży „na wszelki wypadek”?'];
+const WINS=['2 okna tarasowe (z obu stron, ślady łap i palców)','4 małe okna na górze: pierwsza połowa','2 okna tarasowe','4 małe okna na górze: druga połowa'];
+const CLEAN=['piekarnik i blacha','lodówka w środku i uszczelki','fugi w kuchni i łazienkach','6 par drzwi i framug','lustrzane drzwi 3 szaf','listwy przypodłogowe','kaloryfery','okap: filtr','pod łóżkami i pod sofą','lampy i kontakty'];
+const SEAS={0:[['s_dek','kuba','Schować dekoracje świąteczne do opisanych pudeł'],['s_po','zosia','Przegląd po świętach: prezenty i nowe rzeczy dostają adres, stare wychodzą']],
+ 1:[['s_lod','zosia','Zamrażarka: przegląd i rozmrożenie, jeśli trzeba']],
+ 2:[['s_okz','kuba','Okna z zewnątrz i parapety'],['s_tar','kuba','Taras: zamieść, umyć meble ogrodowe']],
+ 3:[['s_mat','kuba','Materace: odkurzyć i obrócić'],['s_szl','zosia','Szafy: zamiana ubrań zima → lato, odpad na Vinted']],
+ 4:[['s_szop','kuba','Szopka: wielkie sprzątanie']],
+ 5:[['s_rol','B>zosia','Rolety: zdjąć, wyprać, wyprasować']],
+ 6:[['s_lap','zosia','Apteczka i chemia: przeterminowane do utylizacji']],
+ 7:[['s_auto','kuba','Auto w środku: odkurzanie i dywaniki']],
+ 8:[['s_kom','zosia','Umówić kominiarza przed sezonem grzewczym'],['s_szop2','kuba','Szopka i drewno na zimę']],
+ 9:[['s_szz','zosia','Szafy: zamiana ubrań lato → zima, odpad na Vinted'],['s_mat2','kuba','Materace: odkurzyć i obrócić']],
+ 10:[['s_auto2','kuba','Auto w środku przed zimą'],['s_gab','zosia','Gabaryty do PSZOK w Pełczycach (ul. Czysta)']],
+ 11:[['s_sw','zosia','Święta na błysk: plan przedświątecznych porządków']]};
+const KARY={kuba:['20 pompek, z czego 10 z klaśnięciem','30 przysiadów z wyskokiem w trzech seriach','Ogólnorozwojówka 10 minut: pajacyki, wykroki, deska, brzuszki','Zrobić Mamie kawę do łóżka (albo Babci herbatę, jeśli jest w domu)','5 minut rozciągania: skłon, gołąb, kobra — przy Mamie','Szklanka ciepłej wody od razu po wstaniu i 1 minuta deski','15 burpees bez marudzenia','Wynieść też cudzy kubek i umyć go ręcznie z uśmiechem'],
+ zosia:['50 brzuszków','2 minuty deski w trzech seriach','Szklanka ciepłej wody z cytryną i 10 przysiadów sumo','Wieczorem telefon odłożony o 22:00, bez wyjątków','10 minut powitań słońca przed śniadaniem']};
+const NAGR={kuba:['Wybierasz sobotni obiad','+30 minut gier lub telefonu w weekend','Mama robi Ci ulubione śniadanie','Wybierasz film na wspólny wieczór','Joker: jedno twoje zadanie w tym tygodniu przejmuje Mama'],
+ zosia:['Maseczka na twarz i 15 minut leżenia bez telefonu','Kąpiel z solą i konwaliowym olejkiem','Kuba robi Ci kawę do łóżka','20 minut książki z herbatą — nikt nie przeszkadza','Ulubiony serial bez wyrzutów sumienia'],
+ babcia:['Kuba podaje Babci herbatę i ciastko','Wspólny serial wieczorem, Babcia wybiera','Świeże kwiaty na stół od Zosi']};
+const NAGR_TYG={kuba:'Pizza albo wyjście z kolegą na koszt domu',zosia:'Lampka dobrego wina albo wizyta na masażu — raz w tygodniu, nie częściej',babcia:'Wspólny obiad, który gotują Zosia i Kuba'};
+const pickD=(arr,d,p)=>arr[(d.getDate()+d.getMonth()*31+(p==='kuba'?3:0))%arr.length];
+function allDone(d,p){const ts=tasksFor(d).filter(t=>t.o===p);return ts.length>0&&ts.every(isDone)}
+function weekAll(p){const t0=today(),dw=(t0.getDay()+6)%7;if(dw!==6)return false;for(let i=0;i<7;i++){const d=addD(t0,-i);if(key(d)>=START&&tasksFor(d).some(t=>t.o===p)&&!allDone(d,p))return false}return true}
+function bonusCards(p){const t0=today(),k=key(t0),y=addD(t0,-1);let h='';
+ if(KARY[p]&&key(y)>=START&&tasksFor(y).some(t=>t.o===p)&&!allDone(y,p)){const kd=S.kara[k]&&S.kara[k][p];h+=`<button class="task kara ${kd?'done':''}" data-kara="${p}"><span class="t">kara</span><span class="x"><span>${esc(pickD(KARY[p],t0,p))}</span><em>bo wczoraj coś zostało niezrobione — na wesoło, ale do zrobienia</em></span><span class="pts"></span><span class="chk">${TICK}</span></button>`}
+ if(allDone(t0,p)){const nd=S.nagr[k]&&S.nagr[k][p];h+=`<button class="task nagr ${nd?'done':''}" data-nagr="${p}"><span class="t">nagroda</span><span class="x"><span>${esc(weekAll(p)?NAGR_TYG[p]:pickD(NAGR[p],t0,p))}</span><em>${weekAll(p)?'cały tydzień bez przeoczeń — nagroda tygodnia':'wszystko na dziś zrobione — odbierz i odhacz'}</em></span><span class="pts"></span><span class="chk">${TICK}</span></button>`}
+ return h}
+const RULES=[
+ ['Każda rzecz ma adres','Jeśli coś nie ma swojego miejsca, krąży po domu. Gdy rzecz trzeci raz ląduje „gdziekolwiek”, dostaje stały adres albo wychodzi z domu.'],
+ ['Jedna wchodzi, jedna wychodzi','Nowa bluzka — jedna stara do pudła. Nowy kubek — jeden wyszczerbiony do kosza. Tak dom nie zarasta z powrotem.'],
+ ['Pudło „wychodzi” przy wejściu','Wszystko do oddania, sprzedania lub wyrzucenia trafia od razu do jednego pudła. Pełne pudło to sobotnia akcja: Vinted, PCK albo kosz.'],
+ ['Kategoria zamiast pokoju','Przy odgracaniu bierzemy wszystkie rzeczy jednego rodzaju naraz, np. wszystkie kosmetyki z całego domu. Dopiero wtedy widać, ile ich jest. To podstawa japońskich metod porządkowania.'],
+ ['Zasada dwóch minut','Jeśli coś zajmuje mniej niż 2 minuty (odłożyć, wytrzeć, wynieść), robimy to od razu, a nie wpisujemy na listę.'],
+ ['Od góry do dołu, od suchego do mokrego','Najpierw kurze z wyższych półek, potem odkurzanie, na końcu mycie podłogi. Inaczej kurz spada na czyste.'],
+ ['Nic na schodach i podłodze na noc','Wieczorny obchód kończy dzień. Robot odkurza tylko tam, gdzie podłoga jest pusta.'],
+ ['Najpierw sucho, potem chemia','Mikrofibra i woda zdejmują większość brudu. Ocet z sodą tylko tam, gdzie trzeba — bez mieszania z chlorem. Dom pachnie konwalią, nie chemią.'],
+ ['Nie dzień, tylko rytm','Pominięte zadanie nie przechodzi w karę. Zostaje w „Zaległych” przez 3 dni, potem odpuszczamy i wraca w swoim dniu.']];
+let S={repair:{},done:{},month:{},babcia:false,set:{trash:[2],cleaner:''},cl:{},kara:{},nagr:{},extra:{},selin:false};
+try{const l=JSON.parse(localStorage.getItem('dom_state'));if(l)S=Object.assign(S,l)}catch(e){}
+let who=null,view='dzis',only='all',live=false;try{who=localStorage.getItem('dom_who')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const wk=d=>{const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-n);const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil(((x-y)/864e5+1)/7)};
+const START0='2026-12-12';let START=START0,RST=0;const setStart=()=>{START=S.restart&&S.restart>START0?S.restart:START0};setStart();
+const quiet=()=>{const t0=today();for(let i=1;i<=3;i++){const k=key(addD(t0,-i));if(k<START)return false;if(S.done[k]&&Object.keys(S.done[k]).length)return false}return true};
+const BACKBTN='<button class="tab on" data-back="1">🧳 Wracam do domu po wakacjach</button>';
+const owner=o=>o.startsWith('B>')?(S.babcia?'babcia':o.slice(2)):o;
+const heating=d=>{const m=d.getMonth();return m>=9||m<=3};
+function tasksFor(d,plan){const dw=d.getDay(),k=key(d),out=[];if(k<START&&!plan)return out;
+ const cl=S.set.cleaner,pre=cl&&key(addD(new Date(cl+'T12:00:00'),-1))===k;
+ for(const r of R){let on=false;
+  if(r.w==='d')on=true;else if(r.w==='trash')on=(S.set.trash||[]).includes((dw+1)%7);else if(r.w==='pre')on=pre;else on=r.w.includes(dw);
+  if(on&&r.heat&&!heating(d))on=false;if(on&&r.even&&wk(d)%2)on=false;
+  if(!on)continue;let d2=r.d;
+  if(r.zone)d2=ZONES[Math.min(Math.floor((d.getDate()-1)/7),4)];
+  if(r.win)d2=WINS[wk(d)%4];
+  out.push({id:r.id,k,o:owner(r.o),m:r.m,n:r.n,d:d2,daily:r.w==='d',vac:r.vac})}
+ return out}
+const isDone=t=>S.done[t.k]&&S.done[t.k][t.id];
+function extras(k,p){const e=S.extra[k]||{};return Object.keys(e).filter(id=>!p||e[id].o===p).map(id=>Object.assign({id},e[id]))}
+const SELIN=`<svg viewBox="0 0 120 120" class="selin-ic" aria-hidden="true"><defs><radialGradient id="sh" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffb3cf"/><stop offset="1" stop-color="#e0457b"/></radialGradient></defs>
+<path d="M60 104C30 82 14 66 14 46c0-14 11-24 24-24 9 0 17 5 22 12 5-7 13-12 22-12 13 0 24 10 24 24 0 20-16 36-46 58z" fill="url(#sh)"/>
+<path d="M34 22l8-14 9 11 9-13 9 13 9-11 8 14z" fill="#f6b730" stroke="#c98a00" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="10" r="4" fill="#fff"/>
+<ellipse cx="46" cy="56" rx="4" ry="5" fill="#3a1424"/><ellipse cx="74" cy="56" rx="4" ry="5" fill="#3a1424"/><circle cx="47.5" cy="54" r="1.5" fill="#fff"/><circle cx="75.5" cy="54" r="1.5" fill="#fff"/>
+<ellipse cx="38" cy="66" rx="6" ry="3.5" fill="#fff" opacity=".35"/><ellipse cx="82" cy="66" rx="6" ry="3.5" fill="#fff" opacity=".35"/><path d="M52 68q8 8 16 0" stroke="#3a1424" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g fill="#fff"><path d="M100 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M14 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>`;
+const GEN={zosia:'Zosi',kuba:'Kuby',babcia:'Babci'};
+function extraBtn(x,k){const od=GEN[x.by]||'kogoś';return `<button class="task prosba ${x.done?'done':''}" data-ex="${esc(x.id)}" data-exk="${k}"><span class="t">prośba</span><span class="x"><span>${esc(x.n)}</span><em>${x.by===x.o?'dodane przez Ciebie':'od '+esc(od)+' 💌'}${x.done&&x.done.by!==x.o?' · odhaczył(a): '+esc(P[x.done.by]?P[x.done.by].n:'?'):''}</em></span><span class="pts"></span><span class="chk">${TICK}</span></button>${x.done?'':`<button class="del" data-exdel="${esc(x.id)}" data-exk="${k}">usuń</button>`}`}
+function formHtml(){const k=key(today());return `<div class="rule form"><b>Nowa prośba</b><p>Coś spoza rutyny, np. „poprasować obrus, przychodzą goście”.</p>
+<input id="exn" maxlength="80" placeholder="Co trzeba zrobić?"><div class="row">${Object.keys(P).map(p=>`<label class="opt"><input type="radio" name="exo" value="${p}" ${p===(who==='zosia'?'babcia':'zosia')?'checked':''}> ${P[p].n}</label>`).join('')}</div>
+<div class="row"><input type="date" id="exd" value="${k}" min="${k}"><button class="tab on" data-exadd="1">Wyślij prośbę 💌</button><button class="tab" data-exform="0">Anuluj</button></div></div>`}
+function late(){const out=[],t0=today();for(let i=1;i<=3;i++){const d=addD(t0,-i);for(const t of tasksFor(d))if(!t.daily&&!isDone(t))out.push(Object.assign(t,{late:i}))}return out}
+/* ===== Seria jak w Duolingo: 2 zamrożenia, potem żeton za 1 zł BLIKiem ===== */
+const FMAX=2;
+function dayState(d,p){const ts=tasksFor(d).filter(t=>t.o===p);if(!ts.length)return 'none';if(ts.every(isDone))return 'done';const r=(S.repair[p]||{})[key(d)];if(r&&r.ok)return 'done';return 'miss'}
+function streakInfo(p){let n=0,fr=FMAX,run=0;const days={},t0=today();let lost=null;
+ for(let d=new Date(START+'T12:00:00');key(d)<key(t0);d=addD(d,1)){const k=key(d),st=dayState(d,p);
+  if(st==='none'){days[k]='none';continue}
+  if(st==='done'){n++;run++;days[k]='done';if(run%7===0&&fr<FMAX)fr++;lost=null;continue}
+  run=0;if(fr>0){fr--;days[k]='ice';continue}
+  days[k]='lost';if(lost&&n===0){lost.ks.push(k)}else{lost={k,prev:n,ks:[k]}}n=0}
+ const ts=tasksFor(t0).filter(t=>t.o===p),todayDone=ts.length>0&&ts.every(isDone);days[key(t0)]=ts.length?(todayDone?'done':'todo'):'none';
+ if(todayDone)n++;
+ let repair=null;if(lost){const age=Math.round((t0-new Date(lost.k+'T12:00:00'))/864e5);if(age<=2&&lost.prev>0)repair={k:lost.ks.join(','),prev:lost.prev,pending:!!((S.repair[p]||{})[lost.k])}}
+ return {n,fr,days,todayDone,repair}}
+function streakCard(p){const s=streakInfo(p),t0=today(),dw=(t0.getDay()+6)%7;
+ const ic={done:'🔥',ice:'❄️',lost:'✖',todo:'',none:'·'};
+ const week=[...Array(7)].map((_,i)=>{const d=addD(t0,i-dw),k=key(d),st=k>key(t0)?'fut':(s.days[k]||'none');return `<span class="sd ${st} ${k===key(t0)?'now':''}"><b>${DN[d.getDay()]}</b><i>${st==='fut'?'':ic[st]||''}</i></span>`}).join('');
+ let rep='';if(s.repair){const pr=s.repair;rep=pr.pending?`<p class="rep wait">⏳ Żeton zgłoszony — czeka na zatwierdzenie przez Mamę.${who==='zosia'?` <button class="tab on" data-repok="${p}" data-repk="${pr.k}">Zatwierdź: zapłacone ✔</button>`:''}</p>`
+  :`<div class="rep"><b>Seria ${pr.prev} dni przepadła — oba zamrożenia były już zużyte.</b><span>Możesz ją uratować do pojutrza: kup 1 żeton za 1 zł. Przelej BLIK na telefon Mamy (tytuł: „żeton Dom na błysk”), a pieniądze trafią do domowej skarbonki na wspólną pizzę.</span><button class="tab on" data-repbuy="${p}" data-repk="${pr.k}">Zapłaciłem/am 1 zł BLIKiem — przywróć serię 🔥</button></div>`}
+ return `<div class="streak ${s.todayDone?'lit':''}"><div class="flame"><span>🔥</span><b>${s.n}</b><small>${s.n===1?'dzień':'dni'} z rzędu</small></div>
+<div class="sinfo"><div class="ice">${[...Array(FMAX)].map((_,i)=>`<span class="${i<s.fr?'on':''}">❄️</span>`).join('')}<small>${s.fr} z ${FMAX} zamrożeń</small></div>
+<div class="wk">${week}</div><small class="hint">${s.todayDone?'Dzisiejszy dzień zaliczony! Seria rośnie.':'Zrób dziś wszystkie swoje zadania, żeby seria urosła. Pominięty dzień zjada 1 zamrożenie ❄️, a 7 dni z rzędu oddaje jedno.'}</small></div></div>${rep}`}
+function minutes(d,p){return tasksFor(d,1).filter(t=>t.o===p).reduce((a,t)=>a+t.m,0)}
+function weekPts(p){let s=0;const t0=today(),dw=(t0.getDay()+6)%7;for(let i=0;i<=dw;i++){const d=addD(t0,-i);for(const t of tasksFor(d))if(t.o===p&&isDone(t))s+=t.m}return s}
+function weekMax(p){let s=0;const t0=today(),dw=(t0.getDay()+6)%7;for(let i=0;i<7;i++){const d=addD(t0,i-dw);if(key(d)>=START)s+=minutes(d,p)}return s}
+const people=()=>['zosia','kuba'].concat(S.babcia?['babcia']:[]);
+function taskBtn(t){const d=isDone(t);return `<button class="task ${d?'done':''}" data-k="${t.k}" data-id="${t.id}" aria-pressed="${!!d}"><span class="t">${t.late?(t.late===1?'wczoraj':t.late+' dni'):t.m+' min'}</span><span class="x"><span>${esc(t.n)}</span>${t.d?`<em>${esc(t.d)}</em>`:''}${d&&d.by&&d.by!==t.o?`<em>odhaczył(a): ${esc(P[d.by]?P[d.by].n:'?')}</em>`:''}</span><span class="pts">+${t.m}</span><span class="chk">${TICK}</span></button>${t.vac&&!d?`<a class="vac" href="shortcuts://run-shortcut?name=${encodeURIComponent('Odkurzacz')}">▶ Uruchom odkurzacz</a>`:''}`}
+function dayView(){const t0=today(),ts=tasksFor(t0),lt=late(),k0=key(t0);const ps=Object.keys(P).filter(p=>(people().includes(p)||extras(k0,p).length)&&(only==='all'||p===only));
+ let h=form?formHtml():`<button class="addx" data-exform="1">+ Dodaj prośbę dla domownika</button>`;const cl=S.set.cleaner&&key(new Date(S.set.cleaner+'T12:00:00'))===key(t0);
+ if(quiet())h+=`<div class="rule"><b>Wracacie po przerwie?</b><p>Od kilku dni nikt nic nie odhaczył. Zacznijcie od początku, bez zaległości i kar.</p><div class="row">${BACKBTN}</div></div>`;
+ if(cl)h+=cleanerCard();
+ for(const p of ps){const g=ts.filter(t=>t.o===p),gl=lt.filter(t=>t.o===p),gx=extras(k0,p);if(!g.length&&!gl.length&&!gx.length)continue;const gd=g.filter(isDone).length,mm=g.reduce((a,t)=>a+t.m,0);
+  h+=`<div class="sect">${AV[p]}<h2>${P[p].n}</h2><span class="ttl">${P[p].t}</span>${g.length?`<span>${gd}/${g.length} · ok. ${mm} min</span>`:''}</div>${people().includes(p)?streakCard(p):''}${bonusCards(p)}${gx.map(x=>extraBtn(x,k0)).join('')}${g.map(taskBtn).join('')}`;
+  if(gl.length)h+=`<p class="lab">Zaległe z ostatnich dni — zrób, jeśli masz siłę, albo odpuść:</p>${gl.map(taskBtn).join('')}`}
+ if(!(S.set.trash||[]).length)h+=`<div class="note">Ustaw w zakładce „Ustawienia” dni odbioru śmieci — wtedy Kuba dostanie przypomnienie o wystawieniu pojemników dzień wcześniej.</div>`;
+ return h}
+function weekView(){const t0=today(),dw=(t0.getDay()+6)%7;let h='<div class="week">';
+ for(let i=0;i<7;i++){const d=addD(t0,i-dw),ts=tasksFor(d,1).filter(t=>!t.daily),isT=key(d)===key(t0);
+  h+=`<div class="wd ${isT?'now':''}"><h3>${DL[d.getDay()]} <small>${d.getDate()} ${MN[d.getMonth()]}</small></h3>${people().map(p=>`<div class="wl"><b style="color:${P[p].c}">${P[p].n}</b> <span>${minutes(d,p)} min</span><ul>${extras(key(d),p).map(x=>`<li class="${x.done?'ok':''}">💌 ${esc(x.n)}</li>`).join('')}${ts.filter(t=>t.o===p).map(t=>`<li class="${isDone(t)?'ok':''}">${esc(t.n)}</li>`).join('')||'<li class="mut">tylko codzienne</li>'}</ul></div>`).join('')}</div>`}
+ h+='</div><p class="foot">Codziennie dodatkowo: Zosia — sprawdzanie kuchni i obchód (15 min); Kuba — kosze, kuweta, zmywarka, swój pokój (ok. 18 min). Gdy Babcia jest w domu, przejmuje zmywarkę, wieczorne sprawdzanie kuchni, odkurzacz i mycie podłóg.</p>';return h}
+function monthView(){const t0=today(),ym=t0.getFullYear()+'-'+pad(t0.getMonth()+1),L=SEAS[t0.getMonth()]||[],M=S.month[ym]||{};
+ let h=`<div class="sect"><h2>${MNOM[t0.getMonth()]}: zadania sezonowe</h2></div>`;
+ h+=L.map(([id,o,n])=>{const ow=owner(o),d=M[id];return `<button class="task ${d?'done':''}" data-m="${id}"><span class="t">${P[ow].n}</span><span class="x"><span>${esc(n)}</span></span><span class="pts">+30</span><span class="chk">${TICK}</span></button>`}).join('');
+ h+=`<div class="sect"><h2>Cały rok</h2></div><div class="year">${MNOM.map((m,i)=>`<div class="ym ${i===t0.getMonth()?'now':''}"><b>${m}</b>${(SEAS[i]||[]).map(x=>`<span>${esc(x[2])}</span>`).join('')}</div>`).join('')}</div>`;
+ h+=`<div class="sect"><h2>Sprzątaczka</h2></div>${S.set.cleaner?`<p>Najbliższa wizyta: <b>${new Date(S.set.cleaner+'T12:00:00').toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</b></p>`:'<p>Przychodzi nieregularnie — kiedy ją umówisz, wpisz datę w „Ustawieniach”.</p>'}<p class="foot">Lista dla niej: ${CLEAN.join(' · ')}. Dzień wcześniej Zosia dostaje 10-minutowe zadanie, żeby odsłonić powierzchnie.</p>`;
+ return h}
+function cleanerCard(){return `<div class="sect"><h2>Dziś sprzątaczka</h2><span>odhaczcie, co zrobiła</span></div>${CLEAN.map((c,i)=>{const d=S.cl[S.set.cleaner]&&S.cl[S.set.cleaner][i];return `<button class="task ${d?'done':''}" data-cl="${i}"><span class="t">✦</span><span class="x"><span>${esc(c)}</span></span><span class="pts"></span><span class="chk">${TICK}</span></button>`}).join('')}`}
+function rulesView(){return `<div class="sect"><h2>Zasady domu</h2><span>żeby nie zagracić się od nowa</span></div>${RULES.map(r=>`<div class="rule"><b>${esc(r[0])}</b><p>${esc(r[1])}</p></div>`).join('')}<p class="foot">Inspiracje: domowe triki z „Perfekcyjnej Pani Domu”, japońskie metody porządkowania (KonMari, danshari, 5S) i krótkie strefy zamiast wielkich akcji. Opisane naszymi słowami i dopasowane do Waszego domu.</p>`}
+function setView(){const tr=S.set.trash||[];return `<div class="sect"><h2>Ustawienia</h2></div>
+<div class="rule"><b>Kim jesteś na tym telefonie?</b><div class="row">${Object.keys(P).map(p=>`<button class="tab ${who===p?'on':''}" data-pick="${p}">${P[p].n}</button>`).join('')}</div></div>
+<div class="rule"><b>Wracam do domu po wakacjach</b><p>Po wyjeździe albo dłuższej przerwie: jedno kliknięcie i cała rodzina zaczyna od początku. Serie 🔥 liczą się od zera, wszyscy mają komplet zamrożeń ❄️, znikają zaległości i kary za czas, kiedy nas nie było. Wcześniejsze odhaczenia zostają w historii.</p><div class="row">${BACKBTN}</div>${S.restart>START0?`<p><small>Ostatni nowy start: ${new Date(S.restart+'T12:00:00').getDate()} ${MN[new Date(S.restart+'T12:00:00').getMonth()]}</small></p>`:''}</div>
+<div class="rule"><b>Dni odbioru śmieci</b><p>Alba odbiera we wtorek. Kuba dostaje zadanie w poniedziałek wieczorem. Gdyby doszedł inny dzień, zaznacz go tutaj.</p><div class="row">${[1,2,3,4,5,6].map(i=>`<button class="tab ${tr.includes(i)?'on':''}" data-tr="${i}">${DN[i]}</button>`).join('')}</div></div>
+<div class="rule"><b>Najbliższa wizyta sprzątaczki</b><p><input type="date" id="cl" value="${esc(S.set.cleaner||'')}"></p></div>
+<div class="rule"><b>Powiadomienia na telefon</b><p>Zainstaluj darmową aplikację ntfy (App Store), kliknij „+” i dodaj temat: <b>${NT}-${who||'zosia'}</b>. Od tej chwili dostajesz powiadomienie, gdy ktoś inny coś odhaczy. Każda osoba dodaje swój temat — inny dla Zosi, Kuby i Babci.</p></div>
+<div class="rule"><b>Odkurzacz Xiaomi z aplikacji</b><p>Jednorazowo na każdym telefonie: w aplikacji Xiaomi Home dodaj sprzątanie do Siri albo w aplikacji Skróty utwórz skrót o nazwie „Odkurzacz” z akcją Xiaomi Home „rozpocznij sprzątanie”. Od tej chwili przycisk ▶ przy zadaniu uruchamia odkurzacz.</p></div>
+<div class="rule"><b>Na telefon</b><p>iPhone: Safari → Udostępnij → „Do ekranu początkowego”. Aplikacja otworzy się jak zwykła, a odhaczenia widzą wszyscy na żywo.</p></div>`}
+function render(){const t0=today(),ps=people();
+ const all=tasksFor(t0),dn=all.filter(isDone).length,r=all.length?dn/all.length:0;
+ document.getElementById('root').innerHTML=`<header class="hero"><div class="wrap">
+<div class="top"><h1>Dom na błysk</h1><div class="row" style="margin:0"><button class="sw ${S.babcia?'on':''}" data-bab="1" role="switch" aria-checked="${S.babcia}"><i></i><span>Babcia w domu<small>${S.babcia?'TAK — ma swoje zadania':'NIE — zadania robią Zosia i Kuba'}</small></span></button><button class="sw sel ${S.selin?'on':''}" data-sel="1" role="switch" aria-checked="${S.selin}"><i></i><span>Selin w domu<small>${S.selin?'TAK — rozpieszczamy 💖':'NIE — Selin w Szczecinie'}</small></span></button></div></div>
+${S.selin?`<div class="selin">${SELIN}<div><b>Witamy kochaną Funię‑Bunię!</b><span>Będziemy się nią opiekować, kochać i rozpieszczać. Selin ma w domu wakacje od obowiązków 💖</span></div></div>`:`<div class="selin off">${SELIN}<div><b>Selin w Szczecinie</b><span>Życzymy miłej drogi! Czekamy na Funię‑Bunię 💖</span></div></div>`}
+${OFF?'<p class="prev">Podgląd: odhaczenia zapisują się tylko na tym urządzeniu. Wspólna wersja dla całej rodziny będzie na Netlify.</p>':''}<p>${DL[t0.getDay()]}, ${t0.getDate()} ${MN[t0.getMonth()]}. Codziennie trochę, więc nigdy nie trzeba wielkich porządków.</p>
+<div class="bar"><i style="width:${Math.round(r*100)}%"></i></div><div class="sum"><span class="big">${Math.round(r*100)}% dzisiejszego planu</span><span>${dn} z ${all.length} zadań</span></div>
+${scene(r)}</div></header>
+<main class="wrap"><section class="people" style="grid-template-columns:repeat(${ps.length},minmax(0,1fr))">${ps.map(p=>{const wp=weekPts(p),wm=weekMax(p)||1,si=streakInfo(p),st=si.n;return `<button class="pc ${p===who?'me':''}" data-who="${p}"><span class="ring" style="--p:${Math.min(100,Math.round(wp/wm*100))}%;--c:${P[p].c}">${AV[p]}</span><b>${P[p].n}</b><span class="ttl" style="color:${P[p].c}">${P[p].t}</span><small>${wp} / ${wm} gwiazdek w tym tygodniu</small><span class="lvl">🔥 ${st} · ${'❄️'.repeat(si.fr)||'brak zamrożeń'}</span></button>`}).join('')}</section>
+<div class="tabs">${[['dzis','Dziś'],['tydz','Tydzień'],['mies','Miesiąc i rok'],['zas','Zasady'],['set','Ustawienia']].map(([v,l])=>`<button class="tab ${view===v?'on':''}" data-v="${v}">${l}</button>`).join('')}${view==='dzis'?`<button class="tab ${only==='all'?'on':''}" data-only="all">Wszyscy</button>${who?`<button class="tab ${only===who?'on':''}" data-only="${who}">Tylko ja</button>`:''}`:''}</div>
+${view==='dzis'?dayView():view==='tydz'?weekView():view==='mies'?monthView():view==='zas'?rulesView():setView()}
+<p class="foot">Seria jak w Duolingo: liczy się dzień, w którym zrobisz wszystkie swoje zadania. Masz 2 zamrożenia ❄️ — pominięty dzień zjada jedno, a 7 dni z rzędu oddaje jedno. Bez zamrożeń seria przepada, ale można ją uratować w ciągu 2 dni żetonem za 1 zł (BLIK do domowej skarbonki). Wszystko zrobione — nagroda dnia, a w niedzielę po pełnym tygodniu nagroda tygodnia. Coś przeoczone — następnego dnia mała kara na wesoło. Po wakacjach albo dłuższej przerwie przycisk „Wracam do domu po wakacjach” w Ustawieniach pozwala wszystkim zacząć od nowa.</p></main>
+${who?'':`<div class="pick"><div><h2>Kto tu sprząta?</h2><p>Wybierz siebie — ten telefon zapamięta wybór.</p><div class="row">${Object.keys(P).map(p=>`<button data-pick="${p}">${AV[p]}<b>${P[p].n}</b></button>`).join('')}</div></div></div>`}
+<div id="toast" class="toast" role="status"></div>`}
+function store(){try{localStorage.setItem('dom_state',JSON.stringify(S))}catch(e){}}
+function put(path,v){store();if(OFF)return;fetch(DB+'/'+path+'.json',v==null?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(v)}).catch(()=>toast('Brak internetu — zapisano na telefonie'))}
+function pull(){if(OFF)return;fetch(DB+'.json').then(r=>r.json()).then(d=>{d=d||{};
+ if(live&&d.done){const k=key(today()),nd=d.done[k]||{},od=S.done[k]||{};for(const id in nd)if(!od[id]&&nd[id].by!==who){const r=R.find(x=>x.id===id);if(r){toast((P[nd[id].by]?P[nd[id].by].n:'Ktoś')+': '+r.n+' ✓');burst(innerWidth/2,innerHeight*.8,30)}}}
+ S.done=d.done||{};S.month=d.month||{};S.babcia=!!d.babcia;S.selin=!!d.selin;S.set=Object.assign({trash:[2],cleaner:''},d.set||{});S.cl=d.cl||{};S.kara=d.kara||{};S.nagr=d.nagr||{};S.extra=d.extra||{};S.repair=d.repair||{};if(Date.now()-RST>8000)S.restart=d.restart||'';setStart();live=true;store();
+ const a=document.activeElement;if(!(a&&a.id==='cl'))render()}).catch(()=>{})}
+const CHEER=['Błysk!','Dom dziękuje!','Tak trzymać!','Jeszcze chwila i fajrant!','Pięknie!'];
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+ if(ds.pick){who=ds.pick;try{localStorage.setItem('dom_who',who)}catch(_){}render();return}
+ if(ds.who){only=only===ds.who?'all':ds.who;view='dzis';render();return}
+ if(ds.v){view=ds.v;render();return}
+ if(ds.only){only=ds.only;render();return}
+ if(ds.back){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Na pewno? Kliknij jeszcze raz — serie wszystkich zaczną od zera';return}
+  S.restart=key(today());RST=Date.now();setStart();put('restart',S.restart);notify('🧳 Wróciliśmy do domu! Serie zaczynają od nowa: dziś dzień pierwszy, bez zaległości i bez kar.');burst(innerWidth/2,innerHeight*.35,140,1.4);toast('Witajcie w domu! Zaczynamy od nowa 🧳');view='dzis';render();scrollTo(0,0);return}
+ if(ds.sel){S.selin=!S.selin;put('selin',S.selin);if(!S.selin)notify('🚗 Selin wraca do Szczecina — życzymy miłej drogi! 💖');if(S.selin){notify('💖 Funia‑Bunia jest w domu! Rozpieszczamy Selin 💖');burst(innerWidth/2,innerHeight*.3,120,1.3)}render();return}
+ if(ds.bab){S.babcia=!S.babcia;put('babcia',S.babcia);notify(S.babcia?'Babcia jest w domu — zmywarka, odkurzacz i podłogi przechodzą na nią':'Babcia wyjechała — zadania wracają do Zosi i Kuby');toast(S.babcia?'Babcia w domu: zmywarka, kuchnia wieczorem, odkurzacz i podłogi są jej':'Babcia wyjechała: zadania wracają do Zosi i Kuby');render();return}
+ if(ds.tr){const i=+ds.tr,a=S.set.trash||[];S.set.trash=a.includes(i)?a.filter(x=>x!==i):a.concat(i).sort();put('set/trash',S.set.trash);render();return}
+ if(ds.exform!==undefined){form=ds.exform==='1';render();if(form){const i=document.getElementById('exn');if(i)i.focus()}return}
+ if(ds.exadd){const n=(document.getElementById('exn').value||'').trim(),o=(document.querySelector('input[name=exo]:checked')||{}).value,dd=document.getElementById('exd').value||key(today());if(!n){toast('Wpisz, co trzeba zrobić');return}
+  const id='x'+Date.now().toString(36),v={n,o,by:who||'zosia',at:Date.now()};S.extra[dd]=S.extra[dd]||{};S.extra[dd][id]=v;put('extra/'+dd+'/'+id,v);
+  const kiedy=dd===key(today())?'dziś':new Date(dd+'T12:00:00').toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+  notifyTo(o,'💌 '+(P[who]?P[who].n:'Ktoś')+' prosi: '+n+' ('+kiedy+'). Dziękuję! 💛');form=false;toast('Prośba wysłana 💌');render();return}
+ if(ds.ex){const k=ds.exk,x=S.extra[k]&&S.extra[k][ds.ex];if(!x)return;x.done=x.done?null:{by:who||'zosia',at:Date.now()};if(!x.done)delete x.done;put('extra/'+k+'/'+ds.ex+'/done',x.done||null);
+  if(x.done){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,50);toast('Zrobione — dziękujemy! 💛');notifyTo(x.by,'💛 '+(P[who]?P[who].n:'Ktoś')+' zrobił(a) Twoją prośbę: '+x.n)}render();return}
+ if(ds.exdel){const k=ds.exk;if(S.extra[k])delete S.extra[k][ds.exdel];put('extra/'+k+'/'+ds.exdel,null);render();return}
+ if(ds.repbuy){const p=ds.repbuy;S.repair[p]=S.repair[p]||{};for(const k of ds.repk.split(',')){S.repair[p][k]={by:who||p,at:Date.now(),ok:false};put('repair/'+p+'/'+k,S.repair[p][k])}notifyTo('zosia','🪙 '+P[p].n+' kupuje żeton za 1 zł (BLIK), żeby uratować serię. Sprawdź przelew i zatwierdź w aplikacji.');toast('Zgłoszone — Mama zatwierdzi po sprawdzeniu BLIKa');render();return}
+ if(ds.repok){const p=ds.repok;S.repair[p]=S.repair[p]||{};for(const k of ds.repk.split(',')){S.repair[p][k]=Object.assign(S.repair[p][k]||{},{ok:true,okAt:Date.now()});put('repair/'+p+'/'+k,S.repair[p][k])}notifyTo(p,'🔥 Seria uratowana! Żeton zaksięgowany.');burst(innerWidth/2,innerHeight*.4,120,1.3);toast('Seria przywrócona 🔥');render();return}
+ if(ds.kara||ds.nagr){const f=ds.kara?'kara':'nagr',p=ds.kara||ds.nagr,k=key(today());S[f][k]=S[f][k]||{};const v=S[f][k][p]?null:true;if(v)S[f][k][p]=v;else delete S[f][k][p];put(f+'/'+k+'/'+p,v);if(v)notify(P[p].n+(f==='kara'?': kara odpracowana 💪':': odebrał(a) nagrodę 🎉'));if(v){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,60);toast(f==='kara'?'Odpracowane! Czysta karta.':'Należy się! 🎉')}render();return}
+ if(ds.cl!==undefined){const c=S.set.cleaner;S.cl[c]=S.cl[c]||{};const v=S.cl[c][ds.cl]?null:true;if(v)S.cl[c][ds.cl]=v;else delete S.cl[c][ds.cl];put('cl/'+c+'/'+ds.cl,v);render();return}
+ if(ds.m){const ym=today().getFullYear()+'-'+pad(today().getMonth()+1);S.month[ym]=S.month[ym]||{};const v=S.month[ym][ds.m]?null:{by:who||'zosia',at:Date.now()};if(v)S.month[ym][ds.m]=v;else delete S.month[ym][ds.m];put('month/'+ym+'/'+ds.m,v);if(v){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,40)}render();return}
+ if(ds.id){const k=ds.k;S.done[k]=S.done[k]||{};const v=S.done[k][ds.id]?null:{by:who||'zosia',at:Date.now()};if(v)S.done[k][ds.id]=v;else delete S.done[k][ds.id];put('done/'+k+'/'+ds.id,v);if(v){const tt=tasksFor(today()).concat(late()).find(t=>t.id===ds.id&&t.k===k);if(tt)notify((P[who]?P[who].n:'Ktoś')+': '+tt.n+' ✓')}
+  if(v){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,36);toast(CHEER[Math.floor(Math.random()*CHEER.length)]);
+   const p=tasksFor(today()).find(t=>t.id===ds.id);if(p&&tasksFor(today()).filter(t=>t.o===p.o).every(isDone)){setTimeout(()=>{burst(innerWidth/2,innerHeight*.9,120,1.4);toast(P[p.o].n+': wszystko na dziś zrobione! 🔥')},400)}}
+  render();return}});
+document.addEventListener('change',e=>{if(e.target.id==='cl'){S.set.cleaner=e.target.value;put('set/cleaner',S.set.cleaner);render()}});
+render();pull();if(!OFF)try{const es=new EventSource(DB+'.json');es.addEventListener('put',pull);es.addEventListener('patch',pull)}catch(e){}setInterval(pull,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+
+}
+</script></body></html>
