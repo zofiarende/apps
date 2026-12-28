@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voucher na masaż — DRAUPADI, kameralne studio jogi w Ślęzie</title>
+<meta name="claude:search" content="Jednostronicowa strona sprzedażowa vouchera na masaż i lekcję jogi w kameralnym studiu Draupadi w Ślęzie pod Wrocławiem. Można wybrać jeden z trzech voucherów, przeczytać o rodzajach masaży i zasadach rezerwacji, a potem przejść do płatności. Spokojna, premium oprawa w bieli, granacie i oliwce, z motywem lotosu. Rodzaj strony: landing page, oferta prezentowa, strona docelowa kampanii reklamowej.">
+<meta name="description" content="Voucher na masaż 60 lub 90 minut albo prywatną lekcję jogi w kameralnym studiu Draupadi w Ślęzie pod Wrocławiem. Ważny 3 miesiące. Poświąteczna cena do 6 stycznia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#3F4740;        /* ciemna oliwka — główny kolor tekstu, jak na cenniku */
+    --navy-soft:#4F5950;
+    --olive:#687765;
+    --olive-deep:#4F5950;
+    --cream:#FDFBF7;
+    --cream-2:#F5F1E8;
+    --gold:#C6B8A2;        /* piaskowy akcent zamiast złota */
+    --ink:#3F4740;
+    --muted:#8A8F86;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-weight:300;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;line-height:1.15}
+
+  /* ---------- top bar ---------- */
+  header{
+    position:sticky;top:0;z-index:30;
+    background:rgba(251,248,243,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(31,42,55,.08);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy)}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand-name{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.3em;text-transform:uppercase;color:#3F4740}
+  .brand-sub{display:block;font-family:'Jost',sans-serif;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:1px}
+  .bar-cta{
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    padding:11px 22px;border-radius:2px;text-decoration:none;
+    background:var(--navy);color:var(--cream);
+    transition:background .25s;
+    white-space:nowrap;
+  }
+  .bar-cta:hover{background:var(--olive-deep)}
+  @media(max-width:620px){.bar-cta{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(110% 85% at 80% 14%, rgba(198,184,162,.20) 0%, rgba(198,184,162,0) 60%),
+      linear-gradient(170deg,#FDFBF7 0%,#F7F4EC 100%);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:'';position:absolute;inset:0;
+    background-image:radial-gradient(rgba(104,119,101,.05) 1px, transparent 1px);
+    background-size:22px 22px;pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;padding:76px 0 84px}
+  @media(max-width:860px){.hero-inner{grid-template-columns:1fr;gap:38px;padding:52px 0 60px}}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--olive-deep);
+    margin-bottom:20px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--olive)}
+  h1{font-size:clamp(40px,6.2vw,62px);color:var(--navy);margin-bottom:8px}
+  h1 em{font-style:italic;color:var(--olive-deep)}
+  .lede{font-size:18px;color:var(--muted);max-width:30em;margin:18px 0 30px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{
+    display:inline-block;text-decoration:none;text-align:center;
+    font-size:14px;letter-spacing:.14em;text-transform:uppercase;
+    padding:16px 34px;border-radius:2px;transition:all .25s;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--navy);color:var(--cream);box-shadow:0 10px 26px -14px rgba(31,42,55,.8)}
+  .btn-primary:hover{background:var(--olive-deep);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--navy);border:1px solid rgba(31,42,55,.28)}
+  .btn-ghost:hover{border-color:var(--navy);background:rgba(31,42,55,.04)}
+  .hero-note{font-size:13px;color:var(--muted);margin-top:16px}
+
+  /* voucher card visual */
+  .card-visual{
+    position:relative;aspect-ratio:1.5/1;overflow:hidden;
+    background:#FDFBF7;
+    box-shadow:0 28px 56px -32px rgba(79,89,80,.4);
+    display:flex;align-items:center;justify-content:center;padding:26px;
+  }
+  .card-branch{position:absolute;top:-30px;right:-24px;pointer-events:none;opacity:.6}
+  .card-visual-in{position:relative;text-align:center;z-index:2}
+  .cv-brand{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:.3em;text-transform:uppercase;color:#3F4740}
+  .cv-sub{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--olive);margin-top:3px}
+  .cv-rule{width:48px;height:1px;background:var(--gold);margin:16px auto}
+  .cv-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,40px);letter-spacing:.14em;text-transform:uppercase;color:#3F4740;margin-bottom:12px}
+  .cv-lines{font-family:'Cormorant Garamond',serif;font-size:clamp(15px,2vw,19px);line-height:1.85;color:#4F5950}
+  .cv-foot{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+
+  /* ---------- band ---------- */
+  .band{background:var(--cream-2);color:var(--olive-deep);border-top:1px solid rgba(104,119,101,.14);border-bottom:1px solid rgba(104,119,101,.14)}
+  .band .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;padding:16px 24px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-align:center}
+  .band span{opacity:.88}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  @media(max-width:860px){section{padding:58px 0}}
+  .sec-head{text-align:center;max-width:36em;margin:0 auto 46px}
+  .sec-head h2{font-size:clamp(30px,4.4vw,42px);color:var(--navy);margin-bottom:12px}
+  .sec-head p{color:var(--muted)}
+
+  /* price cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:860px){.cards{grid-template-columns:1fr;max-width:460px;margin:0 auto}}
+  .card{
+    background:#fff;border:1px solid rgba(31,42,55,.10);border-radius:3px;
+    padding:34px 28px 30px;display:flex;flex-direction:column;position:relative;
+    transition:box-shadow .3s, transform .3s, border-color .3s;
+  }
+  .card:hover{box-shadow:0 26px 50px -30px rgba(31,42,55,.4);transform:translateY(-3px);border-color:rgba(185,151,91,.5)}
+  .card.featured{border-color:var(--gold);box-shadow:0 20px 44px -28px rgba(185,151,91,.75)}
+  .tag{
+    position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+    background:var(--gold);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    padding:5px 14px;border-radius:2px;white-space:nowrap;
+  }
+  .card h3{font-size:26px;color:var(--navy);margin-bottom:4px}
+  .card .dur{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+  .price-row{display:flex;align-items:baseline;gap:11px;margin-bottom:6px}
+  .price{font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--navy);line-height:1}
+  .price-was{font-size:15px;color:var(--muted);text-decoration:line-through}
+  .price-note{font-size:12.5px;color:var(--olive-deep);margin-bottom:22px}
+  .card ul{list-style:none;margin-bottom:26px;flex:1}
+  .card li{font-size:14.5px;color:var(--muted);padding-left:20px;position:relative;margin-bottom:9px}
+  .card li::before{content:'';position:absolute;left:0;top:11px;width:7px;height:7px;border-radius:50%;background:var(--olive);opacity:.65}
+  .card .btn{width:100%;padding:14px 10px}
+
+  /* massage types */
+  .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(31,42,55,.10);border:1px solid rgba(31,42,55,.10);border-radius:3px;overflow:hidden}
+  .type{background:var(--cream);padding:28px 24px}
+  .type h4{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--navy);margin-bottom:7px}
+  .type p{font-size:14px;color:var(--muted)}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;counter-reset:s}
+  @media(max-width:760px){.steps{grid-template-columns:1fr;gap:26px}}
+  .step{counter-increment:s;position:relative;padding-top:52px}
+  .step::before{
+    content:counter(s);position:absolute;top:0;left:0;
+    font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--gold);line-height:1;
+  }
+  .step h4{font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--navy);margin-bottom:8px}
+  .step p{font-size:15px;color:var(--muted)}
+
+  /* studio */
+  .studio{background:linear-gradient(170deg,#F5F1E8 0%,#FDFBF7 100%)}
+  .studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  @media(max-width:860px){.studio-grid{grid-template-columns:1fr;gap:34px}}
+  .studio h2{font-size:clamp(28px,4vw,38px);color:var(--navy);margin-bottom:16px}
+  .studio p{color:var(--muted);margin-bottom:14px}
+  .quote{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;color:var(--navy);
+    border-left:2px solid var(--gold);padding-left:20px;margin:24px 0;line-height:1.4;
+  }
+  .facts{list-style:none}
+  .facts li{font-size:15px;color:var(--muted);padding:13px 0;border-bottom:1px solid rgba(31,42,55,.10);display:flex;gap:14px}
+  .facts li:last-child{border-bottom:none}
+  .facts strong{color:var(--navy);font-weight:400;min-width:92px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding-top:3px}
+
+  /* faq */
+  details{border-bottom:1px solid rgba(31,42,55,.12);padding:20px 0}
+  details summary{
+    cursor:pointer;list-style:none;font-size:17px;color:var(--navy);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    font-family:'Cormorant Garamond',serif;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:'+';color:var(--gold);font-size:22px;flex:none;line-height:1}
+  details[open] summary::after{content:'–'}
+  details p{font-size:15px;color:var(--muted);margin-top:12px;max-width:52em}
+
+  /* final cta */
+  .final{background:var(--cream-2);color:var(--ink);text-align:center;border-top:1px solid rgba(104,119,101,.16)}
+  .final h2{font-size:clamp(30px,4.4vw,44px);color:var(--navy);margin-bottom:14px}
+  .final p{color:var(--muted);max-width:30em;margin:0 auto 32px}
+    .final .btn-ghost{color:var(--navy);border-color:rgba(79,89,80,.3)}
+
+  footer{background:var(--cream);color:var(--muted);font-size:13.5px;padding:38px 0;border-top:1px solid rgba(104,119,101,.14)}
+  .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  footer a{color:var(--olive-deep);text-decoration:none;border-bottom:1px solid rgba(104,119,101,.3)}
+  footer a:hover{color:var(--navy)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Draupadi — kameralne studio jogi">
+<svg style="width:34px;height:38px;flex:none" viewBox="0 0 200 220" fill="none" stroke="#687765" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 208 Q70 150 168 14"/><path d="M24.0 195.6 Q31.7 182.2 22.6 166.7 Q15.1 183.0 24.0 195.6 Z"/><path d="M35.0 183.7 Q47.9 191.4 63.1 182.8 Q47.3 175.2 35.0 183.7 Z"/><path d="M46.5 170.7 Q53.3 157.8 44.1 143.5 Q37.6 159.1 46.5 170.7 Z"/><path d="M58.7 156.5 Q71.0 163.3 85.0 154.7 Q70.0 148.0 58.7 156.5 Z"/><path d="M71.4 141.1 Q77.4 128.8 68.4 115.7 Q62.6 130.6 71.4 141.1 Z"/><path d="M84.7 124.6 Q96.5 130.7 109.3 122.3 Q95.1 116.4 84.7 124.6 Z"/><path d="M98.6 106.9 Q104.1 95.3 95.3 83.3 Q90.2 97.3 98.6 106.9 Z"/><path d="M113.1 88.1 Q124.2 93.7 136.0 85.5 Q122.6 80.2 113.1 88.1 Z"/><path d="M128.2 68.2 Q133.1 57.3 124.7 46.3 Q120.2 59.4 128.2 68.2 Z"/><path d="M143.9 47.0 Q154.3 52.0 165.0 44.2 Q152.6 39.5 143.9 47.0 Z"/><path d="M160.2 24.8 Q164.6 14.7 156.7 4.7 Q152.6 16.8 160.2 24.8 Z"/></svg>
+      <span>
+        <span class="brand-name">Draupadi</span>
+        <span class="brand-sub">Kameralne studio jogi</span>
+      </span>
+    </a>
+    <a class="bar-cta" href="#vouchery">Wybierz voucher</a>
+  </div>
+</header>
+
+<div id="top" class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">Ślęza pod Wrocławiem</span>
+      <h1>Chwila tylko<br><em>dla Ciebie</em></h1>
+      <p class="lede">Voucher na masaż albo prywatną lekcję jogi w kameralnym studiu, w którym nie ma tłumu, muzyki z głośnika nad głową i pośpiechu. Dziesięć minut od Bielan, jedna piosenka od domu.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#vouchery">Wybierz voucher</a>
+        <a class="btn btn-ghost" href="#jak-to-dziala">Jak to działa</a>
+      </div>
+      <p class="hero-note">Poświąteczna cena ważna do 6 stycznia · voucher ważny 3 miesiące · wysyłamy w PDF tego samego dnia</p>
+    </div>
+    <div class="card-visual" role="img" aria-label="Voucher Draupadi: kremowa karta z gałązką oliwną, napisem VOUCHER i cenami">
+      <div class="card-branch"><svg style="width:132px;height:145px" viewBox="0 0 200 220" fill="none" stroke="#687765" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 208 Q70 150 168 14"/><path d="M24.0 195.6 Q31.7 182.2 22.6 166.7 Q15.1 183.0 24.0 195.6 Z"/><path d="M35.0 183.7 Q47.9 191.4 63.1 182.8 Q47.3 175.2 35.0 183.7 Z"/><path d="M46.5 170.7 Q53.3 157.8 44.1 143.5 Q37.6 159.1 46.5 170.7 Z"/><path d="M58.7 156.5 Q71.0 163.3 85.0 154.7 Q70.0 148.0 58.7 156.5 Z"/><path d="M71.4 141.1 Q77.4 128.8 68.4 115.7 Q62.6 130.6 71.4 141.1 Z"/><path d="M84.7 124.6 Q96.5 130.7 109.3 122.3 Q95.1 116.4 84.7 124.6 Z"/><path d="M98.6 106.9 Q104.1 95.3 95.3 83.3 Q90.2 97.3 98.6 106.9 Z"/><path d="M113.1 88.1 Q124.2 93.7 136.0 85.5 Q122.6 80.2 113.1 88.1 Z"/><path d="M128.2 68.2 Q133.1 57.3 124.7 46.3 Q120.2 59.4 128.2 68.2 Z"/><path d="M143.9 47.0 Q154.3 52.0 165.0 44.2 Q152.6 39.5 143.9 47.0 Z"/><path d="M160.2 24.8 Q164.6 14.7 156.7 4.7 Q152.6 16.8 160.2 24.8 Z"/></svg></div>
+      <div class="card-visual-in">
+        <p class="cv-brand">Draupadi</p>
+        <p class="cv-sub">Kameralne studio jogi</p>
+        <div class="cv-rule"></div>
+        <p class="cv-title">Voucher</p>
+        <p class="cv-lines">masaż 60 min · 180 zł<br>masaż 90 min · 245 zł<br>joga 1:1 · 160 zł</p>
+        <p class="cv-foot">Ważny 3 miesiące · draupadi.online</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <span>Grupy do 6 osób</span>
+    <span>Masaż u jednej osoby, od początku do końca</span>
+    <span>Parking pod studiem</span>
+  </div>
+</div>
+
+<section id="vouchery">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Trzy vouchery do wyboru</h2>
+      <p>Każdy w eleganckim PDF-ie z imieniem osoby obdarowanej — możesz go wydrukować albo wysłać wiadomością. Jeśli wolisz papier, przygotuję wypisany ręcznie do odbioru w studiu.</p>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <h3>Masaż</h3>
+        <p class="dur">60 minut</p>
+        <div class="price-row">
+          <span class="price">180 zł</span>
+          <span class="price-was">200 zł</span>
+        </div>
+        <p class="price-note">Cena do 6 stycznia</p>
+        <ul>
+          <li>Do wyboru: odprężający, klasyczny, sportowy, gorącymi kamieniami lub energetyzujący</li>
+          <li>Rozmowa o tym, co boli i czego potrzebujesz, zanim zaczniemy</li>
+          <li>Ważny 3 miesiące od zakupu</li>
+        </ul>
+        <a class="btn btn-ghost" data-buy="masaz-60" href="#kontakt">Kupuję</a>
+      </div>
+
+      <div class="card featured">
+        <span class="tag">Najczęściej wybierany</span>
+        <h3>Masaż</h3>
+        <p class="dur">90 minut</p>
+        <div class="price-row">
+          <span class="price">245 zł</span>
+          <span class="price-was">270 zł</span>
+        </div>
+        <p class="price-note">Cena do 6 stycznia</p>
+        <ul>
+          <li>Pół godziny więcej — tyle, ile potrzeba, żeby plecy naprawdę odpuściły</li>
+          <li>Te same rodzaje masażu do wyboru</li>
+          <li>Ważny 3 miesiące od zakupu</li>
+        </ul>
+        <a class="btn btn-primary" data-buy="masaz-90" href="#kontakt">Kupuję</a>
+      </div>
+
+      <div class="card">
+        <h3>Joga 1:1</h3>
+        <p class="dur">60 minut</p>
+        <div class="price-row">
+          <span class="price">160 zł</span>
+          <span class="price-was">175 zł</span>
+        </div>
+        <p class="price-note">Cena do 6 stycznia</p>
+        <ul>
+          <li>Praktyka ułożona pod jedną osobę i jej ciało, nie pod grupę</li>
+          <li>Dobre wejście dla kogoś, kto „nie umie się zginać”</li>
+          <li>Ważny 3 miesiące od zakupu</li>
+        </ul>
+        <a class="btn btn-ghost" data-buy="joga-1-1" href="#kontakt">Kupuję</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;padding-top:0">
+  <div class="wrap" style="padding-top:70px">
+    <div class="sec-head">
+      <h2>Rodzaje masażu</h2>
+      <p>Wybór nie musi zapaść przy zakupie — osoba z voucherem decyduje na miejscu, po krótkiej rozmowie.</p>
+    </div>
+    <div class="types">
+      <div class="type"><h4>Odprężający</h4><p>Wolne, długie ruchy. Dla kogoś, kto od miesięcy nie wyłączył głowy.</p></div>
+      <div class="type"><h4>Klasyczny</h4><p>Konkretna praca na napiętych partiach — kark, barki, dolne plecy.</p></div>
+      <div class="type"><h4>Sportowy</h4><p>Mocniejszy, dla osób trenujących i dla spiętych mięśni po obciążeniu.</p></div>
+      <div class="type"><h4>Gorącymi kamieniami</h4><p>Ciepło bazaltu rozpuszcza spięcia tam, gdzie same dłonie nie sięgają.</p></div>
+      <div class="type"><h4>Energetyzujący</h4><p>Dla kogoś, kto wychodzi z masażu nie po to, żeby zasnąć, tylko żeby ruszyć dalej.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="jak-to-dziala">
+  <div class="wrap">
+    <div class="sec-head"><h2>Jak to działa</h2></div>
+    <div class="steps">
+      <div class="step">
+        <h4>Wybierasz i płacisz</h4>
+        <p>Klikasz „Kupuję”, płacisz kartą albo BLIK-iem. Bezpieczna płatność, bez zakładania konta.</p>
+      </div>
+      <div class="step">
+        <h4>Dostajesz voucher</h4>
+        <p>Elegancki PDF na maila tego samego dnia — z imieniem osoby obdarowanej, numerem i datą ważności. Do wydrukowania lub wysłania dalej.</p>
+      </div>
+      <div class="step">
+        <h4>Umawiacie termin</h4>
+        <p>Osoba z voucherem pisze SMS-em albo na WhatsApp, podaje numer vouchera i wybieracie termin. Masaże odbywają się w studiu przy Głównej 3 w Ślęzie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="studio">
+  <div class="wrap studio-grid">
+    <div>
+      <h2>Kameralne studio jogi Draupadi</h2>
+      <p>Małe studio pod Wrocławiem, w którym prowadzę zajęcia dla grup do sześciu osób i masaże — sama, od pierwszego do ostatniego ruchu. Bez recepcji, bez karnetu na rok, bez muzyki z listy przebojów.</p>
+      <p class="quote">Joga to nie dotykanie palców stóp.</p>
+      <p>Przychodzą tu osoby, które próbowały dużych klubów i nie wróciły. Zwykle zostają.</p>
+    </div>
+    <div>
+      <ul class="facts">
+        <li><strong>Adres</strong><span>Główna 3, 55-040 Ślęza — 10 minut od Bielan Wrocławskich, parking pod budynkiem</span></li>
+        <li><strong>Masaże</strong><span>60 lub 90 minut, w godzinach ustalanych indywidualnie</span></li>
+        <li><strong>Joga</strong><span>Grupy pon.–czw. 18:30 i 20:00, pt. 18:30, sobota rano · zajęcia 1:1 po umówieniu</span></li>
+        <li><strong>Kontakt</strong><span>784 074 478 (także WhatsApp) · <a href="mailto:zofia.rende@gmail.com" style="color:var(--olive-deep)">zofia.rende@gmail.com</a></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap" style="max-width:780px">
+    <div class="sec-head"><h2>Dobrze wiedzieć</h2></div>
+    <details open>
+      <summary>Jak długo ważny jest voucher?</summary>
+      <p>Trzy miesiące od dnia zakupu. Data jest wydrukowana na voucherze, więc nie trzeba jej nigdzie szukać.</p>
+    </details>
+    <details>
+      <summary>Czy mogę przenieść termin?</summary>
+      <p>Tak, bez żadnych kosztów — najpóźniej 24 godziny przed wizytą. Przy późniejszym odwołaniu albo nieobecności wizyta niestety przepada; w tak małym studiu tego miejsca nie da się już nikomu oddać.</p>
+    </details>
+    <details>
+      <summary>Czy voucher może wykorzystać ktoś inny?</summary>
+      <p>Tak. Voucher nie jest imienny w sensie formalnym — imię na nim jest po to, żeby ładnie wyglądał jako prezent. Liczy się numer.</p>
+    </details>
+    <details>
+      <summary>Nigdy nie byłam na masażu / nie ćwiczę. To dla mnie?</summary>
+      <p>Tak. Przed pierwszym razem rozmawiamy kilka minut o tym, co boli, czego nie lubisz i czego się obawiasz, i dopiero potem decydujemy o rodzaju masażu i jego mocy.</p>
+    </details>
+    <details>
+      <summary>Chcę voucher na papierze, nie w PDF-ie.</summary>
+      <p>Napisz po zakupie — wypiszę voucher na firmowym druku i odbierzesz go w studiu przy Głównej 3.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final" id="kontakt">
+  <div class="wrap">
+    <h2>Zostało kilka dni</h2>
+    <p>Poświąteczna cena obowiązuje do 6 stycznia. Potem wracają stawki z cennika.</p>
+    <div class="hero-actions" style="justify-content:center">
+      <a class="btn btn-primary" href="#vouchery">Wybierz voucher</a>
+      <a class="btn btn-ghost" href="tel:+48784074478">Zadzwoń: 784 074 478</a>
+    </div>
+    <p style="font-size:13.5px;margin-top:26px;color:var(--muted)">Masz pytanie przed zakupem? Napisz na WhatsApp pod ten sam numer albo na zofia.rende@gmail.com — odpisuję tego samego dnia.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>DRAUPADI · Kameralne studio jogi · Główna 3, 55-040 Ślęza</span>
+    <span>784 074 478 · <a href="mailto:zofia.rende@gmail.com">zofia.rende@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+  /* Przyciski "Kupuję" — po podpięciu płatności podmieniamy href na linki Stripe.
+     Do czasu podpięcia kierują do sekcji kontaktowej, żeby nikt nie trafił w pustkę. */
+  const STRIPE_LINKS = {
+    'masaz-60': '',   // <- link Stripe: voucher masaż 60 min, 180 zł
+    'masaz-90': '',   // <- link Stripe: voucher masaż 90 min, 245 zł
+    'joga-1-1': ''    // <- link Stripe: voucher joga 1:1, 160 zł
+  };
+  document.querySelectorAll('[data-buy]').forEach(a => {
+    const link = STRIPE_LINKS[a.dataset.buy];
+    if (link) { a.href = link; a.removeAttribute('target'); }
+    a.addEventListener('click', () => {
+      /* pomiar konwersji: po podpięciu Google Ads wstawiamy tu gtag('event', 'conversion', {...}) */
+      if (window.gtag) window.gtag('event', 'klik_kupuje', { voucher: a.dataset.buy });
+    });
+  });
+</script>
+
+</body>
+</html>
