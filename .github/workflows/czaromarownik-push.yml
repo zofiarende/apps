@@ -1,0 +1,22 @@
+name: Czaromarownik – przypomnienie o 9:00
+on:
+  schedule:
+    - cron: '7 5,6 * * *'   # 7:07 czasu warszawskiego zimą i latem; skrypt wysyła tylko z przebiegu o 7:xx, z dostarczeniem na 9:00
+  workflow_dispatch:
+    inputs:
+      teraz:
+        description: 'Wyślij od razu (test)'
+        type: boolean
+        default: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: node czaromarownik-push/send.mjs
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          CZAR_KOD: ${{ secrets.CZAR_KOD }}
+          FORCE: ${{ inputs.teraz && '1' || '0' }}

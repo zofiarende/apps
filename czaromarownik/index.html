@@ -320,6 +320,9 @@
     background:linear-gradient(to bottom, rgba(60,40,20,.05), rgba(40,25,10,.45)); z-index:5}
   .stub{position:fixed; z-index:60; pointer-events:none; background:url(img/ramki/papier.jpg) center/cover #f1e4cb;
     filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+
+  .pushmsg{max-width:320px; margin:6px auto 0; font-size:13px; line-height:1.4; color:#e9dcc3; text-align:center; min-height:0}
+  #pushbtn.on{border-color:rgba(140,190,120,.8)}
 </style>
 </head>
 <body>
@@ -363,7 +366,7 @@
   <div class="controls">
     <button id="prev" data-u="prev">↶ Przyklej z powrotem</button>
     <button id="flip" data-u="flip">Odwróć kartkę</button>
-    <button id="tear" class="primary" data-u="tear">Zerwij kartkę ↗</button><div class="tearhint" data-u="tearhint">przytrzymaj kartkę i pociągnij w górę, by ją zerwać</div><button id="calbtn" class="calbtn" type="button" data-u="calbtn">📅 Jaga w kalendarzu telefonu</button>
+    <button id="tear" class="primary" data-u="tear">Zerwij kartkę ↗</button><div class="tearhint" data-u="tearhint">przytrzymaj kartkę i pociągnij w górę, by ją zerwać</div><button id="calbtn" class="calbtn" type="button" data-u="calbtn">📅 Jaga w kalendarzu telefonu</button><button id="pushbtn" class="calbtn" type="button">🔔 Przypominaj mi codziennie o 9:00</button><div id="pushmsg" class="pushmsg"></div>
   </div>
   <div class="daynav"><button id="dayPrev2" aria-label="Poprzedni dzień" data-u="yday">‹ wczoraj</button><div class="counter" id="counter"></div><button id="dayNext2" aria-label="Następny dzień" data-u="tmrw">jutro ›</button></div>
   <div class="jump"><span data-u="jump">idź do dnia:</span> <input type="date" id="jump" min="2026-11-01" max="2026-12-31"></div>
@@ -488,7 +491,7 @@ const U_EXTRA={
      plan:'Ta kartka jest jeszcze w przygotowaniu.',kartka:(n,m,y,i,t)=>`${n} ${m} ${y} · kartka ${i} z ${t}`,koniec:'Koniec wersji próbnej · rok 2027 wkrótce',
      ksiega:'Księga Jagi',uwaga:'Uwaga Jagi.',zrodla:'Źródła:',zamknij:'Zamknij',skopiowano:'Skopiowano ✓',
      hits:['Plum!','Bul bul!','Do kociołka!','Trafione!'],miss:'Pudło!',cat:'Miau. Moje.',
-     kodq:'Masz kod dostępu?',kodph:'np. JAGA-XXXX-XXXX',kodbtn:'Otwórz rok 2027',kodwait:'Kociołek się otwiera…',kodok:'Gotowe. Rok 2027 jest Twój ✨',kodbad:'Ten kod nie pasuje. Sprawdź litery i spróbuj jeszcze raz.',kodnet:'Potrzebny internet przy pierwszym otwarciu. Spróbuj za chwilę.',endh2:'Do zobaczenia<br>w 2028',endp2:'To była ostatnia kartka roku 2027. Dziękuję, że Jaga była z Tobą codziennie. Kolejny rok już się warzy.',endk:'Czaromarownik · kalendarz Jagi',endh:'Rok 2027<br>już się warzy',endp:'To była wersja próbna: listopad i grudzień 2026. Cały rok 2027, czyli 365 kartek, Księga Jagi, niebo dnia i tranzyty, jest w kociołku. Zostaw e-mail, a dam Ci znać pierwszej, z rabatem dla tych, którzy byli tu od początku.',
+     pushoff:'🔔 Przypominaj mi codziennie o 9:00',pushon:'🔔 Przypomnienia o 9:00 włączone · wyłącz',pushios:'Na iPhonie przypomnienia działają w aplikacji dodanej do ekranu: Safari → Udostępnij → „Do ekranu początkowego”. Potem otwórz Czaromarownika z ikony i włącz je tutaj.',pushok:'Gotowe. Jutro o 9:00 Jaga zapuka z nową kartką 🌿',pushno:'Telefon zablokował powiadomienia. Włączysz je w Ustawieniach → Powiadomienia.',pushoffok:'Przypomnienia wyłączone.',pushna:'Ta przeglądarka nie obsługuje powiadomień.',kodq:'Masz kod dostępu?',kodph:'np. JAGA-XXXX-XXXX',kodbtn:'Otwórz rok 2027',kodwait:'Kociołek się otwiera…',kodok:'Gotowe. Rok 2027 jest Twój ✨',kodbad:'Ten kod nie pasuje. Sprawdź litery i spróbuj jeszcze raz.',kodnet:'Potrzebny internet przy pierwszym otwarciu. Spróbuj za chwilę.',endh2:'Do zobaczenia<br>w 2028',endp2:'To była ostatnia kartka roku 2027. Dziękuję, że Jaga była z Tobą codziennie. Kolejny rok już się warzy.',endk:'Czaromarownik · kalendarz Jagi',endh:'Rok 2027<br>już się warzy',endp:'To była wersja próbna: listopad i grudzień 2026. Cały rok 2027, czyli 365 kartek, Księga Jagi, niebo dnia i tranzyty, jest w kociołku. Zostaw e-mail, a dam Ci znać pierwszej, z rabatem dla tych, którzy byli tu od początku.',
      email:'twój e-mail',zgoda:'Zgadzam się na przesłanie informacji o premierze Czaromarownika 2027 na podany adres.',kto:'Kto przetwarza dane?',
      rodo:'Administratorem danych jest Zofia Rende (kontakt: zofia.rende@gmail.com). Adres e-mail przetwarzam wyłącznie, by poinformować o premierze i ofercie Czaromarownika 2027 (art. 6 ust. 1 lit. a RODO), do czasu wycofania zgody, nie dłużej niż do końca 2027 roku. Zgodę możesz w każdej chwili wycofać mailem. Masz prawo dostępu do danych, ich sprostowania, usunięcia i skargi do Prezesa UODO. Dane przechowuje dostawca hostingu Netlify.',
      zapisz:'Zapisz mnie ✦',ok:'Zapisane. Jaga da znać, gdy kociołek się zagotuje.',err:'Coś nie zadziałało. Sprawdź internet i spróbuj jeszcze raz.',
@@ -503,7 +506,7 @@ const U_EXTRA={
      plan:'Ця сторінка ще готується.',kartka:(n,m,y,i,t)=>`${n} ${m} ${y} · сторінка ${i} з ${t}`,koniec:'Кінець пробної версії · 2027 рік незабаром',
      ksiega:'Книга Яги',uwaga:'Застереження Яги.',zrodla:'Джерела:',zamknij:'Закрити',skopiowano:'Скопійовано ✓',
      hits:['Плюх!','Буль-буль!','У казанок!','Влучила!'],miss:'Мимо!',cat:'Няв. Моє.',
-     kodq:'Маєш код доступу?',kodph:'напр. JAGA-XXXX-XXXX',kodbtn:'Відкрити 2027 рік',kodwait:'Казанок відкривається…',kodok:'Готово. 2027 рік твій ✨',kodbad:'Цей код не підходить. Перевір літери й спробуй ще раз.',kodnet:'Для першого відкриття потрібен інтернет. Спробуй за хвилину.',endh2:'До зустрічі<br>у 2028',endp2:'Це була остання сторінка 2027 року. Дякую, що Яга була з тобою щодня. Наступний рік уже вариться.',endk:'Czaromarownik · календар Яги',endh:'2027 рік<br>уже вариться',endp:'Це була пробна версія: листопад і грудень 2026. Увесь 2027 рік — 365 сторінок, Книга Яги, небо дня й транзити — уже в казанку. Залиш e-mail, і я першою дам знати, зі знижкою для тих, хто був тут від початку.',
+     pushoff:'🔔 Нагадувати щодня о 9:00',pushon:'🔔 Нагадування о 9:00 увімкнено · вимкнути',pushios:'На iPhone нагадування працюють у застосунку на екрані: Safari → Поділитися → «На початковий екран». Потім відкрий Czaromarownik з іконки й увімкни тут.',pushok:'Готово. Завтра о 9:00 Яга постукає з новою сторінкою 🌿',pushno:'Телефон заблокував сповіщення. Увімкни їх у Налаштуваннях → Сповіщення.',pushoffok:'Нагадування вимкнено.',pushna:'Цей браузер не підтримує сповіщення.',kodq:'Маєш код доступу?',kodph:'напр. JAGA-XXXX-XXXX',kodbtn:'Відкрити 2027 рік',kodwait:'Казанок відкривається…',kodok:'Готово. 2027 рік твій ✨',kodbad:'Цей код не підходить. Перевір літери й спробуй ще раз.',kodnet:'Для першого відкриття потрібен інтернет. Спробуй за хвилину.',endh2:'До зустрічі<br>у 2028',endp2:'Це була остання сторінка 2027 року. Дякую, що Яга була з тобою щодня. Наступний рік уже вариться.',endk:'Czaromarownik · календар Яги',endh:'2027 рік<br>уже вариться',endp:'Це була пробна версія: листопад і грудень 2026. Увесь 2027 рік — 365 сторінок, Книга Яги, небо дня й транзити — уже в казанку. Залиш e-mail, і я першою дам знати, зі знижкою для тих, хто був тут від початку.',
      email:'твій e-mail',zgoda:'Погоджуюся отримати інформацію про прем’єру Czaromarownika 2027 на вказану адресу.',kto:'Хто обробляє дані?',
      rodo:'Адміністратор даних — Zofia Rende (контакт: zofia.rende@gmail.com). Адресу e-mail я обробляю лише для того, щоб повідомити про прем’єру та пропозицію Czaromarownika 2027 (ст. 6 п. 1 літ. a GDPR), до відкликання згоди, але не довше ніж до кінця 2027 року. Згоду можна відкликати будь-коли листом. Ти маєш право на доступ до даних, їх виправлення, видалення та скаргу до польського органу UODO. Дані зберігає хостинг-провайдер Netlify.',
      zapisz:'Записати мене ✦',ok:'Записано. Яга дасть знати, щойно казанок закипить.',err:'Щось не вийшло. Перевір інтернет і спробуй ще раз.',
@@ -518,7 +521,7 @@ const U_EXTRA={
      plan:'Этот листок ещё готовится.',kartka:(n,m,y,i,t)=>`${n} ${m} ${y} · листок ${i} из ${t}`,koniec:'Конец пробной версии · 2027 год скоро',
      ksiega:'Книга Яги',uwaga:'Предупреждение Яги.',zrodla:'Источники:',zamknij:'Закрыть',skopiowano:'Скопировано ✓',
      hits:['Плюх!','Буль-буль!','В котёл!','Попала!'],miss:'Мимо!',cat:'Мяу. Моё.',
-     kodq:'Есть код доступа?',kodph:'напр. JAGA-XXXX-XXXX',kodbtn:'Открыть 2027 год',kodwait:'Котёл открывается…',kodok:'Готово. 2027 год твой ✨',kodbad:'Этот код не подходит. Проверь буквы и попробуй ещё раз.',kodnet:'Для первого открытия нужен интернет. Попробуй через минуту.',endh2:'До встречи<br>в 2028',endp2:'Это была последняя страница 2027 года. Спасибо, что Яга была с тобой каждый день. Следующий год уже варится.',endk:'Czaromarownik · календарь Яги',endh:'2027 год<br>уже варится',endp:'Это была пробная версия: ноябрь и декабрь 2026. Весь 2027 год — 365 листков, Книга Яги, небо дня и транзиты — уже в котле. Оставь e-mail, и я первой сообщу, со скидкой для тех, кто был здесь с самого начала.',
+     pushoff:'🔔 Напоминать каждый день в 9:00',pushon:'🔔 Напоминания в 9:00 включены · выключить',pushios:'На iPhone напоминания работают в приложении на экране: Safari → Поделиться → «На экран «Домой»». Затем открой Czaromarownik с иконки и включи здесь.',pushok:'Готово. Завтра в 9:00 Яга постучит с новым листком 🌿',pushno:'Телефон заблокировал уведомления. Включи их в Настройках → Уведомления.',pushoffok:'Напоминания выключены.',pushna:'Этот браузер не поддерживает уведомления.',kodq:'Есть код доступа?',kodph:'напр. JAGA-XXXX-XXXX',kodbtn:'Открыть 2027 год',kodwait:'Котёл открывается…',kodok:'Готово. 2027 год твой ✨',kodbad:'Этот код не подходит. Проверь буквы и попробуй ещё раз.',kodnet:'Для первого открытия нужен интернет. Попробуй через минуту.',endh2:'До встречи<br>в 2028',endp2:'Это была последняя страница 2027 года. Спасибо, что Яга была с тобой каждый день. Следующий год уже варится.',endk:'Czaromarownik · календарь Яги',endh:'2027 год<br>уже варится',endp:'Это была пробная версия: ноябрь и декабрь 2026. Весь 2027 год — 365 листков, Книга Яги, небо дня и транзиты — уже в котле. Оставь e-mail, и я первой сообщу, со скидкой для тех, кто был здесь с самого начала.',
      email:'твой e-mail',zgoda:'Я согласна(-ен) получить информацию о премьере Czaromarownika 2027 на указанный адрес.',kto:'Кто обрабатывает данные?',
      rodo:'Администратор данных — Zofia Rende (контакт: zofia.rende@gmail.com). Адрес e-mail я обрабатываю только для того, чтобы сообщить о премьере и предложении Czaromarownika 2027 (ст. 6 п. 1 лит. a GDPR), до отзыва согласия, но не дольше конца 2027 года. Согласие можно отозвать в любой момент письмом. У тебя есть право на доступ к данным, их исправление, удаление и жалобу в польский орган UODO. Данные хранит хостинг-провайдер Netlify.',
      zapisz:'Записать меня ✦',ok:'Записано. Яга сообщит, как только котёл закипит.',err:'Что-то пошло не так. Проверь интернет и попробуй ещё раз.',
@@ -536,7 +539,7 @@ function applyUI(){
   document.querySelectorAll('[data-u]').forEach(el=>{ const v=U(el.dataset.u); if(v!==undefined) el.innerHTML=v; });
   document.querySelectorAll('#LANG_SWITCH button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
 }
-function setLang(l){ LANG=l; try{localStorage.setItem('czar_lang',l)}catch(_){} applyUI(); if(typeof mount==='function') mount(); if(typeof setCal==='function') setCal(); }
+function setLang(l){ LANG=l; try{localStorage.setItem('czar_lang',l)}catch(_){} applyUI(); if(typeof mount==='function') mount(); if(typeof setCal==='function') setCal(); if(typeof pushUI==='function') pushUI(); }
 document.querySelectorAll('#LANG_SWITCH button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); setLang(b.dataset.l); });
 applyUI();
 
@@ -945,6 +948,48 @@ async function useCode(e){
 })();
 </script>
 <script>
+
+// ================== PRZYPOMNIENIA PUSH (OneSignal) ==================
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+const PUSH_APP='43235488-4b7e-40e8-bd8d-e743ac79ecb5';
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+let OS=null;
+(function loadOS(){
+  const sc=document.createElement('script'); sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sc.defer=true; document.head.appendChild(sc);
+  OneSignalDeferred.push(async function(OneSignal){
+    try{
+      await OneSignal.init({ appId:PUSH_APP, safari_web_id:'web.onesignal.auto.4058b815-86ea-44b3-9131-733c406f5a63',
+        serviceWorkerPath:'apps/czaromarownik/sw.js', serviceWorkerParam:{scope:'/apps/czaromarownik/'},
+        notifyButton:{enable:false}, promptOptions:{autoPrompt:false}, allowLocalhostAsSecureOrigin:true });
+      OS=OneSignal; pushUI();
+      OneSignal.User.PushSubscription.addEventListener('change',pushUI);
+    }catch(e){ console.log('[czar] push init',e); pushUI(); }
+  });
+})();
+function pushOn(){ try{ return !!(OS && OS.User.PushSubscription.optedIn && Notification.permission==='granted'); }catch(_){ return false; } }
+function pushUI(){
+  const b=document.getElementById('pushbtn'); if(!b) return;
+  const on=pushOn(); b.textContent=on?U('pushon'):U('pushoff'); b.classList.toggle('on',on);
+}
+document.getElementById('pushbtn').onclick=async()=>{
+  const msg=document.getElementById('pushmsg'); msg.textContent='';
+  if(isIOS() && !isStandalone()){ msg.textContent=U('pushios'); return; }
+  if(!('Notification' in window)){ msg.textContent=U('pushna'); return; }
+  if(!OS){ msg.textContent=U('kodnet'); return; }
+  try{
+    if(pushOn()){ await OS.User.PushSubscription.optOut(); msg.textContent=U('pushoffok'); pushUI(); return; }
+    if(Notification.permission==='denied'){ msg.textContent=U('pushno'); return; }
+    await OS.Notifications.requestPermission();
+    if(Notification.permission==='granted'){
+      await OS.User.PushSubscription.optIn();
+      try{ OS.User.addTags({godzina:'9', jezyk:(LANG||'pl'), rok2027:(typeof UNLOCKED!=='undefined'&&UNLOCKED)?'tak':'nie'}); }catch(_){}
+      msg.textContent=U('pushok');
+    } else if(Notification.permission==='denied'){ msg.textContent=U('pushno'); }
+  }catch(e){ console.log('[czar] push',e); msg.textContent=U('pushna'); }
+  pushUI();
+};
+
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
