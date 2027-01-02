@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Czaromarownik · kalendarz Jagi</title>
+<meta name="description" content="Czaromarownik — kalendarz Jagi. 365 kartek ludowej mądrości: zioła, rytuały, przesądy, Księżyc i niebo dnia. Aplikacja i limitowany zdzierak.">
+<meta name="theme-color" content="#1a120c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+SC:wght@500;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#140d08; --wood:#22170f; --paper:#f1e4cb; --ink:#2b2117; --muted:#6b5a44;
+  --gold:#c9a06a; --gold2:#e8c98d; --red:#7c201b; --green:#263d2b; --ember:#ff9a3c;
+  --serif:'Cormorant Garamond',Georgia,serif; --sc:'Cormorant SC','Cormorant Garamond',Georgia,serif; --body:'Lora',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night); color:var(--paper); font-family:var(--body); font-size:17px; line-height:1.65; overflow-x:hidden;
+  padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right)}
+img{display:block; max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,92vw); margin:0 auto}
+.sc{font-family:var(--sc); letter-spacing:.18em; text-transform:uppercase}
+
+/* ---------- nawigacja ---------- */
+.top{position:fixed; inset:0 0 auto 0; z-index:50; display:flex; justify-content:space-between; align-items:center;
+  padding:calc(12px + env(safe-area-inset-top)) 4vw 12px; transition:background .4s, backdrop-filter .4s}
+.top.solid{background:rgba(20,13,8,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:0 1px 0 rgba(201,160,106,.18)}
+.logo{font-family:var(--sc); font-weight:700; letter-spacing:.14em; font-size:18px; color:var(--gold2); text-decoration:none; display:flex; align-items:center; gap:10px}
+.logo i{width:30px; height:30px; border-radius:50%; background:url(img/ksiega.webp) center/cover; box-shadow:0 0 0 1px rgba(201,160,106,.5)}
+.navr{display:flex; gap:10px; align-items:center}
+.lang{display:flex; border:1px solid rgba(201,160,106,.45); border-radius:20px; overflow:hidden}
+.lang button{background:none; border:none; color:var(--paper); font:600 13px var(--body); padding:6px 11px; cursor:pointer; opacity:.7}
+.lang button.on{background:rgba(201,160,106,.22); opacity:1; color:var(--gold2)}
+.navcta{font:600 14px var(--body); color:var(--night); background:linear-gradient(180deg,var(--gold2),var(--gold)); padding:8px 16px; border-radius:20px; text-decoration:none; white-space:nowrap}
+@media (max-width:640px){ .navcta{display:none} .logo span{display:none} }
+
+/* ---------- hero ---------- */
+.hero{position:relative; min-height:100svh; display:grid; place-items:center; text-align:center; overflow:hidden; isolation:isolate}
+.hero .bg{position:absolute; inset:-3%; background:url(img/kociolek.webp) center 60%/cover no-repeat; z-index:-3; transform:scale(1.04); will-change:transform}
+.hero::before{content:''; position:absolute; inset:0; z-index:-2;
+  background:radial-gradient(ellipse 70% 55% at 50% 62%, transparent 0 35%, rgba(20,13,8,.55) 70%, rgba(20,13,8,.96) 100%),
+             linear-gradient(180deg, rgba(20,13,8,.65) 0%, rgba(20,13,8,.15) 30%, rgba(20,13,8,.2) 65%, var(--night) 100%)}
+#fx{position:absolute; inset:0; z-index:-1; pointer-events:none}
+.glow{position:absolute; left:50%; top:80%; width:46vmin; height:30vmin; transform:translate(-50%,-50%); z-index:-1; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,150,60,.55), rgba(255,90,20,0)); mix-blend-mode:screen; animation:flick 1.9s infinite alternate ease-in-out}
+@keyframes flick{0%{opacity:.55; transform:translate(-50%,-50%) scale(.95)}35%{opacity:.85}60%{opacity:.6; transform:translate(-50%,-50%) scale(1.06)}100%{opacity:.9}}
+.hcontent{padding:120px 5vw 18vh; max-width:900px}
+.kick{color:var(--gold2); font-size:14px; letter-spacing:.32em; opacity:.9}
+.hero h1{font-family:var(--sc); font-weight:700; font-size:clamp(38px,8.2vw,100px); line-height:.95; letter-spacing:.03em; margin:14px 0 8px;
+  background:linear-gradient(180deg,#fff3d6 0%, var(--gold2) 45%, #b98845 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 4px 18px rgba(0,0,0,.7)) drop-shadow(0 0 30px rgba(255,160,70,.25))}
+.hsub{font-family:var(--serif); font-style:italic; font-size:clamp(21px,3vw,31px); color:#f6ead0; text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.hlead{max-width:620px; margin:18px auto 30px; font-size:clamp(16px,1.6vw,18.5px); color:#eadbbd; text-shadow:0 2px 10px rgba(0,0,0,.95)}
+.btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+.btn{display:inline-block; font:600 16px var(--body); padding:14px 26px; border-radius:40px; text-decoration:none; cursor:pointer; border:none; transition:transform .2s, box-shadow .2s}
+.btn.gold{color:#24170c; background:linear-gradient(180deg,#f3d9a2,var(--gold) 60%,#a77a3e); box-shadow:0 8px 30px rgba(255,150,60,.35), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.gold:hover{transform:translateY(-2px); box-shadow:0 12px 36px rgba(255,150,60,.5)}
+.btn.ghost{color:var(--paper); border:1px solid rgba(241,228,203,.55); background:rgba(20,13,8,.35); backdrop-filter:blur(4px)}
+.btn.ghost:hover{border-color:var(--gold2); color:var(--gold2)}
+.scrollhint{position:absolute; bottom:22px; left:50%; transform:translateX(-50%); font-size:12px; letter-spacing:.3em; color:var(--gold); opacity:.75; animation:bob 2.4s infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* ---------- sekcje ---------- */
+section{position:relative}
+.night{padding:110px 0}
+.parch{background:url(img/papier.jpg) center/cover var(--paper); color:var(--ink); padding:100px 0;
+  box-shadow:inset 0 30px 60px -30px rgba(0,0,0,.55), inset 0 -30px 60px -30px rgba(0,0,0,.55)}
+.parch::before,.parch::after{content:''; position:absolute; left:0; right:0; height:22px; z-index:2;
+  background:linear-gradient(var(--night),var(--night)); -webkit-mask:radial-gradient(14px 11px at 50% 0,#0000 98%,#000) 0 0/26px 22px repeat-x; mask:radial-gradient(14px 11px at 50% 0,#0000 98%,#000) 0 0/26px 22px repeat-x}
+.parch::before{top:-1px; transform:scaleY(-1)}
+.parch::after{bottom:-1px}
+h2{font-family:var(--sc); font-weight:700; font-size:clamp(30px,4.6vw,52px); line-height:1.05; letter-spacing:.06em; text-align:center}
+.night h2{color:var(--gold2)}
+.parch h2{color:var(--red)}
+.lede{max-width:680px; margin:16px auto 0; text-align:center; font-family:var(--serif); font-size:clamp(19px,2.2vw,23px); font-style:italic}
+.night .lede{color:#e6d6b6}
+.parch .lede{color:#4d3d2b}
+.divider{width:min(420px,70%); margin:26px auto 0; opacity:.9}
+.night .divider{filter:brightness(1.1) drop-shadow(0 0 10px rgba(255,180,90,.15))}
+
+/* czym jest */
+.intro{display:grid; grid-template-columns:1fr 1.1fr; gap:60px; align-items:center; margin-top:56px}
+.intro .pic{position:relative}
+.intro .pic img{border-radius:6px; box-shadow:0 30px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(201,160,106,.25)}
+.intro .pic::after{content:''; position:absolute; inset:-30px; z-index:-1; background:radial-gradient(closest-side,rgba(255,160,70,.18),transparent)}
+.intro p{color:#e9dbbd; margin-bottom:16px}
+.intro p:first-child::first-letter{font-family:var(--sc); font-size:3.4em; float:left; line-height:.8; padding:6px 8px 0 0; color:var(--gold2)}
+@media (max-width:820px){ .intro{grid-template-columns:1fr; gap:34px} }
+
+/* karta: odwracanie */
+.show{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; margin-top:50px}
+.flipwrap{perspective:1600px; width:min(340px,80vw); margin:0 auto; aspect-ratio:720/1320; cursor:pointer; position:relative}
+.flipcard{position:absolute; inset:0; transform-style:preserve-3d; transition:transform 1s cubic-bezier(.4,.1,.2,1)}
+.flipwrap.on .flipcard{transform:rotateY(180deg)}
+.flipcard img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  filter:drop-shadow(0 26px 30px rgba(60,35,15,.45))}
+.flipcard img.b{transform:rotateY(180deg)}
+.fliphint{text-align:center; font-size:13px; color:var(--muted); margin-top:16px; font-style:italic}
+.points{list-style:none; display:grid; gap:20px}
+.points li{display:grid; grid-template-columns:54px 1fr; gap:14px; align-items:start}
+.points img{width:54px; height:54px; border-radius:50%; object-fit:cover; mix-blend-mode:multiply; box-shadow:0 0 0 1px rgba(124,32,27,.25)}
+.points b{display:block; font-family:var(--sc); font-size:19px; letter-spacing:.08em; color:var(--green)}
+.points span{font-size:15.5px; color:#4a3b2a}
+@media (max-width:820px){ .show{grid-template-columns:1fr; gap:40px} }
+
+/* zerwij kartkę */
+.tear{display:grid; grid-template-columns:1.1fr 1fr; gap:50px; align-items:center; margin-top:50px}
+.stage{position:relative; height:min(620px,78vh); display:grid; place-items:center}
+.stack{position:relative; width:min(300px,68vw); aspect-ratio:720/1320}
+.stack img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:drop-shadow(0 20px 26px rgba(0,0,0,.55)); transform-origin:50% 0; user-select:none; -webkit-user-drag:none}
+.stack img.gone{pointer-events:none}
+.board{position:absolute; inset:-28px -22px -22px; border-radius:6px; background:url(img/drewno.webp) center/cover; box-shadow:0 30px 60px rgba(0,0,0,.6), inset 0 0 0 1px rgba(201,160,106,.2); z-index:-1}
+.tear .txt p{color:#e6d6b6; margin-bottom:14px}
+.tearbtn{margin-top:10px}
+.caul{position:absolute; bottom:-6px; right:-18px; width:44%; pointer-events:none; filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+@media (max-width:820px){ .tear{grid-template-columns:1fr} .stage{order:-1} }
+
+/* zielnik */
+.herbs{margin-top:46px; overflow:hidden; -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.htrack{display:flex; gap:22px; width:max-content; animation:slide 70s linear infinite}
+.herbs:hover .htrack{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.herb{width:170px; text-align:center}
+.herb img{width:170px; height:170px; object-fit:cover; mix-blend-mode:multiply; -webkit-mask:radial-gradient(closest-side,#000 70%,transparent); mask:radial-gradient(closest-side,#000 70%,transparent)}
+.herb span{display:block; font-family:var(--serif); font-style:italic; font-size:17px; color:#4a3b2a; margin-top:-4px}
+
+/* pory roku */
+.seasons{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:50px}
+.season{background:url(img/papier.jpg) center/cover; border-radius:4px; padding:18px 14px 20px; text-align:center; color:var(--ink);
+  box-shadow:0 18px 40px rgba(0,0,0,.55); transition:transform .4s}
+.season:hover{transform:translateY(-6px) rotate(-.6deg)}
+.season img{width:100%}
+.season b{display:block; font-family:var(--sc); letter-spacing:.14em; color:var(--red); font-size:18px; margin:8px 0 2px}
+.season span{font-size:14px; color:var(--muted); font-style:italic}
+@media (max-width:820px){ .seasons{grid-template-columns:1fr 1fr} }
+
+/* formaty */
+.formats{display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:50px}
+.fcard{position:relative; border-radius:8px; padding:34px 30px 30px; background:linear-gradient(180deg,rgba(255,250,238,.55),rgba(255,250,238,.25)); border:1px solid rgba(124,32,27,.22); box-shadow:0 20px 40px -20px rgba(60,35,15,.45)}
+.fcard .tag{position:absolute; top:-13px; left:26px; font:700 12px var(--body); letter-spacing:.12em; text-transform:uppercase; padding:5px 12px; border-radius:20px; color:#fff; background:var(--green)}
+.fcard .tag.r{background:var(--red)}
+.fcard h3{font-family:var(--sc); font-size:28px; letter-spacing:.06em; color:var(--red); line-height:1.1}
+.fcard .fs{font-family:var(--serif); font-style:italic; font-size:19px; color:#4d3d2b; margin:4px 0 14px}
+.fcard ul{list-style:none; display:grid; gap:8px; margin-bottom:22px; font-size:15.5px}
+.fcard li::before{content:'✦'; color:var(--gold); margin-right:9px}
+.fcard .btn.gold{box-shadow:0 8px 20px rgba(124,32,27,.25)}
+.fcard .btn.line{color:var(--red); border:1px solid var(--red); background:transparent}
+@media (max-width:820px){ .formats{grid-template-columns:1fr} }
+
+/* zapis */
+.join{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; margin-top:40px}
+.join .pic img{width:min(330px,70vw); margin:0 auto; filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))}
+form.sign{display:grid; gap:12px; background:rgba(20,13,8,.55); border:1px solid rgba(201,160,106,.35); border-radius:10px; padding:28px; box-shadow:0 0 60px rgba(255,150,60,.08)}
+form.sign label.f{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold)}
+form.sign input[type=email], form.sign select{font:16px var(--body); padding:13px 14px; border-radius:6px; border:1px solid rgba(201,160,106,.55); background:rgba(241,228,203,.96); color:var(--ink)}
+.chk{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:#e0cfae; line-height:1.45}
+.chk input{margin-top:3px; accent-color:var(--gold)}
+.rodo{font-size:12px; color:#bfae8d; line-height:1.5; display:none}
+.rodo.open{display:block}
+.chk a{color:var(--gold2)}
+.ok{min-height:20px; font-style:italic; color:var(--gold2); font-size:15px}
+.hp{position:absolute; left:-9999px}
+@media (max-width:820px){ .join{grid-template-columns:1fr} }
+
+/* faq */
+.faq{max-width:780px; margin:46px auto 0}
+.faq details{border-bottom:1px solid rgba(124,32,27,.2); padding:16px 4px}
+.faq summary{cursor:pointer; font-family:var(--serif); font-weight:700; font-size:21px; color:var(--red); list-style:none; display:flex; justify-content:space-between; gap:20px}
+.faq summary::after{content:'+'; color:var(--gold); font-size:26px; line-height:1; transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin-top:10px; color:#4a3b2a; font-size:16px}
+
+footer{padding:70px 0 calc(40px + env(safe-area-inset-bottom)); text-align:center; color:#b9a782; font-size:14px}
+footer img{width:min(420px,80%); margin:0 auto 26px; opacity:.85}
+footer .fl{font-family:var(--sc); color:var(--gold2); letter-spacing:.18em; font-size:18px}
+footer a{color:var(--gold2)}
+
+/* pojawianie się */
+.rv{opacity:0; transform:translateY(26px); transition:opacity 1s ease, transform 1s ease}
+.rv.in{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){ .rv{opacity:1; transform:none; transition:none} .htrack,.glow,.scrollhint{animation:none} html{scroll-behavior:auto} }
+.cursor-dust{position:fixed; width:6px; height:6px; border-radius:50%; pointer-events:none; z-index:80; background:radial-gradient(circle,#fff6d8,rgba(255,190,100,.7) 40%,transparent 70%)}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="logo" href="#start"><i></i><span>Czaromarownik</span></a>
+  <div class="navr">
+    <div class="lang" role="group" aria-label="Język">
+      <button data-l="pl">PL</button><button data-l="uk">UA</button><button data-l="ru">RU</button>
+    </div>
+    <a class="navcta" href="#zapis" data-i="nav_cta">Zapisz się</a>
+  </div>
+</header>
+
+<section class="hero" id="start">
+  <div class="bg" id="herobg"></div>
+  <div class="glow"></div>
+  <canvas id="fx"></canvas>
+  <div class="hcontent">
+    <div class="kick sc" data-i="kick">Kalendarz Jagi · 365 dni</div>
+    <h1>Czaromarownik</h1>
+    <div class="hsub" data-i="hsub">ludowa mądrość na każdy dzień roku</div>
+    <p class="hlead" data-i="hlead">Codziennie jedna kartka: zioło, rytuał, przesąd albo zapomniany obyczaj. Do tego Księżyc, niebo dnia i szept Jagi na dobry początek. Zrywasz, czytasz, robisz jedną małą rzecz — i rok zaczyna mieć swój rytm.</p>
+    <div class="btns">
+      <a class="btn gold" href="#zapis" data-i="cta1">Zapisz się na rok 2027</a>
+      <a class="btn ghost" id="tryapp" href="#" data-i="cta2">Wypróbuj za darmo</a>
+    </div>
+  </div>
+  <div class="scrollhint sc" data-i="scroll">przewiń</div>
+</section>
+
+<section class="night" id="czym">
+  <div class="wrap">
+    <h2 class="rv" data-i="h_what">Czym jest Czaromarownik</h2>
+    <img class="divider rv" src="img/przerywnik.webp" alt="">
+    <div class="intro">
+      <div class="pic rv"><img src="img/ksiega.webp" alt="Kociołek na księdze, kot i drzewo w wieńcu" loading="lazy"></div>
+      <div class="rv">
+        <p data-i="what1">To kalendarz zdzierak, jaki pamiętasz z kuchni babci — tylko że na odwrocie każdej kartki zamiast przepisu na ciasto czeka na Ciebie to, co nasze prababki wiedziały o ziołach, Księżycu, progach, chlebie i nocach, w których mówią zwierzęta.</p>
+        <p data-i="what2">Każdy wpis jest napisany od nowa, z szacunkiem do źródeł: Glogera, Kolberga, Moszyńskiego i wiedzy zielarskiej. Bez straszenia, bez wróżbiarskiego kiczu. Z praktyką, którą możesz zrobić dziś, i z ostrzeżeniem tam, gdzie zioło potrafi zaszkodzić.</p>
+        <p data-i="what3">Słowiańskie korzenie są wspólne dla wielu z nas — dlatego Czaromarownik mówi po polsku, ukraińsku i rosyjsku. Język zmienisz jednym dotknięciem w aplikacji.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="parch" id="kartka">
+  <div class="wrap">
+    <h2 class="rv" data-i="h_card">Każdy dzień ma dwie strony</h2>
+    <p class="lede rv" data-i="l_card">Na awersie data, Księżyc, wschód i zachód słońca, imieniny i zioło miesiąca. Na rewersie — opowieść Jagi.</p>
+    <div class="show">
+      <div class="rv">
+        <div class="flipwrap" id="flip" role="button" tabindex="0" aria-label="Odwróć kartkę">
+          <div class="flipcard">
+            <img class="f" src="img/k_f_2026-11-09.webp" alt="Awers kartki: 9 listopada 2026">
+            <img class="b" src="img/k_b_2026-11-09.webp" alt="Rewers kartki: Jałowiec">
+          </div>
+        </div>
+        <div class="fliphint" data-i="fliphint">dotknij kartki, by ją odwrócić</div>
+      </div>
+      <ul class="points rv">
+        <li><img src="img/ziola/jalowiec.webp" alt=""><div><b data-i="p1t">Zioło dnia</b><span data-i="p1">Jak rozpoznać, kiedy zbierać, jak używać w kuchni i w domu — i kiedy lepiej nie.</span></div></li>
+        <li><img src="img/ksiezyc.webp" alt=""><div><b data-i="p2t">Niebo dnia</b><span data-i="p2">Faza i znak Księżyca, Księżyc bez kursu, retrogradacje i tranzyty planet z krótką radą — liczone dla Polski.</span></div></li>
+        <li><img src="img/ziola/mak.webp" alt=""><div><b data-i="p3t">Obyczaje i przesądy</b><span data-i="p3">Andrzejki, Łucja, Gody, Kupała, Zaduszki. Skąd się wzięły i co z nich warto zabrać do dzisiejszego życia.</span></div></li>
+        <li><img src="img/kot_siedzi.webp" alt=""><div><b data-i="p4t">Szept Jagi</b><span data-i="p4">Jedno zdanie na dzień. Takie, które zostaje w głowie do wieczora.</span></div></li>
+        <li><img src="img/ziola/glog.webp" alt=""><div><b data-i="p5t">Księga Jagi</b><span data-i="p5">Co tydzień dłuższa, pięknie ilustrowana opowieść — dla tych, którzy chcą wiedzieć więcej.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="zerwij">
+  <div class="wrap">
+    <h2 class="rv" data-i="h_tear">Zerwij kartkę</h2>
+    <img class="divider rv" src="img/przerywnik.webp" alt="">
+    <div class="tear">
+      <div class="stage rv">
+        <div class="stack" id="stack"><div class="board"></div></div>
+      </div>
+      <div class="txt rv">
+        <p data-i="tear1">W aplikacji kartka urywa się jak prawdziwa: przytrzymujesz, ciągniesz w górę, a stary dzień zwija się w kulkę i ląduje w kociołku. Jeśli nie trafisz — kot Jagi ukradnie ją na pamiątkę.</p>
+        <p data-i="tear2">Spróbuj tutaj: kliknij kartkę albo przycisk i zobacz, co przynoszą kolejne dni roku.</p>
+        <button class="btn gold tearbtn" id="tearbtn" data-i="tearbtn">Zerwij kartkę ↗</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="parch" id="zielnik">
+  <div class="wrap">
+    <h2 class="rv" data-i="h_herbs">Zielnik Jagi</h2>
+    <p class="lede rv" data-i="l_herbs">Dwadzieścia ziół, które prowadzą przez rok — od jałowca w listopadzie po dziką różę po pierwszych przymrozkach.</p>
+  </div>
+  <div class="herbs"><div class="htrack" id="htrack"></div></div>
+</section>
+
+<section class="night" id="pory">
+  <div class="wrap">
+    <h2 class="rv" data-i="h_seasons">Cztery ramki, cztery pory roku</h2>
+    <p class="lede rv" data-i="l_seasons">Kartka zmienia się razem z przyrodą. Jesienią jarzębina i grzyby, zimą gile i jodła, wiosną bociany, latem zboże i maki.</p>
+    <div class="seasons">
+      <div class="season rv"><img src="img/jesien_gora.webp" alt="" loading="lazy"><b data-i="s1">Jesień</b><span data-i="s1d">od równonocy</span></div>
+      <div class="season rv"><img src="img/zima_gora.webp" alt="" loading="lazy"><b data-i="s2">Zima</b><span data-i="s2d">od przesilenia</span></div>
+      <div class="season rv"><img src="img/wiosna_gora.webp" alt="" loading="lazy"><b data-i="s3">Wiosna</b><span data-i="s3d">od topienia Marzanny</span></div>
+      <div class="season rv"><img src="img/lato_gora.webp" alt="" loading="lazy"><b data-i="s4">Lato</b><span data-i="s4d">od nocy Kupały</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="parch" id="formaty">
+  <div class="wrap">
+    <h2 class="rv" data-i="h_formats">Jak możesz mieć Czaromarownika</h2>
+    <div class="formats">
+      <div class="fcard rv">
+        <div class="tag" data-i="f1tag">dostępne teraz</div>
+        <h3 data-i="f1t">Aplikacja na telefon</h3>
+        <div class="fs" data-i="f1s">listopad i grudzień 2026 — za darmo</div>
+        <ul>
+          <li data-i="f1a">działa na iPhonie i Androidzie, także bez internetu</li>
+          <li data-i="f1b">kartka do zrywania, kociołek i kot</li>
+          <li data-i="f1c">niebo dnia i tranzyty planet</li>
+          <li data-i="f1d">kartka Jagi codziennie w kalendarzu telefonu</li>
+        </ul>
+        <a class="btn gold" id="tryapp2" href="#" data-i="f1btn">Otwórz aplikację</a>
+      </div>
+      <div class="fcard rv">
+        <div class="tag r" data-i="f2tag">przedsprzedaż</div>
+        <h3 data-i="f2t">Rok 2027 i zdzierak z papieru</h3>
+        <div class="fs" data-i="f2s">pełny rok w aplikacji · limitowana edycja papierowa</div>
+        <ul>
+          <li data-i="f2a">365 kartek ze wszystkimi grafikami</li>
+          <li data-i="f2b">wersja papierowa w krótkiej, numerowanej serii</li>
+          <li data-i="f2c">cena premierowa tylko dla zapisanych</li>
+          <li data-i="f2d">piękny prezent dla kogoś, kto kocha zioła</li>
+        </ul>
+        <a class="btn line" href="#zapis" data-i="f2btn">Zapisz się na listę</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="zapis">
+  <div class="wrap">
+    <h2 class="rv" data-i="h_join">Rok 2027 już się warzy</h2>
+    <p class="lede rv" data-i="l_join">Zostaw e-mail. Dam znać pierwsza, gdy kociołek się zagotuje — z ceną premierową dla tych, którzy byli tu od początku.</p>
+    <div class="join">
+      <div class="pic rv"><img src="img/kot_siedzi.webp" alt="Kot Jagi" loading="lazy"></div>
+      <form class="sign rv" id="sign" novalidate>
+        <label class="f" for="em" data-i="fl_email">Twój e-mail</label>
+        <input id="em" type="email" name="email" required autocomplete="email" placeholder="imie@przyklad.pl">
+        <label class="f" for="fmt" data-i="fl_fmt">Co Cię interesuje</label>
+        <select id="fmt" name="format">
+          <option value="aplikacja" data-i="o1">aplikacja na rok 2027</option>
+          <option value="papier" data-i="o2">zdzierak papierowy</option>
+          <option value="oba" data-i="o3" selected>jedno i drugie</option>
+        </select>
+        <label class="chk"><input type="checkbox" name="zgoda" value="tak" required>
+          <span><span data-i="consent">Zgadzam się na przesłanie informacji o premierze Czaromarownika 2027 na podany adres.</span> <a href="#" id="rodoLink" data-i="rodolink">Kto przetwarza dane?</a></span></label>
+        <div class="rodo" id="rodo" data-i="rodo">Administratorem danych jest Zofia Rende (kontakt: zofia.rende@gmail.com). Adres e-mail przetwarzam wyłącznie, by poinformować o premierze i ofercie Czaromarownika 2027 (art. 6 ust. 1 lit. a RODO), do czasu wycofania zgody, nie dłużej niż do końca 2027 roku. Zgodę możesz w każdej chwili wycofać mailem. Masz prawo dostępu do danych, ich sprostowania, usunięcia i skargi do Prezesa UODO. Dane przechowuje dostawca hostingu Netlify.</div>
+        <input class="hp" type="text" name="bot-field" tabindex="-1" autocomplete="off">
+        <button class="btn gold" type="submit" data-i="send">Zapisz mnie ✦</button>
+        <div class="ok" id="ok" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="parch" id="faq">
+  <div class="wrap">
+    <h2 class="rv" data-i="h_faq">Pytania przy kociołku</h2>
+    <div class="faq rv">
+      <details><summary data-i="q1">Czy to wróżenie albo magia?</summary><p data-i="a1">To kultura ludowa: wierzenia, obyczaje i wiedza o ziołach, opisane rzetelnie i z dystansem. Traktuj ją jak opowieść i inspirację do drobnych rytuałów codzienności, a nie jak przepowiednię.</p></details>
+      <details><summary data-i="q2">Czy rady o ziołach zastąpią lekarza?</summary><p data-i="a2">Nie. Przy każdym zielu, które może zaszkodzić, jest wyraźne ostrzeżenie. W ciąży, przy chorobach przewlekłych i przyjmowanych lekach zawsze najpierw zapytaj lekarza lub farmaceutę.</p></details>
+      <details><summary data-i="q3">Na jakich telefonach działa aplikacja?</summary><p data-i="a3">Na iPhonie i Androidzie. Instalujesz ją prosto z przeglądarki: w Safari „Udostępnij → Do ekranu początkowego”, w Chrome „⋮ → Zainstaluj aplikację”. Po pierwszym otwarciu działa bez internetu.</p></details>
+      <details><summary data-i="q4">Kiedy będzie wersja papierowa i ile będzie kosztować?</summary><p data-i="a4">Edycja papierowa powstanie w krótkiej serii, gdy zbierze się wystarczająco dużo chętnych. Cenę i termin poznają najpierw osoby z listy — razem z ceną premierową.</p></details>
+      <details><summary data-i="q5">Czy jest wersja po ukraińsku i po rosyjsku?</summary><p data-i="a5">Tak. Listopad i grudzień są już w trzech językach — przełącznik PL / UA / RU jest w prawym górnym rogu aplikacji. Rok 2027 też będzie dostępny we wszystkich trzech.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/zima_dol.webp" alt="">
+  <div class="fl">Czaromarownik · kalendarz Jagi</div>
+  <p data-i="foot">Tworzony z miłością w Ślęży pod Wrocławiem.</p>
+  <p style="margin-top:8px">© 2026 Zofia Rende · <a href="https://draupadi.online" data-i="footd">Kameralne Studio Jogi Draupadi</a></p>
+</footer>
+
+<script>
+/* ========== konfiguracja ========== */
+const APP_URL='https://czaromarownik.netlify.app/';   // adres aplikacji (demo)
+const ONSITE=/\/strona\/?/.test(location.pathname);              // strona leży w podfolderze aplikacji?
+const appHref=ONSITE?'../':APP_URL;
+['tryapp','tryapp2'].forEach(id=>document.getElementById(id).href=appHref);
+
+/* ========== tłumaczenia ========== */
+const T={uk:{
+nav_cta:'Записатися',kick:'Календар Яги · 365 днів',hsub:'народна мудрість на кожен день року',
+hlead:'Щодня — одна сторінка: трава, обряд, прикмета чи забутий звичай. А ще Місяць, небо дня і шепіт Яги на добрий початок. Відриваєш, читаєш, робиш одну маленьку річ — і рік набуває свого ритму.',
+cta1:'Записатися на 2027 рік',cta2:'Спробувати безкоштовно',scroll:'гортай',
+h_what:'Що таке Czaromarownik',
+what1:'Це відривний календар, як колись на бабусиній кухні, — тільки на звороті кожної сторінки замість рецепта пирога на тебе чекає те, що наші прабабусі знали про трави, Місяць, поріг, хліб і ночі, коли розмовляють тварини.',
+what2:'Кожен запис написано наново, з повагою до джерел — етнографії, фольклору та знань травників. Без залякування й ворожбитського кічу. З практикою, яку можна зробити сьогодні, і з застереженням там, де трава може зашкодити.',
+what3:'Слов’янське коріння спільне для багатьох із нас — тому Czaromarownik говорить польською, українською та російською. Мову змінюєш одним дотиком у застосунку.',
+h_card:'У кожного дня дві сторони',l_card:'На лицьовому боці — дата, Місяць, схід і захід сонця, іменини та трава місяця. На звороті — розповідь Яги.',
+fliphint:'торкнися сторінки, щоб перевернути',
+p1t:'Трава дня',p1:'Як розпізнати, коли збирати, як використовувати на кухні й удома — і коли краще ні.',
+p2t:'Небо дня',p2:'Фаза і знак Місяця, Місяць без курсу, ретроградності й транзити планет із короткою порадою.',
+p3t:'Звичаї та прикмети',p3:'Андрія, Луції, Коляда, Купала, поминальні дні. Звідки вони взялися і що варто взяти з них у сьогоднішнє життя.',
+p4t:'Шепіт Яги',p4:'Одне речення на день. Таке, що лишається в голові до вечора.',
+p5t:'Книга Яги',p5:'Щотижня — довша, гарно ілюстрована розповідь для тих, хто хоче знати більше.',
+h_tear:'Відірви сторінку',
+tear1:'У застосунку сторінка відривається як справжня: притримуєш, тягнеш угору — і вчорашній день згортається в кульку та летить у казанок. Не влучиш — кіт Яги поцупить її на згадку.',
+tear2:'Спробуй тут: натисни на сторінку чи кнопку й подивись, що приносять наступні дні року.',tearbtn:'Відірвати сторінку ↗',
+h_herbs:'Травник Яги',l_herbs:'Двадцять трав, що ведуть крізь рік — від ялівцю в листопаді до шипшини після перших приморозків.',
+h_seasons:'Чотири рамки — чотири пори року',l_seasons:'Сторінка змінюється разом із природою: восени горобина й гриби, взимку снігурі та ялиця, навесні лелеки, влітку колосся й маки.',
+s1:'Осінь',s1d:'від рівнодення',s2:'Зима',s2d:'від сонцестояння',s3:'Весна',s3d:'від проводів зими',s4:'Літо',s4d:'від ночі Купала',
+h_formats:'Яким буває Czaromarownik',
+f1tag:'доступно зараз',f1t:'Застосунок для телефона',f1s:'листопад і грудень 2026 — безкоштовно',
+f1a:'працює на iPhone та Android, навіть без інтернету',f1b:'відривна сторінка, казанок і кіт',f1c:'небо дня і транзити планет',f1d:'сторінка Яги щодня в календарі телефона',f1btn:'Відкрити застосунок',
+f2tag:'передпродаж',f2t:'2027 рік і паперовий календар',f2s:'повний рік у застосунку · лімітоване паперове видання',
+f2a:'365 сторінок з усіма ілюстраціями',f2b:'паперова версія невеликим нумерованим накладом',f2c:'прем’єрна ціна лише для тих, хто в списку',f2d:'чудовий подарунок для того, хто любить трави',f2btn:'Записатися до списку',
+h_join:'2027 рік уже вариться',l_join:'Залиш e-mail — я першою дам знати, коли казанок закипить. З прем’єрною ціною для тих, хто був тут від початку.',
+fl_email:'Твій e-mail',fl_fmt:'Що тебе цікавить',o1:'застосунок на 2027 рік',o2:'паперовий відривний календар',o3:'і те, й інше',
+consent:'Погоджуюся отримати інформацію про прем’єру Czaromarownika 2027 на вказану адресу.',rodolink:'Хто обробляє дані?',
+rodo:'Адміністратор даних — Zofia Rende (контакт: zofia.rende@gmail.com). Адресу e-mail я обробляю лише для того, щоб повідомити про прем’єру та пропозицію Czaromarownika 2027 (ст. 6 п. 1 літ. a GDPR), до відкликання згоди, але не довше ніж до кінця 2027 року. Згоду можна відкликати будь-коли листом. Ти маєш право на доступ до даних, їх виправлення, видалення та скаргу до польського органу UODO. Дані зберігає хостинг-провайдер Netlify.',
+send:'Записати мене ✦',
+h_faq:'Питання біля казанка',
+q1:'Це ворожіння чи магія?',a1:'Це народна культура: вірування, звичаї та знання про трави, описані сумлінно й з дистанцією. Сприймай їх як розповідь і натхнення для маленьких щоденних ритуалів, а не як пророцтво.',
+q2:'Чи замінять поради про трави лікаря?',a2:'Ні. Біля кожної трави, яка може зашкодити, є чітке застереження. Під час вагітності, при хронічних хворобах і прийомі ліків завжди спершу порадься з лікарем чи фармацевтом.',
+q3:'На яких телефонах працює застосунок?',a3:'На iPhone та Android. Встановлюєш просто з браузера: у Safari «Поділитися → На початковий екран», у Chrome «⋮ → Встановити застосунок». Після першого відкриття працює без інтернету.',
+q4:'Коли буде паперова версія і скільки коштуватиме?',a4:'Паперове видання з’явиться невеликим накладом, щойно збереться достатньо охочих. Ціну й дату першими дізнаються ті, хто в списку, — разом із прем’єрною ціною.',
+q5:'Чи є версія українською та російською?',a5:'Так. Листопад і грудень уже доступні трьома мовами — перемикач PL / UA / RU у правому верхньому куті застосунку. 2027 рік теж буде всіма трьома мовами.',
+foot:'Створено з любов’ю в Шлензі під Вроцлавом.',footd:'Камерна студія йоги Draupadi',
+ok:'Записано. Яга дасть знати, щойно казанок закипить.',err:'Щось не вийшло. Перевір інтернет і спробуй ще раз.',bad:'Введи правильний e-mail і постав позначку згоди.',
+prev:'Це попередній перегляд — запис працює на опублікованій сторінці.'
+},
+ru:{
+nav_cta:'Записаться',kick:'Календарь Яги · 365 дней',hsub:'народная мудрость на каждый день года',
+hlead:'Каждый день — один листок: трава, обряд, примета или забытый обычай. А ещё Луна, небо дня и шёпот Яги на добрый старт. Отрываешь, читаешь, делаешь одну маленькую вещь — и год обретает свой ритм.',
+cta1:'Записаться на 2027 год',cta2:'Попробовать бесплатно',scroll:'листай',
+h_what:'Что такое Czaromarownik',
+what1:'Это отрывной календарь, как когда-то на бабушкиной кухне, — только на обороте каждого листка вместо рецепта пирога тебя ждёт то, что наши прабабушки знали о травах, Луне, пороге, хлебе и ночах, когда говорят животные.',
+what2:'Каждая запись написана заново, с уважением к источникам — этнографии, фольклору и знаниям травников. Без запугивания и гадательного кича. С практикой, которую можно сделать сегодня, и с предупреждением там, где трава может навредить.',
+what3:'Славянские корни общие для многих из нас — поэтому Czaromarownik говорит по-польски, по-украински и по-русски. Язык меняется одним касанием в приложении.',
+h_card:'У каждого дня две стороны',l_card:'На лицевой стороне — дата, Луна, восход и закат, именины и трава месяца. На обороте — рассказ Яги.',
+fliphint:'коснись листка, чтобы перевернуть',
+p1t:'Трава дня',p1:'Как узнать, когда собирать, как использовать на кухне и дома — и когда лучше не стоит.',
+p2t:'Небо дня',p2:'Фаза и знак Луны, Луна без курса, ретроградности и транзиты планет с коротким советом.',
+p3t:'Обычаи и приметы',p3:'Андреев вечер, Люция, Коляда, Купала, поминальные дни. Откуда они пришли и что из них стоит взять в сегодняшнюю жизнь.',
+p4t:'Шёпот Яги',p4:'Одна фраза на день. Такая, что остаётся в голове до вечера.',
+p5t:'Книга Яги',p5:'Каждую неделю — более длинный, красиво иллюстрированный рассказ для тех, кто хочет знать больше.',
+h_tear:'Оторви листок',
+tear1:'В приложении листок отрывается как настоящий: придерживаешь, тянешь вверх — и вчерашний день сворачивается в комок и летит в котёл. Промахнёшься — кот Яги утащит его на память.',
+tear2:'Попробуй здесь: нажми на листок или кнопку и посмотри, что приносят следующие дни года.',tearbtn:'Оторвать листок ↗',
+h_herbs:'Травник Яги',l_herbs:'Двадцать трав, которые ведут через год — от можжевельника в ноябре до шиповника после первых заморозков.',
+h_seasons:'Четыре рамки — четыре времени года',l_seasons:'Листок меняется вместе с природой: осенью рябина и грибы, зимой снегири и пихта, весной аисты, летом колосья и маки.',
+s1:'Осень',s1d:'с равноденствия',s2:'Зима',s2d:'с солнцестояния',s3:'Весна',s3d:'с проводов зимы',s4:'Лето',s4d:'с ночи Купалы',
+h_formats:'Каким бывает Czaromarownik',
+f1tag:'доступно сейчас',f1t:'Приложение для телефона',f1s:'ноябрь и декабрь 2026 — бесплатно',
+f1a:'работает на iPhone и Android, даже без интернета',f1b:'отрывной листок, котёл и кот',f1c:'небо дня и транзиты планет',f1d:'листок Яги каждый день в календаре телефона',f1btn:'Открыть приложение',
+f2tag:'предпродажа',f2t:'2027 год и бумажный календарь',f2s:'полный год в приложении · лимитированное бумажное издание',
+f2a:'365 листков со всеми иллюстрациями',f2b:'бумажная версия небольшим нумерованным тиражом',f2c:'премьерная цена только для тех, кто в списке',f2d:'прекрасный подарок для того, кто любит травы',f2btn:'Записаться в список',
+h_join:'2027 год уже варится',l_join:'Оставь e-mail — я первой сообщу, когда котёл закипит. С премьерной ценой для тех, кто был здесь с самого начала.',
+fl_email:'Твой e-mail',fl_fmt:'Что тебя интересует',o1:'приложение на 2027 год',o2:'бумажный отрывной календарь',o3:'и то, и другое',
+consent:'Я согласна(-ен) получить информацию о премьере Czaromarownika 2027 на указанный адрес.',rodolink:'Кто обрабатывает данные?',
+rodo:'Администратор данных — Zofia Rende (контакт: zofia.rende@gmail.com). Адрес e-mail я обрабатываю только для того, чтобы сообщить о премьере и предложении Czaromarownika 2027 (ст. 6 п. 1 лит. a GDPR), до отзыва согласия, но не дольше конца 2027 года. Согласие можно отозвать в любой момент письмом. У тебя есть право на доступ к данным, их исправление, удаление и жалобу в польский орган UODO. Данные хранит хостинг-провайдер Netlify.',
+send:'Записать меня ✦',
+h_faq:'Вопросы у котла',
+q1:'Это гадание или магия?',a1:'Это народная культура: поверья, обычаи и знания о травах, описанные добросовестно и с дистанцией. Воспринимай их как рассказ и вдохновение для маленьких ежедневных ритуалов, а не как предсказание.',
+q2:'Заменят ли советы о травах врача?',a2:'Нет. У каждой травы, которая может навредить, есть чёткое предупреждение. При беременности, хронических болезнях и приёме лекарств всегда сначала посоветуйся с врачом или фармацевтом.',
+q3:'На каких телефонах работает приложение?',a3:'На iPhone и Android. Устанавливается прямо из браузера: в Safari «Поделиться → На экран „Домой“», в Chrome «⋮ → Установить приложение». После первого открытия работает без интернета.',
+q4:'Когда будет бумажная версия и сколько она будет стоить?',a4:'Бумажное издание выйдет небольшим тиражом, как только наберётся достаточно желающих. Цену и дату первыми узнают те, кто в списке, — вместе с премьерной ценой.',
+q5:'Есть ли версия на украинском и русском?',a5:'Да. Ноябрь и декабрь уже доступны на трёх языках — переключатель PL / UA / RU в правом верхнем углу приложения. 2027 год тоже будет на всех трёх.',
+foot:'Создано с любовью в Шлензе под Вроцлавом.',footd:'Камерная студия йоги Draupadi',
+ok:'Записано. Яга сообщит, как только котёл закипит.',err:'Что-то пошло не так. Проверь интернет и попробуй ещё раз.',bad:'Введи правильный e-mail и отметь согласие.',
+prev:'Это предпросмотр — запись работает на опубликованной странице.'
+}};
+const PLX={ok:'Zapisane. Jaga da znać, gdy kociołek się zagotuje.',err:'Coś nie zadziałało. Sprawdź internet i spróbuj jeszcze raz.',bad:'Wpisz poprawny e-mail i zaznacz zgodę.',prev:'To podgląd — zapis działa na opublikowanej stronie.'};
+const HERBS=[['jalowiec','Jałowiec','Ялівець','Можжевельник'],['czosnek','Czosnek','Часник','Чеснок'],['glog','Głóg','Глід','Боярышник'],['dzika_roza','Dzika róża','Шипшина','Шиповник'],['mak','Mak','Мак','Мак'],['kalina','Kalina','Калина','Калина'],['bylica','Bylica','Полин','Полынь'],['wrzos','Wrzos','Верес','Вереск'],['pokrzywa','Pokrzywa','Кропива','Крапива'],['mniszek','Mniszek','Кульбаба','Одуванчик'],['konwalia','Konwalia','Конвалія','Ландыш'],['rumianek','Rumianek','Ромашка','Ромашка'],['nagietek','Nagietek','Нагідки','Календула'],['dziurawiec','Dziurawiec','Звіробій','Зверобой'],['krwawnik','Krwawnik','Деревій','Тысячелистник'],['macierzanka','Macierzanka','Чебрець','Чабрец'],['melisa','Melisa','Меліса','Мелисса'],['mieta','Mięta','М’ята','Мята'],['szalwia','Szałwia','Шавлія','Шалфей'],['tatarak','Tatarak','Аїр','Аир']];
+const PL={}; document.querySelectorAll('[data-i]').forEach(el=>PL[el.dataset.i]=el.innerHTML);
+let LANG='pl';
+function setLang(l){
+  LANG=l; document.documentElement.lang=l==='uk'?'uk':l;
+  document.querySelectorAll('[data-i]').forEach(el=>{ const k=el.dataset.i; const v=l==='pl'?PL[k]:(T[l][k]||PL[k]); if(v!==undefined) el.innerHTML=v; });
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  renderHerbs(); try{localStorage.setItem('czar_lang',l)}catch(_){}
+}
+const tx=k=>LANG==='pl'?PLX[k]:T[LANG][k];
+function renderHerbs(){
+  const col={pl:1,uk:2,ru:3}[LANG];
+  const one=HERBS.map(h=>`<div class="herb"><img src="img/ziola/${h[0]}.webp" alt="" loading="lazy"><span>${h[col]}</span></div>`).join('');
+  document.getElementById('htrack').innerHTML=one+one;
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let start='pl'; try{ start=localStorage.getItem('czar_lang')||''; }catch(_){}
+if(!start){ const n=(navigator.language||'pl').toLowerCase(); start=n.startsWith('uk')?'uk':n.startsWith('ru')?'ru':'pl'; }
+setLang(T[start]||start==='pl'?start:'pl');
+
+/* ========== nagłówek, pojawianie się ========== */
+const topbar=document.getElementById('top');
+addEventListener('scroll',()=>topbar.classList.toggle('solid',scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ========== hero: iskry, para, paralaksa ========== */
+const cv=document.getElementById('fx'), cx=cv.getContext('2d'); let W,H,parts=[],DPR=Math.min(2,devicePixelRatio||1);
+function size(){ const r=cv.parentElement.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*DPR; cv.height=H*DPR; cx.setTransform(DPR,0,0,DPR,0,0); }
+size(); addEventListener('resize',size);
+function src(){ // ogień ok. 50% szerokości, 80% wysokości kadru
+  return {x:W*0.5+(Math.random()-.5)*Math.min(W,H)*0.16, y:H*0.80};
+}
+function spawn(kind){ const s=src();
+  if(kind==='e') parts.push({k:'e',x:s.x,y:s.y,vx:(Math.random()-.5)*.6,vy:-(1+Math.random()*1.8),r:.6+Math.random()*1.6,life:0,max:90+Math.random()*120,h:20+Math.random()*25});
+  else parts.push({k:'s',x:W*0.5+(Math.random()-.5)*W*0.08,y:H*0.52,vx:(Math.random()-.5)*.25,vy:-(.25+Math.random()*.35),r:20+Math.random()*30,life:0,max:220+Math.random()*120});
+}
+let tick=0;
+function loop(){
+  cx.clearRect(0,0,W,H); tick++;
+  if(!document.hidden){ if(Math.random()<.55) spawn('e'); if(tick%9===0) spawn('s'); }
+  for(let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.life++;
+    if(p.k==='e'){ p.vx+=(Math.random()-.5)*.08; p.x+=p.vx+Math.sin((p.life+p.h)*.05)*.3; p.y+=p.vy; p.vy*=.995;
+      const a=Math.max(0,1-p.life/p.max); const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+      g.addColorStop(0,`hsla(${p.h},100%,75%,${a})`); g.addColorStop(1,`hsla(${p.h},100%,50%,0)`); cx.fillStyle=g; cx.beginPath(); cx.arc(p.x,p.y,p.r*4,0,7); cx.fill(); }
+    else { p.x+=p.vx+Math.sin(p.life*.02)*.25; p.y+=p.vy; p.r+=.18; const a=Math.sin(Math.PI*p.life/p.max)*.07;
+      const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r); g.addColorStop(0,`rgba(236,226,205,${a})`); g.addColorStop(1,'rgba(236,226,205,0)'); cx.fillStyle=g; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); }
+    if(p.life>p.max) parts.splice(i,1);
+  }
+  requestAnimationFrame(loop);
+}
+if(!RM) loop();
+const bg=document.getElementById('herobg');
+if(!RM){
+  addEventListener('scroll',()=>{ if(scrollY<innerHeight*1.2) bg.style.transform=`translateY(${scrollY*.25}px) scale(1.06)`; },{passive:true});
+  addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||scrollY>innerHeight) return;
+    const dx=(e.clientX/innerWidth-.5)*14, dy=(e.clientY/innerHeight-.5)*10; bg.style.translate=`${-dx}px ${-dy}px`; });
+}
+
+/* ========== złoty pył za kursorem (tylko mysz) ========== */
+if(!RM && matchMedia('(pointer:fine)').matches){
+  let last=0; addEventListener('pointermove',e=>{ const n=performance.now(); if(n-last<40) return; last=n;
+    const d=document.createElement('div'); d.className='cursor-dust'; d.style.left=e.clientX+'px'; d.style.top=e.clientY+'px'; document.body.appendChild(d);
+    d.animate([{opacity:.9,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:`translate(${(Math.random()-.5)*30-50}%,${20+Math.random()*30}px) scale(.2)`}],{duration:900,easing:'ease-out'}).onfinish=()=>d.remove();
+  });
+}
+
+/* ========== odwracana kartka ========== */
+const fl=document.getElementById('flip');
+fl.onclick=()=>fl.classList.toggle('on');
+fl.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fl.classList.toggle('on'); } };
+
+/* ========== zrywanie kartek ========== */
+const DAYS=['2026-11-02','2026-11-09','2026-12-24','2027-03-21','2027-06-23','2027-09-23'];
+const stack=document.getElementById('stack'); let order=[...DAYS], busy=false;
+function build(){ stack.querySelectorAll('img').forEach(i=>i.remove());
+  [...order].reverse().forEach((d,i)=>{ const im=new Image(); im.src=`img/k_f_${d}.webp`; im.alt=''; im.draggable=false; stack.appendChild(im); }); }
+build();
+function tear(){
+  if(busy) return; busy=true;
+  const imgs=stack.querySelectorAll('img'); const topImg=imgs[imgs.length-1];
+  const dir=Math.random()<.5?-1:1;
+  const a=topImg.animate([
+    {transform:'rotate(0) translateY(0)'},
+    {transform:`rotate(${dir*-2}deg) translateY(6px)`,offset:.12},
+    {transform:`rotate(${dir*4}deg) translateY(-30px)`,offset:.3},
+    {transform:`translate(${dir*240}px,-160px) rotate(${dir*38}deg) scale(.55)`,opacity:.9,offset:.7},
+    {transform:`translate(${dir*330}px,120px) rotate(${dir*90}deg) scale(.15)`,opacity:0}
+  ],{duration:RM?10:1300,easing:'cubic-bezier(.4,.1,.3,1)'});
+  a.onfinish=()=>{ order.push(order.shift()); build(); busy=false; };
+}
+stack.onclick=tear; document.getElementById('tearbtn').onclick=tear;
+
+/* ========== zapis na listę ========== */
+document.getElementById('rodoLink').onclick=e=>{ e.preventDefault(); document.getElementById('rodo').classList.toggle('open'); };
+document.getElementById('sign').addEventListener('submit',async e=>{
+  e.preventDefault(); const f=e.target, ok=document.getElementById('ok');
+  if(!f.email.value || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value) || !f.zgoda.checked){ ok.textContent=tx('bad'); return; }
+  const body=new URLSearchParams(new FormData(f)); body.append('form-name','lista-2027'); body.append('jezyk',LANG); body.append('zrodlo','strona');
+  const NL=/netlify\.app$/.test(location.hostname); const target=NL?'/':APP_URL;
+  try{
+    const r=await fetch(target,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body, mode:NL?'same-origin':'no-cors'});
+    if(NL && !r.ok) throw 0;
+    ok.textContent=tx('ok'); f.querySelector('button[type=submit]').disabled=true;
+  }catch(_){ ok.textContent=tx('err'); }
+});
+</script>
+</body>
+</html>

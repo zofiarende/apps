@@ -1,0 +1,1438 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Czaromarownik//kalendarz Jagi//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Czaromarownik · kalendarz Jagi
+X-WR-CALDESC:Codzienna kartka Jagi: zioła\, rytuały\, Księżyc.
+X-WR-TIMEZONE:Europe/Warsaw
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:jaga-2026-11-01@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+SUMMARY:🌿 Światło dla dusz · noc\, w której płoną światła
+DESCRIPTION:Dziś cmentarze świecą jak niebo odbite w ziemi. Zanim pojawi
+ ły się znicze\, palono ogniska na rozstajach i przy mogiłach\, bo wie
+ rzono\, że wracające dusze marzną i błądzą w listopadowej mgle. Ka
+ żdy płomyk to znak: tu jesteś pamiętany\, tu trafisz. Ten mały ogie
+ ń jest starszy niż wszystkie modlitwy\, które przy nim szepczemy.\n\n
+ Na dziś: Zapal światło dla kogoś\, kogo nie możesz odwiedzić.\n\nS
+ zept Jagi: „Światło zapalone dla zmarłych świeci też żywym.”\n
+ \nNiebo dnia: ☽ w Raku do 05:18\, potem we Lwie · dzień owocu · ☿
+  ♀ retro · dobry dzień na twórczość\n\nPełna kartka\, Księga i 
+ niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Światło dla dusz · noc\, w której płoną światła
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-02@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261103
+SUMMARY:🌿 Zaduszki · noc\, w której drzwi są uchylone
+DESCRIPTION:Dziś nie zamykaj drzwi na głucho. Tej nocy wracają ci\, któ
+ rzy przed tobą chodzili po tej ziemi. Dawniej zostawiano im na stole ka
+ szę\, chleb i miód. Nie wylewano wody za próg\, żeby nie oblać niew
+ idzialnych gości\, i nie przędzono\, żeby nie splątać im drogi. Nie
+  bój się ich. Przychodzą sprawdzić\, czy pamiętasz.\n\nNa dziś: Za
+ pal świecę w oknie.\n\nSzept Jagi: „Ród to rzeka. Ty jesteś tylko 
+ jej dzisiejszą wodą.”\n\nNiebo dnia: ☽ we Lwie · dzień owocu · 
+ ☿ ♀ retro · dobry dzień na twórczość\n\nPełna kartka\, Księga
+  i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Zaduszki · noc\, w której drzwi są uchylone
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-03@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20261104
+SUMMARY:🌿 Pieprz ziołowy dawnych Słowian · przyprawa myśliwych i las
+ u
+DESCRIPTION:W dzień patrona myśliwych sięgnij po to\, co znali twoi przo
+ dkowie\, zanim do Polski dopłynął pieprz. Kminek\, kolendra\, gorczyc
+ a\, czosnek\, chrzan i jałowiec: zioła z miedzy i ogrodu\, zmielone w 
+ moździerzu. Każde ziarno pachnie inną porą roku. Razem smakują jak 
+ las po deszczu i dym znad ogniska.\n\nNa dziś: Upraż 2 łyżki gorczyc
+ y\, łyżkę kolendry i łyżkę kminku.\n\nSzept Jagi: „Najlepsze prz
+ yprawy rosną tam\, gdzie nikt ich nie sadził.”\n\nNiebo dnia: ☽ we
+  Lwie do 09:27\, potem w Pannie · dzień korzenia · ☿ ♀ retro · d
+ obry dzień na porządki\n\nUwaga: Gorczyca należy do alergenów oznacz
+ anych na etykietach.\n\nPełna kartka\, Księga i niebo dnia: w aplikacj
+ i Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Pieprz ziołowy dawnych Słowian · przyprawa myśliwych i
+  lasu
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-04@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261104
+DTEND;VALUE=DATE:20261105
+SUMMARY:🌿 Kartka ubywającego Księżyca · czas oddawania
+DESCRIPTION:Księżyc chudnie z każdą nocą i zabiera ze sobą to\, co mu
+  powierzysz. Dawniej przy ubywającym Księżycu odczyniano uroki\, wyry
+ wano chwasty i odsyłano choroby. To nie jest czas zaczynania. To czas p
+ uszczania z rąk. Pomyśl\, co nosisz za długo: urazę\, nawyk\, cudzą
+  sprawę. Dziś możesz to oddać.\n\nNa dziś: Po zachodzie słońca za
+ pal jedną białą świecę.\n\nSzept Jagi: „Nie wszystko\, co niesies
+ z\, jest twoje. Odłóż to\, co cudze.”\n\nNiebo dnia: ☽ w Pannie 
+ · dzień korzenia · ☿ ♀ retro · dobry dzień na porządki\n\nUwag
+ a: Świeca na niepalnej podstawce\, nigdy bez nadzoru.\n\nPełna kartka\
+ , Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Kartka ubywającego Księżyca · czas oddawania
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-05@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261105
+DTEND;VALUE=DATE:20261106
+SUMMARY:🌿 Nie przędź w czwartek wieczorem · przędza\, mara i skórka
+  chleba
+DESCRIPTION:W czwartkowy wieczór kołowrotki milkły. Kto przędł po kola
+ cji\, mógł zobaczyć\, jak nić sama się kręci\, bo do pracy przysia
+ dała się mara. Bezpieczna była tylko ta\, która trzymała w ustach s
+ kórkę chleba\, a na koniec kreśliła nad przędzą krzyż. Nocą nie 
+ zostawiano niedokończonej roboty. Niedokończone przyciąga tych\, któ
+ rzy chcą skończyć za ciebie.\n\nNa dziś: Zrób dziś wieczorem coś 
+ ręcznie: zaszyj\, zawiąż\, zapleć.\n\nSzept Jagi: „Nie zostawiaj n
+ a noc tego\, czego nie chcesz\, by ktoś za ciebie dokończył.”\n\nNi
+ ebo dnia: ☽ w Pannie\, od 15:38 w Wadze · dzień korzenia · ☿ ♀ 
+ retro · dobry dzień na porządki\n\nPełna kartka\, Księga i niebo dn
+ ia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Nie przędź w czwartek wieczorem · przędza\, mara i sk
+ órka chleba
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-06@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261107
+SUMMARY:🌿 Przestrzelon · ziele\, któremu zazdrościł diabeł
+DESCRIPTION:Podnieś liść dziurawca pod światło\, a zobaczysz drobne gw
+ iazdki. Mówią\, że diabeł przestrzelił je ze złości\, bo nie móg
+ ł znieść mocy tej rośliny. Roztarte kwiaty barwią palce na czerwono
+ \, stąd jego imiona: boża krewka\, krew Chrystusa. Zielniki nazywały 
+ go ucieczką demonów. Wiszący nad drzwiami pilnował\, kto wchodzi.\n\
+ nNa dziś: Zawieś suszoną gałązkę dziurawca nad drzwiami.\n\nSzept 
+ Jagi: „Rośliny\, które krwawią\, pamiętają więcej niż te\, któ
+ re tylko pachną.”\n\nNiebo dnia: ☽ w Wadze · dzień kwiatu · ☿ 
+ ♀ retro · dobry dzień na rozmowy o związku\n\nUwaga: Dziurawiec os
+ łabia działanie wielu leków (m.in. antykoncepcji) i uwrażliwia skór
+ ę na słońce. Do picia tylko po rozmowie z lekarzem.\n\nPełna kartka\
+ , Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Przestrzelon · ziele\, któremu zazdrościł diabeł
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-07@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:🌿 Ciemne noce przed nowiem · najciemniejsze noce miesiąca
+DESCRIPTION:Księżyca prawie nie ma. Noc jest gęsta jak atrament i każde
+  światło widać z daleka. Gospodarze wiedzieli\, że w takie dni kopie
+  się korzenie\, przycina\, kończy rozpoczęte sprawy. Drewno ścięte 
+ teraz mniej pęka. Ciemność nie jest przeciwko tobie. Jest czasem\, ki
+ edy ziemia odpoczywa\, a nasiona w niej czekają na swój znak.\n\nNa dz
+ iś: Zrób porządek w jednej szafce lub spiżarni.\n\nSzept Jagi: „W 
+ ciemności nic nie ginie. Wszystko się tylko przygotowuje.”\n\nNiebo 
+ dnia: ☽ w Wadze\, od 23:39 w Skorpionie · dzień kwiatu · ☿ ♀ re
+ tro · dobry dzień na rozmowy o związku\n\nPełna kartka\, Księga i n
+ iebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Ciemne noce przed nowiem · najciemniejsze noce miesiąca
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-08@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261108
+DTEND;VALUE=DATE:20261109
+SUMMARY:🌿 Błędne ogniki · światła\, które wołają z bagien
+DESCRIPTION:Nad mokradłami tańczą w ciemne noce drżące ogniki. Jedni m
+ ówili\, że wskazują bezpieczną drogę. Inni\, że wiodą na manowce\
+ , a to słowo pochodzi od mamić\, zwodzić. Jedno światło\, dwie drog
+ i. Dopóki nie przejdziesz kawałka\, nie wiesz\, czy idziesz do domu\, 
+ czy w głąb bagna. Patrz więc pod nogi\, nie tylko w blask.\n\nNa dzi
+ ś: Wyjdź po zmroku na krótki spacer bez latarki w telefonie.\n\nSzept
+  Jagi: „Nie każde światło jest latarnią. Niektóre są przynętą.
+ ”\n\nNiebo dnia: ☽ w Skorpionie · dzień liścia · ☿ ♀ retro 
+ · dobry dzień na szczere rozmowy\n\nPełna kartka\, Księga i niebo dn
+ ia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Błędne ogniki · światła\, które wołają z bagien
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-09@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261109
+DTEND;VALUE=DATE:20261110
+SUMMARY:🌿 Jałowiec · dym\, który strzeże
+DESCRIPTION:Dziś nów\, a jałowiec pachnie jak oczyszczenie. Jego gałąz
+ ki palono w izbach i oborach\, gdy po wsiach chodziło morowe powietrze.
+  Wierzono\, że dym jałowca wypędza chorobę i każdą złą moc. Owoc
+ e dodawano do kapusty i dziczyzny\, bo grzeją od środka. Gdy ciemnoś
+ ć jest pełna\, dobrze jest przewietrzyć dom i zacząć od czystego po
+ wietrza.\n\nNa dziś: Rozgnieć kilka owoców jałowca i powąchaj: to z
+ apach starych spiżarni.\n\nSzept Jagi: „Zanim wpuścisz nowe\, wypuś
+ ć stare przez otwarte okno.”\n\nNiebo dnia: ☽ w Skorpionie · dzie
+ ń liścia · ☿ ♀ retro · dobry dzień na szczere rozmowy\n\nUwaga:
+  Owoce jałowca z umiarem\; nie w ciąży ani przy chorobach nerek.\n\nP
+ ełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Jałowiec · dym\, który strzeże
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-10@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261110
+DTEND;VALUE=DATE:20261111
+SUMMARY:🌿 Kiszona marchew · spiżarnia\, która żyje
+DESCRIPTION:W słoiku z solanką dzieje się cicha magia. Nikt nie gotuje\,
+  nikt nie dodaje octu\, a warzywa same zmieniają się w coś kwaśnego\
+ , żywego i trwałego. Robią to niewidzialni pomocnicy: bakterie\, któ
+ re w dawnej kuchni nazwałoby się po prostu dobrym duchem spiżarni. Wy
+ starczy sól\, czas\, ciemność i cierpliwość.\n\nNa dziś: Pokrój 4
+ –5 marchewek w słupki i ułóż ciasno w słoiku z czosnkiem i koprem
+ .\n\nSzept Jagi: „Najlepsze rzeczy dojrzewają w ciemności\, gdy nikt
+  na nie nie patrzy.”\n\nNiebo dnia: ☽ w Skorpionie do 09:35\, potem 
+ w Strzelcu · dzień owocu · ☿ ♀ retro · dobry dzień na podróże
+ \n\nUwaga: Używaj soli niejodowanej\; warzywa muszą być całe pod sol
+ anką.\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Kiszona marchew · spiżarnia\, która żyje
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-11@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:🌿 Święty Marcin na białym koniu · biały koń i wróżba z g
+ ęsiej kości
+DESCRIPTION:Na świętego Marcina kończył się rok gospodarski. Pola spa
+ ły\, służba dostawała zapłatę\, a w piecach piekły się gęsi. Gd
+ y gęś była zjedzona\, oglądano jej mostek pod światło i czytano z 
+ niego zimę. Gdy tego dnia spadł śnieg\, mówiono\, że Marcin przyjec
+ hał na białym koniu. Świętuj dziś to\, co udało się zebrać.\n\nN
+ a dziś: Zjedz dziś coś pieczonego\, uroczyście i bez pośpiechu.\n\n
+ Szept Jagi: „Zanim zaczniesz martwić się zimą\, policz\, co masz w 
+ spiżarni.”\n\nNiebo dnia: ☽ w Strzelcu · dzień owocu · ☿ ♀ r
+ etro · dobry dzień na podróże\n\nPełna kartka\, Księga i niebo dni
+ a: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Święty Marcin na białym koniu · biały koń i wróżba
+  z gęsiej kości
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-12@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20261113
+SUMMARY:🌿 Kłobuk · mokry ptak przy piecu
+DESCRIPTION:Może kiedyś znajdziesz pod płotem zziębnięte\, mokre kurcz
+ ę. Uważaj. Tak przychodzi kłobuk. Kto go przygarnie i ogrzeje przy pi
+ ecu\, temu kłobuk zacznie znosić do domu ziarno i pieniądze\, niekoni
+ ecznie własne. Trzeba go jednak karmić i szanować. Obrażony potrafi 
+ podpalić dom. Każde bogactwo ma swojego kłobuka i swoją cenę.\n\nNa
+  dziś: Postaw dziś przy piecu lub kaloryferze miseczkę z ziarnem.\n\n
+ Szept Jagi: „Pytaj nie tylko\, co przynosi ci szczęście\, ale co za 
+ nie płacisz.”\n\nNiebo dnia: ☽ w Strzelcu\, od 21:27 w Koziorożcu 
+ · dzień owocu · ☿ ♀ retro · dobry dzień na podróże\n\nPełna 
+ kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Kłobuk · mokry ptak przy piecu
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-13@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261114
+SUMMARY:🌿 Zamawianie · słowa\, które wiedzą więcej niż ty
+DESCRIPTION:Szeptuchy nie leczyły rękami\, tylko słowem. Pochylały się
+  nad chorym i szeptały trzy razy\, potem dziewięć\, przy ubywającym 
+ Księżycu\, żeby choroba malała razem z nim. Odsyłały ją „na bor
+ y\, na lasy\, na pustą górę”\, tam gdzie nie chodzi człowiek. Zamo
+ wy przekazywano z ust do ust\, jednej osobie. Wypowiedziane byle komu tr
+ aciły moc.\n\nNa dziś: Wybierz jedno zdanie\, którego potrzebujesz.\n
+ \nSzept Jagi: „Uważaj\, co mówisz do siebie po cichu. Tego słucha s
+ ię najuważniej.”\n\nNiebo dnia: ☽ w Koziorożcu · dzień korzenia
+  · ☿ ♀ retro · dobry dzień na pracę\n\nUwaga: Zamawianie to dzie
+ dzictwo kulturowe\, nie zastępuje leczenia.\n\nPełna kartka\, Księga 
+ i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Zamawianie · słowa\, które wiedzą więcej niż ty
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-14@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261114
+DTEND;VALUE=DATE:20261115
+SUMMARY:🌿 Jarzębina · czerwone korale późnej jesieni
+DESCRIPTION:Gdy liście już opadły\, jarzębina wciąż płonie na tle sz
+ arego nieba. Jej czerwień od wieków uchodziła za kolor ochronny\, wi
+ ęc gałązki wieszano przy domach i oborach. Owoce czekają na pierwszy
+  mróz\, by stracić gorycz i stać się słodsze. Tak bywa i z ludźmi:
+  niektóre rzeczy dojrzewają dopiero po chłodzie.\n\nNa dziś: Nazbier
+ aj kilka gałązek z owocami do wazonu.\n\nSzept Jagi: „Gorycz nie zaw
+ sze jest wadą. Czasem to tylko niecierpliwość owocu.”\n\nNiebo dnia
+ : ☽ w Koziorożcu · dzień korzenia · dobry dzień na pracę\n\nUwag
+ a: Owoce jeść tylko po obróbce: zamrożeniu\, gotowaniu lub suszeniu.
+ \n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Jarzębina · czerwone korale późnej jesieni
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-15@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:🌿 Mamuny i boginki · te\, które czyhają nad wodą
+DESCRIPTION:Nad rzekami i stawami mieszkały boginki\, mamuny. Stare\, brzy
+ dkie\, cierpliwe. Czyhały na kobiety tuż po porodzie i na niemowlęta\
+ , a czasem zamieniały dziecko na własnego odmieńca. Dlatego przy koł
+ yskach wiązano czerwone wstążki\, kładziono chleb i sól. Najsłabsi
+  zawsze potrzebowali straży. Pomyśl\, kogo dziś ty możesz otoczyć s
+ woją czerwoną nicią.\n\nNa dziś: Pomyśl o kimś\, kto w twoim życi
+ u potrzebuje ochrony.\n\nSzept Jagi: „Siła poznaje się po tym\, kogo
+  chronisz\, a nie kogo pokonasz.”\n\nNiebo dnia: ☽ w Koziorożcu do 
+ 10:24\, potem w Wodniku · dzień kwiatu · dobry dzień na spotkania z 
+ przyjaciółmi\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czar
+ ymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Mamuny i boginki · te\, które czyhają nad wodą
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-16@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:🌿 Czosnek · biała tarcza przeciw ciemności
+DESCRIPTION:Czosnek był murem przeciw złu. Wieszano go w oknach\, wkłada
+ no do kołysek\, a do trumien tych\, którzy mogliby wrócić jako upior
+ y. Jego zapach miał odstraszać czarownice i nocne zjawy. Dziś wiemy w
+ ięcej: zgnieciony ząbek wytwarza allicynę\, która walczy z bakteriam
+ i. Stara mądrość i nowa wiedza spotykają się w twojej kuchni.\n\nNa
+  dziś: Zgnieć ząbek czosnku i odczekaj 10 minut przed jedzeniem.\n\nS
+ zept Jagi: „Co odstrasza upiory\, to i przeziębienie wystraszy.”\n\
+ nNiebo dnia: ☽ w Wodniku · dzień kwiatu · dobry dzień na spotkania
+  z przyjaciółmi\n\nUwaga: Duże ilości czosnku mogą nasilać działa
+ nie leków przeciwkrzepliwych.\n\nPełna kartka\, Księga i niebo dnia: 
+ w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Czosnek · biała tarcza przeciw ciemności
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-17@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261117
+DTEND;VALUE=DATE:20261118
+SUMMARY:🌿 Oksymel tymiankowy · miód i ocet\, słodycz i ostrość
+DESCRIPTION:Starzy zielarze wiedzieli\, że lekarstwo potrzebuje dwóch dus
+ z: ostrej i słodkiej. Ocet otwiera roślinę i wyciąga z niej moc\, mi
+ ód ją łagodzi i przechowuje. Tak powstaje oksymel\, jedno z najstarsz
+ ych połączeń w ziołolecznictwie. Z tymiankiem staje się zimowym tow
+ arzyszem gardła. Słodycz bez ostrości mdli\, ostrość bez słodyczy 
+ rani.\n\nNa dziś: Garść tymianku zalej w słoiku szklanką octu jabł
+ kowego.\n\nSzept Jagi: „Mów prawdę jak oksymel: ostro\, ale z miodem
+ .”\n\nNiebo dnia: ☽ w Wodniku\, od 22:19 w Rybach · dzień kwiatu 
+ · dobry dzień na spotkania z przyjaciółmi\n\nUwaga: Miód nie dla dz
+ ieci poniżej 1. roku życia. Kwas szkodzi szkliwu\, więc po wypiciu pr
+ zepłucz usta wodą.\n\nPełna kartka\, Księga i niebo dnia: w aplikacj
+ i Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Oksymel tymiankowy · miód i ocet\, słodycz i ostrość
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-18@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261118
+DTEND;VALUE=DATE:20261119
+SUMMARY:🌿 Próg domu · granica między światami
+DESCRIPTION:Próg to coś więcej niż deska pod drzwiami. Tu kończy się 
+ świat obcy\, a zaczyna twój. Pod progiem zakopywano ochronne przedmiot
+ y\, przez próg nie podawano sobie rąk\, a po zmroku nie wymiatano śmi
+ eci za drzwi\, bo razem z nimi wymiatało się szczęście. Pannę młod
+ ą przenoszono przez próg\, by nic złego nie weszło z nią.\n\nNa dzi
+ ś: Umyj dziś próg i wycieraczkę.\n\nSzept Jagi: „Pilnuj progu\, a 
+ dom sam się upilnuje.”\n\nNiebo dnia: ☽ w Rybach · dzień liścia 
+ · dobry dzień na odpoczynek\n\nPełna kartka\, Księga i niebo dnia: w
+  aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Próg domu · granica między światami
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-19@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261119
+DTEND;VALUE=DATE:20261120
+SUMMARY:🌿 Powiedz pszczołom · rodzina\, która brzęczy
+DESCRIPTION:Pszczoły były w domu jak krewni. Gdy umierał gospodarz\, kto
+ ś szedł cicho do uli i im to oznajmiał\, czasem przewiązywał je cza
+ rną wstążką. Pszczoły nieuprzedzone mogły odlecieć albo zmarnieć
+ . Z ich wosku robiono gromnice\, święte świece zapalane w burzę i pr
+ zy umierających. Słodycz i światło: dwa dary od małych sióstr.\n\n
+ Na dziś: Zjedz dziś łyżkę dobrego miodu bardzo powoli.\n\nSzept Jag
+ i: „Mów do tych\, z którymi dzielisz dom. Nawet jeśli odpowiadają 
+ bzyczeniem.”\n\nNiebo dnia: ☽ w Rybach · dzień liścia · dobry dz
+ ień na odpoczynek\n\nPełna kartka\, Księga i niebo dnia: w aplikacji 
+ Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Powiedz pszczołom · rodzina\, która brzęczy
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-20@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:🌿 Chleb i sól · najprostsza magia domu
+DESCRIPTION:Nie potrzebujesz złotych amuletów. Chleb i sól witały gośc
+ i\, nowożeńców i każdy nowy dom. Sól sypano na próg i wkładano do
+  kołyski. Kromkę chleba niesiono w kieszeni w daleką drogę. Upuszczo
+ ny chleb podnoszono i całowano. To najprostsze dary\, a jednak najsilni
+ ejsze\, bo mówią: tu nikt nie będzie głodny.\n\nNa dziś: Upiecz alb
+ o kup dobry chleb na zakwasie.\n\nSzept Jagi: „Gdzie jest chleb i sól
+ \, tam bieda nie ma krzesła.”\n\nNiebo dnia: ☽ w Rybach do 06:52\, 
+ potem w Baranie · dzień owocu · dobry dzień na nowe początki\n\nPe
+ łna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Chleb i sól · najprostsza magia domu
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-21@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261122
+SUMMARY:🌿 Władcy wiatrów · imiona wichury
+DESCRIPTION:Posłuchaj\, jak wieje. Dawni Słowianie znali wiatry po imieni
+ u. Poświst przynosił łagodny powiew\, Świstun gwałtowne podmuchy\, 
+ a groźny Pochwiściel umiał rozpędzić gradowe chmury albo zerwać da
+ ch z chaty. Chmury prowadzili płanetnicy\, dusze tych\, którzy zmarli 
+ nagle. Gospodarze składali im dary\, prosząc\, by grad ominął pola.\
+ n\nNa dziś: Wyjdź na wiatr i posłuchaj go przez dwie minuty.\n\nSzept
+  Jagi: „Wiatru nie zatrzymasz. Możesz tylko dobrze zawiązać chustę
+ .”\n\nNiebo dnia: ☽ w Baranie · dzień owocu · dobry dzień na now
+ e początki\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czaryma
+ ry.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Władcy wiatrów · imiona wichury
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-22@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261122
+DTEND;VALUE=DATE:20261123
+SUMMARY:🌿 Wieczornice · wieczory pełne pierza i opowieści
+DESCRIPTION:Gdy wieczory robiły się długie\, kobiety schodziły się do 
+ jednej chaty. Darły pierze\, przędły\, śpiewały\, opowiadały o str
+ achach i swatały młodych. Puch unosił się w świetle łuczywa jak ś
+ nieg\, który nie chciał spaść. Praca szła szybciej\, a zima była m
+ niej samotna. Najwięcej mądrości przekazywano właśnie wtedy\, międ
+ zy jedną piosenką a drugą.\n\nNa dziś: Zaproś kogoś na wspólne go
+ towanie lub robótki.\n\nSzept Jagi: „Smutek dzielony na kilka rąk wa
+ ży mniej niż piórko.”\n\nNiebo dnia: ☽ w Baranie do 11:09\, potem
+  w Byku · dzień korzenia · dobry dzień na finanse\n\nPełna kartka\,
+  Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Wieczornice · wieczory pełne pierza i opowieści
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-23@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261123
+DTEND;VALUE=DATE:20261124
+SUMMARY:🌿 Głóg · krzew\, który pilnuje serca
+DESCRIPTION:Głóg rośnie na miedzach\, kolczasty i cierpliwy. Jego czerwo
+ ne owoce wiszą na gałęziach długo po tym\, jak inne krzewy zrzuciły
+  wszystko. Od wieków był ziołem serca: na kołatanie\, niepokój i be
+ zsenne noce. Kolce głogu strzegły obejść jak żywy płot. Może ży
+ ć kilkaset lat. Wie coś o wytrwałości.\n\nNa dziś: Zaparz łyżkę 
+ suszonych owoców głogu w szklance wody na 15 minut.\n\nSzept Jagi: „
+ Serce\, które ma kolce\, nie zawsze jest złe. Czasem po prostu się br
+ oni.”\n\nNiebo dnia: ☽ w Byku · dzień korzenia · dobry dzień na 
+ finanse\n\nUwaga: Przy lekach nasercowych lub na ciśnienie głóg tylko
+  po konsultacji z lekarzem.\n\nPełna kartka\, Księga i niebo dnia: w a
+ plikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Głóg · krzew\, który pilnuje serca
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-24@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261125
+SUMMARY:🌿 Syrop z dzikiej róży · pełnia i owoce mrozu
+DESCRIPTION:Dziś superpełnia: Księżyc jest blisko Ziemi\, wielki i jasn
+ y nad nagimi drzewami. Na krzakach dzikiej róży czekają owoce\, któr
+ e po przymrozku zmiękły i osłodziły się. Mają w sobie wielokrotnie
+  więcej witaminy C niż cytryna. Zbieraj je\, gotuj\, przecedzaj. W ich
+  czerwieni jest zapas lata na najciemniejsze miesiące.\n\nNa dziś: Prz
+ ekrój owoce\, wydrąż pestki i włoski.\n\nSzept Jagi: „Kto w listop
+ adzie zbiera czerwień\, ten w lutym ma słońce w butelce.”\n\nNiebo 
+ dnia: ☽ w Byku\, od 12:09 w Bliźniętach · dzień korzenia · dobry 
+ dzień na finanse\n\nUwaga: Dokładnie przecedź syrop przez gazę\, że
+ by usunąć włoski.\n\nPełna kartka\, Księga i niebo dnia: w aplikacj
+ i Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Syrop z dzikiej róży · pełnia i owoce mrozu
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-25@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:🌿 Katarzynki · noc\, w której śnią kawalerowie
+DESCRIPTION:Przed świętą Katarzyną wróżyli chłopcy. Pod poduszkę k
+ ładli kawałek damskiej garderoby i czekali\, aż we śnie pokaże się
+  twarz przyszłej żony. Wypisywali imiona dziewcząt na karteczkach i r
+ ano losowali jedną. Wróżby mówią mniej o przyszłości\, a więcej 
+ o tym\, za czym tęskni serce\, gdy nikt nie patrzy.\n\nNa dziś: Zapisz
+  na karteczce\, czego szukasz w relacjach: cech\, nie imion.\n\nSzept Ja
+ gi: „Sen pokazuje nie to\, co będzie\, ale to\, czego szukasz.”\n\n
+ Niebo dnia: ☽ w Bliźniętach · dzień kwiatu · dobry dzień na rozm
+ owy\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Katarzynki · noc\, w której śnią kawalerowie
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-26@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261127
+SUMMARY:🌿 Kot w izbie · stróż progu między światami
+DESCRIPTION:Kot widzi to\, czego ty nie widzisz. Tak wierzono. Patrzy w pus
+ ty kąt i nagle jeży sierść\, śpi tam\, gdzie ziemia oddaje dziwne c
+ iepło. Mówiono\, że czarownica potrafi w niego się wcielić. W czasi
+ e burzy wynoszono go z izby\, bo piorun go szukał. Kot myjący się ła
+ pą zapowiadał gości. Śpiący na piecu przepowiadał mróz.\n\nNa dzi
+ ś: Popatrz dziś na kota\, swojego albo cudzego\, dłużej niż zwykle.
+ \n\nSzept Jagi: „Kto umie odpoczywać jak kot\, ten zawsze spada na cz
+ tery łapy.”\n\nNiebo dnia: ☽ w Bliźniętach do 11:51\, potem w Rak
+ u · dzień liścia · dobry dzień na dom\n\nPełna kartka\, Księga i 
+ niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Kot w izbie · stróż progu między światami
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-27@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+SUMMARY:🌿 Magia węzła · czerwona nić
+DESCRIPTION:Węzeł zatrzymuje. Dlatego zawiązywano supły na chorobę i n
+ a urok. Przy porodzie w całym domu rozplatano warkocze i otwierano zamk
+ i\, żeby nic nie wiązało rodzącej. Czerwona wstążka przy kołysce 
+ i nitka na przegubie dziecka do dziś mają strzec przed złym okiem. Na
+ jstarsza magia mieści się w kawałku sznurka.\n\nNa dziś: Weź czerwo
+ ną nitkę i zawiąż na niej trzy supły.\n\nSzept Jagi: „Wiąż tylk
+ o to\, co chcesz zatrzymać. Resztę rozwiąż.”\n\nNiebo dnia: ☽ w 
+ Raku · dzień liścia · dobry dzień na dom\n\nPełna kartka\, Księga
+  i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Magia węzła · czerwona nić
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-28@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:🌿 Lipa · drzewo\, w które nie bije piorun
+DESCRIPTION:Lipa była drzewem świętym. Pod nią radzono\, na niej wiesza
+ no kapliczki\, a wokół niej budowano domy\, bo wierzono\, że piorun l
+ ipy nie tknie. Latem jej kwiaty brzęczą od pszczół\, a zimą\, zapar
+ zone\, przynoszą sen i ulgę w przeziębieniu. Z jej łyka plecono łap
+ cie. Lipa daje wszystko\, o nic nie prosząc.\n\nNa dziś: Zaparz herbat
+ ę z suszonego kwiatu lipy.\n\nSzept Jagi: „Bądź jak lipa: dawaj cie
+ ń\, nie licząc\, kto pod nim stoi.”\n\nNiebo dnia: ☽ w Raku\, od 1
+ 2:20 we Lwie · dzień liścia · dobry dzień na dom\n\nPełna kartka\,
+  Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Lipa · drzewo\, w które nie bije piorun
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-29@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:🌿 Andrzejki · wosk\, cień i obierka jabłka
+DESCRIPTION:W wigilię świętego Andrzeja dziewczęta leją gorący wosk p
+ rzez ucho klucza do zimnej wody. Z figury i jej cienia na ścianie czyta
+ ją przyszłość. Ustawiają buty od ściany do progu: która pierwsza 
+ dotknie drzwi\, ta pierwsza wyjdzie z domu za mąż. Obierka jabłka rzu
+ cona za siebie układa się w literę imienia.\n\nNa dziś: Przelej wosk
+  ze świecy przez klucz do miski z wodą.\n\nSzept Jagi: „Wosk pokazuj
+ e kształt. Znaczenie nadajesz mu sama.”\n\nNiebo dnia: ☽ we Lwie ·
+  dzień owocu · dobry dzień na twórczość\n\nUwaga: Gorący wosk lej
+  powoli i nad miską\, z dala od dzieci.\n\nPełna kartka\, Księga i ni
+ ebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Andrzejki · wosk\, cień i obierka jabłka
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-11-30@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:🌿 Lubczyk · ziele\, które sprawia\, że cię kochają
+DESCRIPTION:Lubczyk ma w imieniu swoje zadanie. Dziewczęta kąpały się w
+  jego naparze\, wplatały liście w warkocze i wianki\, żeby być lubia
+ nymi i kochanymi. Gospodynie znały go lepiej jako zioło do rosołu\, o
+  smaku przypominającym seler. Może to jest jego największy sekret: mi
+ łość też zaczyna się od dobrej zupy.\n\nNa dziś: Dodaj suszony lub
+ czyk do zupy.\n\nSzept Jagi: „Kto dobrze karmi\, ten długo jest kocha
+ ny.”\n\nNiebo dnia: ☽ we Lwie\, od 15:12 w Pannie · dzień owocu ·
+  dobry dzień na twórczość\n\nUwaga: Nie w ciąży i przy chorobach n
+ erek.\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Lubczyk · ziele\, które sprawia\, że cię kochają
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-01@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:🌿 Piernik dojrzewający · ciasto\, które czeka do Wigilii
+DESCRIPTION:Dzisiaj zaczyna się powolna magia. Ciasto z miodem\, mąką i 
+ korzennymi przyprawami odstawia się w chłodne miejsce i zostawia w spo
+ koju na długie tygodnie. W ciemności dojrzewa\, ciemnieje i nabiera g
+ łębi. Staropolski piernik był darem\, lekarstwem na trawienie i dowod
+ em cierpliwości gospodyni. Niektóre rzeczy trzeba zacząć wcześnie\,
+  żeby były gotowe na czas.\n\nNa dziś: Podgrzej 0\,5 kg miodu z 200 g
+  masła i 250 g cukru\, ostudź.\n\nSzept Jagi: „Co dojrzewa w ciszy\,
+  to w święta smakuje najlepiej.”\n\nNiebo dnia: ☽ w Pannie · dzie
+ ń korzenia · dobry dzień na porządki\n\nPełna kartka\, Księga i ni
+ ebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Piernik dojrzewający · ciasto\, które czeka do Wigilii
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-02@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:🌿 Światło w Adwencie · czas czuwania
+DESCRIPTION:Adwent to czekanie w półmroku. Dawniej przed świtem szło si
+ ę z lampionem na roraty\, a długie wieczory spędzano przy skąpym św
+ ietle łuczywa. Wieniec z czterema świecami to zwyczaj młodszy\, przys
+ zedł z Niemiec w XIX wieku. Starsza jest sama myśl: z każdym tygodnie
+ m przybywa jednego płomienia\, aż ciemność ustąpi.\n\nNa dziś: Ust
+ aw w domu jedną świecę na każdy tydzień Adwentu.\n\nSzept Jagi: „
+ Nie musisz rozproszyć całej ciemności. Wystarczy jedna świeca na raz
+ .”\n\nNiebo dnia: ☽ w Pannie\, od 21:03 w Wadze · dzień korzenia 
+ · dobry dzień na porządki\n\nUwaga: Świece na niepalnej podstawce\, 
+ z dala od firanek.\n\nPełna kartka\, Księga i niebo dnia: w aplikacji 
+ Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Światło w Adwencie · czas czuwania
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-03@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:🌿 Adwentowa cisza · gdy cichną skrzypce
+DESCRIPTION:W Adwencie milkły wesela\, tańce i muzyka. Grajkowie chowali 
+ skrzypce\, a domy wypełniała praca rąk: przędzenie\, darcie pierza\,
+  naprawianie sieci. Wierzono\, że zbyt wiele hałasu w tym czasie ści
+ ąga nieproszonych gości z innego świata. Cisza nie była pustką. By
+ ła przestrzenią\, w której można usłyszeć to\, czego za dnia nie s
+ łychać.\n\nNa dziś: Spędź dziś godzinę bez muzyki w tle i bez tel
+ efonu.\n\nSzept Jagi: „W ciszy najlepiej słychać to\, czego się boi
+ sz\, i to\, czego pragniesz.”\n\nNiebo dnia: ☽ w Wadze · dzień kwi
+ atu · dobry dzień na rozmowy o związku\n\nPełna kartka\, Księga i n
+ iebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Adwentowa cisza · gdy cichną skrzypce
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-04@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:🌿 Gałązki na Barbórkę · kwiat w środku zimy
+DESCRIPTION:W dzień świętej Barbary ścina się gałązkę wiśni i wsta
+ wia do wody w ciepłym kącie izby. Potem się czeka. Jeśli zakwitnie n
+ a Wigilię\, rok będzie szczęśliwy\, a panna wkrótce wyjdzie za mą
+ ż. Białe kwiaty w środku grudnia to mały cud\, który można wyhodow
+ ać samemu. Wystarczy woda\, ciepło i wiara.\n\nNa dziś: Zetnij kilka 
+ gałązek wiśni\, jabłoni lub forsycji.\n\nSzept Jagi: „Wiosnę moż
+ na zaprosić do domu\, nawet gdy za oknem śnieg.”\n\nNiebo dnia: ☽ 
+ w Wadze · dzień kwiatu · dobry dzień na rozmowy o związku\n\nPełna
+  kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Gałązki na Barbórkę · kwiat w środku zimy
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-05@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:🌿 Jemioła · zieleń pomiędzy niebem a ziemią
+DESCRIPTION:Jemioła rośnie wysoko\, nie dotykając ziemi\, i zostaje ziel
+ ona\, gdy całe drzewo śpi. Dla dawnych ludów była rośliną spomięd
+ zy światów. Pocałunek pod jemiołą przyszedł do Polski z Zachodu\, 
+ ale przyjął się\, bo każda kultura potrzebuje miejsca na pojednanie.
+  Gałązka nad drzwiami prosi: wchodź z dobrym sercem.\n\nNa dziś: Zaw
+ ieś gałązkę jemioły pod sufitem lub nad drzwiami.\n\nSzept Jagi: 
+ „Pod jemiołą nie ma wrogów. Jest tylko ten\, kto pierwszy podejdzie
+ .”\n\nNiebo dnia: ☽ w Wadze do 05:35\, potem w Skorpionie · dzień 
+ liścia · dobry dzień na szczere rozmowy\n\nUwaga: Owoce jemioły są 
+ trujące. Trzymaj ją z dala od dzieci i zwierząt.\n\nPełna kartka\, K
+ sięga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Jemioła · zieleń pomiędzy niebem a ziemią
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-06@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:🌿 Mikołajki · dar\, który przychodzi nocą
+DESCRIPTION:Mikołaj z Miry obdarowywał po cichu\, tak by nikt nie wiedzia
+ ł\, skąd przyszła pomoc. W dawnej Polsce dzieci budziły się tego ra
+ nka przy jabłkach\, orzechach i piernikach\, a rózga przypominała\, 
+ że rok miał swoje rachunki. Najpiękniejsze dary nie mają podpisu. Zo
+ stawiają tylko ciepło i pytanie: kto mnie tak dobrze zna?\n\nNa dziś:
+  Zostaw komuś anonimowy drobiazg.\n\nSzept Jagi: „Dar bez podpisu wra
+ ca do dającego dwa razy.”\n\nNiebo dnia: ☽ w Skorpionie · dzień l
+ iścia · dobry dzień na szczere rozmowy\n\nPełna kartka\, Księga i n
+ iebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Mikołajki · dar\, który przychodzi nocą
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-07@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:🌿 Kozłek lekarski · ziele\, które usypia niepokój
+DESCRIPTION:Kozłek\, ludowo odolan\, ma korzeń\, którego zapach ludzie z
+ noszą z trudem\, a koty kochają do szaleństwa. W wierzeniach odpędza
+ ł złe moce. W ziołolecznictwie od wieków służył tym\, których no
+ c nie chciała przyjąć. Grudniowe noce są długie. Pozwól im być dl
+ a ciebie łaskawe: ciepły napar\, cisza\, ciemność i sen.\n\nNa dziś
+ : Wieczorem wypij napar z kozłka lub melisy.\n\nSzept Jagi: „Sen to n
+ ajstarsze lekarstwo. Nikt nie musi ci go przepisywać.”\n\nNiebo dnia:
+  ☽ w Skorpionie\, od 16:06 w Strzelcu · dzień liścia · dobry dzie
+ ń na szczere rozmowy\n\nUwaga: Może nasilać senność. Nie łącz z a
+ lkoholem ani lekami nasennymi\; nie prowadź po nim auta.\n\nPełna kart
+ ka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Kozłek lekarski · ziele\, które usypia niepokój
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-08@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:🌿 Kompot z suszu · wigilijny napój spiżarni
+DESCRIPTION:Kompot z suszu pachnie dymem i latem zamkniętym w owocach. Wę
+ dzone śliwki\, suszone gruszki i jabłka gotowane z goździkiem stawał
+ y na wigilijnym stole\, żeby żołądek poradził sobie z obfitą kolac
+ ją. Kup susz już dziś i daj mu poleżeć w spiżarni. W grudniu wszys
+ tko\, co dobre\, potrzebuje trochę czasu.\n\nNa dziś: Namocz garść w
+ ędzonych śliwek\, suszonych gruszek i jabłek na noc.\n\nSzept Jagi: 
+ „Lato nie znika. Chowa się w suszonych owocach i czeka na zimę.”\n
+ \nNiebo dnia: ☽ w Strzelcu · dzień owocu · dobry dzień na podróż
+ e\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Kompot z suszu · wigilijny napój spiżarni
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-09@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:🌿 Nów przed zimą · ziarno zasiane w ciemności
+DESCRIPTION:Dziś w nocy nów\, ostatni przed przesileniem. Księżyc znikn
+ ął zupełnie\, a dzień skurczył się prawie do najkrótszego. To por
+ a ziaren\, które leżą w zamarzniętej ziemi i niczego nie udowadniaj
+ ą. Po prostu czekają. Zasiej dziś jedną intencję na zimę: cicho\, 
+ bez rozgłosu\, i pozwól jej spokojnie leżeć w ciemności.\n\nNa dzi
+ ś: Zapisz jedną intencję na zimę\, jednym zdaniem.\n\nSzept Jagi: 
+ „Nasienie nie pyta\, kiedy przyjdzie wiosna. Wie\, że przyjdzie.”\n
+ \nNiebo dnia: ☽ w Strzelcu · dzień owocu · dobry dzień na podróż
+ e\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Nów przed zimą · ziarno zasiane w ciemności
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-10@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:🌿 Mak na upiory · ziarenka do policzenia
+DESCRIPTION:Upiór nie przejdzie obok rozsypanego maku\, dopóki nie policz
+ y wszystkich ziarenek. Tak wierzono\, więc mak sypano na progu\, wokó
+ ł domu i do trumny tego\, kto mógł nie zaznać spokoju. Zanim upiór 
+ skończył liczyć\, przychodził świt i musiał wracać do grobu. Mak 
+ trafia też do wigilijnych potraw. Zawsze stał na straży snu.\n\nNa dz
+ iś: Kup mak na święta i zatrzymaj garść na próg.\n\nSzept Jagi: 
+ „Nie każdy\, kto puka w nocy\, ma cierpliwość\, by liczyć mak.”\
+ n\nNiebo dnia: ☽ w Strzelcu do 04:08\, potem w Koziorożcu · dzień k
+ orzenia · dobry dzień na pracę\n\nPełna kartka\, Księga i niebo dni
+ a: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Mak na upiory · ziarenka do policzenia
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-11@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:🌿 Ognia się nie pożycza · ogień\, którego się nie oddaje
+DESCRIPTION:Ogień w piecu był sercem domu. Nie pożyczano go sąsiadom\, 
+ zwłaszcza przed świętami\, bo razem z żarem mogło wyjść szczęśc
+ ie. Do pieca nie pluto\, a wieczorem gospodyni starannie zagrzebywała 
+ żar w popiele\, by przetrwał do rana. Przy przeprowadzce zabierano ża
+ r ze starego domu\, żeby w nowym nie wygasł ród.\n\nNa dziś: Zapal d
+ ziś świecę i pozwól jej spokojnie się dopalić przy tobie.\n\nSzept
+  Jagi: „Niektórych rzeczy się nie pożycza. Ciepła domu też nie.
+ ”\n\nNiebo dnia: ☽ w Koziorożcu · dzień korzenia · dobry dzień 
+ na pracę\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary
+ .
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Ognia się nie pożycza · ogień\, którego się nie odda
+ je
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-12@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:🌿 Jodła i świerk · drzewo\, które wisi czubkiem w dół
+DESCRIPTION:Zanim w polskich domach stanęła choinka\, pod sufitem wisiał
+ a podłaźniczka: wierzchołek jodły\, zawieszony czubkiem w dół\, pr
+ zystrojony jabłkami\, orzechami i opłatkowymi gwiazdkami. Zielona gał
+ ąź w środku zimy obiecywała\, że życie nie umarło\, tylko śpi. C
+ hoinka przyszła z Niemiec dopiero w XIX wieku. Podłaźniczka jest star
+ sza i bardziej nasza.\n\nNa dziś: Przynieś do domu kilka gałązek jod
+ ły lub świerka.\n\nSzept Jagi: „Zieleń zimą to obietnica\, nie ozd
+ oba.”\n\nNiebo dnia: ☽ w Koziorożcu\, od 17:05 w Wodniku · dzień 
+ korzenia · dobry dzień na pracę\n\nPełna kartka\, Księga i niebo dn
+ ia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Jodła i świerk · drzewo\, które wisi czubkiem w dół
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-13@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:🌿 Święta Łucja · noc czarownic i dwanaście dni pogody
+DESCRIPTION:W starym kalendarzu dzień świętej Łucji był najkrótszy w 
+ roku. W noc Łucji czarownice miały mieć szczególną moc\, więc zamy
+ kano obory i pilnowano progów. Od dziś do Wigilii obserwuje się pogod
+ ę. Każdy z dwunastu dni zapowiada jeden miesiąc nowego roku. Zapisuj 
+ niebo\, a w Wigilię przeczytasz własną przepowiednię.\n\nNa dziś: Z
+ acznij dziś dziennik pogody na 12 dni.\n\nSzept Jagi: „Rok nie przych
+ odzi nagle. Zapowiada się małymi znakami.”\n\nNiebo dnia: ☽ w Wodn
+ iku · dzień kwiatu · dobry dzień na spotkania z przyjaciółmi\n\nPe
+ łna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Święta Łucja · noc czarownic i dwanaście dni pogody
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-14@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:🌿 Tarnina · owoc\, który mięknie po mrozie
+DESCRIPTION:Tarnina to krzew kolczasty i nieufny. Jej granatowe owoce są t
+ ak cierpkie\, że ściągają usta\, dopóki nie dotknie ich mróz. Dopi
+ ero wtedy łagodnieją i nadają się na nalewkę i powidła. Ciernie ta
+ rniny miały chronić obory przed złym. Niektórzy ludzie są jak tarni
+ na: trzeba poczekać na pierwszy chłód\, by poznać ich słodycz.\n\nN
+ a dziś: Jeśli masz tarninę w okolicy\, sprawdź\, czy owoce już zła
+ godniały.\n\nSzept Jagi: „Nie oceniaj owocu przed pierwszym mrozem.
+ ”\n\nNiebo dnia: ☽ w Wodniku · dzień kwiatu · dobry dzień na spo
+ tkania z przyjaciółmi\n\nUwaga: Pestek tarniny nie miażdżyć ani nie
+  zjadać\, bo zawierają związki uwalniające cyjanowodór.\n\nPełna k
+ artka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Tarnina · owoc\, który mięknie po mrozie
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-15@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:🌿 Zakwas buraczany · czerwień\, która musi się zakwasić
+DESCRIPTION:Prawdziwy wigilijny barszcz rodzi się z zakwasu\, nie z karton
+ u. Buraki\, czosnek\, liść laurowy i ziele angielskie zalane osoloną 
+ wodą przez kilka dni pracują w cieple. Woda ciemnieje jak wino\, a kwa
+ śny zapach mówi\, że niewidzialni pomocnicy wzięli się do roboty. N
+ astaw go dziś\, a na Wigilię będzie rubinowy.\n\nNa dziś: Pokrój 1 
+ kg buraków w plastry\, dodaj 4 ząbki czosnku\, liść laurowy i ziele 
+ angielskie.\n\nSzept Jagi: „Kolor\, który ma głębię\, potrzebuje c
+ zasu\, nie farby.”\n\nNiebo dnia: ☽ w Wodniku do 05:35\, potem w Ryb
+ ach · dzień liścia · dobry dzień na odpoczynek\n\nUwaga: Jeśli na 
+ powierzchni pojawi się pleśń\, a nie biały kożuszek\, zakwas trzeba
+  wylać.\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Zakwas buraczany · czerwień\, która musi się zakwasić
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-16@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:🌿 Świąteczne porządki · wymiatanie starego roku
+DESCRIPTION:Przed świętami bielono izby wapnem\, szorowano podłogi\, wie
+ trzono pierzyny na mrozie. Dom miał być czysty na przyjście Bożego N
+ arodzenia\, ale także dla dusz przodków\, które według wierzeń odwi
+ edzały rodzinę w Wigilię. Sprzątanie było więc rytuałem. Z każdy
+ m ruchem miotły wymiatało się kurz\, troski i cały stary rok.\n\nNa 
+ dziś: Wybierz jedną szufladę lub półkę i opróżnij ją do końca.
+ \n\nSzept Jagi: „Pusta półka to zaproszenie dla czegoś nowego.”\n
+ \nNiebo dnia: ☽ w Rybach · dzień liścia · dobry dzień na odpoczyn
+ ek\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Świąteczne porządki · wymiatanie starego roku
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-17@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:🌿 Pierwszy gość · ten\, kto wchodzi pierwszy
+DESCRIPTION:Kto pierwszy przekroczy próg w święta\, ten przynosi domowi 
+ los na cały rok. W południowej Polsce czekano na podłaźnika\, najlep
+ iej chłopca lub mężczyznę\, który wchodził z życzeniami zdrowia i
+  urodzaju. Gospodarze sadzali go przy stole i obdarowywali. Pierwszy go
+ ść był jak pierwsze słowo nowej opowieści.\n\nNa dziś: Pomyśl\, k
+ ogo chciałabyś zobaczyć jako pierwszego gościa w nowym roku.\n\nSzep
+ t Jagi: „Wybieraj ludzi\, którzy wchodzą do twojego życia z dobrym 
+ słowem.”\n\nNiebo dnia: ☽ w Rybach\, od 15:34 w Baranie · dzień l
+ iścia · dobry dzień na odpoczynek\n\nPełna kartka\, Księga i niebo 
+ dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Pierwszy gość · ten\, kto wchodzi pierwszy
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-18@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:🌿 Kolęda jako zaklęcie · życzenia\, które mają moc
+DESCRIPTION:Kolędnicy nie tylko śpiewali. Ich słowa wypowiedziane w prog
+ u miały sprowadzić na dom urodzaj\, zdrowie i dostatek. Dlatego przyjm
+ owano ich hojnie. Kolędnik odprawiony z pustymi rękami mógł wypowied
+ zieć życzenia odwrotne. W święta słowo waży więcej niż zwykle\, 
+ bo granica między powiedzianym a spełnionym jest wtedy cienka.\n\nNa d
+ ziś: Napisz komuś życzenia na nowy rok\, konkretne i osobiste.\n\nSze
+ pt Jagi: „Życz innym tego\, czego naprawdę chcesz dla świata. Słow
+ a wracają.”\n\nNiebo dnia: ☽ w Baranie · dzień owocu · dobry dzi
+ eń na nowe początki\n\nPełna kartka\, Księga i niebo dnia: w aplikac
+ ji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Kolęda jako zaklęcie · życzenia\, które mają moc
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-19@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:🌿 Puszczyk · głos najdłuższych nocy
+DESCRIPTION:W mroźne noce niesie się po lesie pohukiwanie puszczyka. Dawn
+ iej słuchano go z lękiem\, bo sowy uchodziły za zwiastunki śmierci\,
+  a krzyk pójdźki brzmiał jak wołanie: „pójdź!”. Dziś wiemy\, 
+ że to głos miłości. Puszczyki łączą się w pary właśnie zimą\,
+  w najciemniejszym czasie roku.\n\nNa dziś: Wyjdź po zmroku i nasłuch
+ uj sów przez pięć minut.\n\nSzept Jagi: „To\, czego się boisz\, by
+ wa tylko cudzą piosenką miłosną.”\n\nNiebo dnia: ☽ w Baranie\, o
+ d 21:29 w Byku · dzień owocu · dobry dzień na nowe początki\n\nPeł
+ na kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Puszczyk · głos najdłuższych nocy
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-20@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:🌿 Gody · święty czas między latami
+DESCRIPTION:Od Bożego Narodzenia do Trzech Króli trwały Gody. Czas wyję
+ ty z codzienności\, kiedy nie wykonywano wielu prac\, odwiedzano się\,
+  kolędowano i wróżono. Wierzono\, że w te dni granica między świat
+ ami jest cienka jak opłatek\, a każdy gest odbija się w całym nadcho
+ dzącym roku. Zaplanuj nie tylko\, co ugotujesz\, ale jak chcesz żyć.\
+ n\nNa dziś: Zaplanuj\, jak chcesz spędzić te dni\, a nie tylko co ugo
+ tujesz.\n\nSzept Jagi: „Jak spędzisz Gody\, taki rok przed tobą.”\
+ n\nNiebo dnia: ☽ w Byku · dzień korzenia · dobry dzień na finanse\
+ n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Gody · święty czas między latami
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-21@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:🌿 Słońce rodzi się na nowo
+DESCRIPTION:Dziś o 21:50 przesilenie zimowe. Słońce zatrzymuje się w na
+ jniższym punkcie nieba\, jakby wahało się\, czy wrócić. I wraca. Od
+  jutra dnia zacznie przybywać\, najpierw o minutę\, potem coraz więce
+ j. Dawne ludy witały ten moment ogniem i nadzieją. Najdłuższa noc ro
+ ku jest też ostatnią\, która ciemność może nazwać swoją.\n\nNa d
+ ziś: O zachodzie słońca zapal świecę w oknie.\n\nSzept Jagi: „Naj
+ dłuższa noc zawsze kończy się świtem. Taki jest porządek świata.
+ ”\n\nNiebo dnia: ☽ w Byku\, od 23:27 w Bliźniętach · dzień korze
+ nia · dobry dzień na finanse\n\nUwaga: Świeca w oknie tylko pod nadzo
+ rem.\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Słońce rodzi się na nowo
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-22@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:🌿 Kutia · pokarm dla żywych i umarłych
+DESCRIPTION:Kutia z pszenicy\, maku\, miodu i orzechów to potrawa wschodni
+ ch kresów i dusz. Na Wigilię jej łyżkę zostawiano na noc przodkom\,
+  a czasem rzucano kutię pod sufit. Jeśli się przykleiła\, wróżyło
+  to urodzaj i roje pszczół. Każde ziarno w niej to obietnica płodno
+ ści. Jeść ją znaczy dzielić stół z całym rodem.\n\nNa dziś: Nam
+ ocz na noc szklankę pszenicy\, potem ugotuj do miękkości.\n\nSzept Ja
+ gi: „Gdy jesz to\, co jedli twoi przodkowie\, siadają obok ciebie.”
+ \n\nNiebo dnia: ☽ w Bliźniętach · dzień kwiatu · dobry dzień na 
+ rozmowy\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Kutia · pokarm dla żywych i umarłych
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-23@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:🌿 Siano i puste miejsce · siano\, snop i puste krzesło
+DESCRIPTION:Pod wigilijny obrus kładzie się siano\, na pamiątkę żłób
+ ka i na urodzaj. W kącie izby stawiano snop zboża\, na wschodzie zwany
+  diduchem\, czyli dziadem\, domem duchów przodków. Przy stole zostawia
+ no wolne nakrycie: dla zbłąkanego wędrowca albo dla tych\, którzy od
+ eszli. Przygotuj dziś miejsce dla tego\, kogo ci brakuje.\n\nNa dziś: 
+ Kup albo przygotuj trochę siana na jutro.\n\nSzept Jagi: „Puste krzes
+ ło przy stole też jest gościem.”\n\nNiebo dnia: ☽ w Bliźniętach
+ \, od 22:58 w Raku · dzień kwiatu · dobry dzień na rozmowy\n\nPełna
+  kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Siano i puste miejsce · siano\, snop i puste krzesło
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-24@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:🌿 Noc\, w której mówią zwierzęta
+DESCRIPTION:Kiedy na niebie zapali się pierwsza gwiazda\, zaczyna się wie
+ czerza. Łamie się opłatek\, kosztuje każdej potrawy\, by niczego nie
+  zabrakło w nowym roku. Opłatek zanosi się też zwierzętom. O półn
+ ocy\, mówią\, przemawiają ludzkim głosem\, ale podsłuchiwać ich ni
+ e wolno. Dziś także pełnia: Księżyc i gwiazdy czuwają razem z tob
+ ą.\n\nNa dziś: Wyjdź przed kolacją i poszukaj pierwszej gwiazdy.\n\n
+ Szept Jagi: „Niektóre cuda dzieją się tylko wtedy\, gdy nikt nie po
+ dsłuchuje.”\n\nNiebo dnia: ☽ w Raku · dzień liścia · dobry dzie
+ ń na dom\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary
+ .
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Noc\, w której mówią zwierzęta
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-25@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:🌿 Kolędnicy z gwiazdą · turoń\, gwiazda i kolędnicy
+DESCRIPTION:Od dziś po wsiach chodzą kolędnicy z gwiazdą i szopką. Wś
+ ród nich turoń: kudłata\, rogata bestia\, która kłapie paszczą\, s
+ traszy dziewczęta\, pada martwa i zaraz ożywa. W tej zabawie kryje si
+ ę bardzo stara opowieść o śmierci starego roku i narodzinach nowego.
+  Śmiech i strach zawsze chodziły razem przez zimę.\n\nNa dziś: Zaśp
+ iewaj dziś choć jedną kolędę\, choćby półgłosem.\n\nSzept Jagi:
+  „Co umiera ze śmiechem\, odradza się szybciej.”\n\nNiebo dnia: 
+ ☽ w Raku\, od 22:12 we Lwie · dzień liścia · dobry dzień na dom\n
+ \nPełna kartka\, Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Kolędnicy z gwiazdą · turoń\, gwiazda i kolędnicy
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-26@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:🌿 Obsypywanie owsem · ziarno rzucone na szczęście
+DESCRIPTION:W dzień świętego Szczepana świat obsypywał się owsem: w k
+ ościele\, w domach\, na drodze. Ziarno rzucone na człowieka przynosił
+ o urodzaj i płodność. Tego dnia służba mogła odejść od gospodarz
+ a albo zgodzić się na kolejny rok. Szczepan to święto wolnego wyboru
+ . Pomyśl\, komu w tym roku przestaniesz służyć.\n\nNa dziś: Weź ga
+ rść ziaren i rozsyp je ptakom.\n\nSzept Jagi: „Wolność zaczyna si
+ ę od jednego „nie” powiedzianego spokojnie.”\n\nNiebo dnia: ☽ w
+ e Lwie · dzień owocu · dobry dzień na twórczość\n\nPełna kartka\
+ , Księga i niebo dnia: w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Obsypywanie owsem · ziarno rzucone na szczęście
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-27@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:🌿 Wino świętego Jana · kielich\, który chroni
+DESCRIPTION:W dzień świętego Jana święcono wino. Legenda mówi\, że J
+ an wypił zatrute wino i nic mu się nie stało. Dlatego święcone wino
+  miało chronić przed trucizną\, chorobą i urokiem. Dawano je chorym\
+ , dolewano do beczek\, kropiono nim pola. Wznieś dziś kielich\, choćb
+ y z wodą\, za zdrowie tych\, których kochasz.\n\nNa dziś: Wznieś dzi
+ ś toast za zdrowie bliskich\, choćby wodą lub sokiem.\n\nSzept Jagi: 
+ „Toast to modlitwa\, którą wypowiada się z uśmiechem.”\n\nNiebo 
+ dnia: ☽ we Lwie\, od 23:12 w Pannie · dzień owocu · dobry dzień na
+  twórczość\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czary
+ mary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Wino świętego Jana · kielich\, który chroni
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-28@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:🌿 Wigilijne siano · źdźbło\, które zna przyszłość
+DESCRIPTION:Siano spod wigilijnego obrusa nie szło do śmieci. Dostawały 
+ je zwierzęta\, by były zdrowe\, a część trafiała do kurzych gniazd
+ . Z wyciągniętego źdźbła czytano los: długie i zielone wróżyło 
+ dobry rok\, krótkie i pożółkłe trudniejszy. W Młodzianki dzieci sm
+ agano rózgą\, by przeszła na nie siła rośliny i zdrowie.\n\nNa dzi
+ ś: Jeśli zostało ci siano\, wyciągnij jedno źdźbło i przyjrzyj si
+ ę mu.\n\nSzept Jagi: „Los nie siedzi w źdźble. Ale źdźbło przypo
+ mina\, że go masz.”\n\nNiebo dnia: ☽ w Pannie · dzień korzenia ·
+  dobry dzień na porządki\n\nPełna kartka\, Księga i niebo dnia: w ap
+ likacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Wigilijne siano · źdźbło\, które zna przyszłość
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-29@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:🌿 Polewka piwna · śniadanie na mróz
+DESCRIPTION:Zanim kawa dotarła do Polski\, zimowy dzień zaczynano od pole
+ wki piwnej: grzanego piwa z żółtkiem\, śmietaną i kminkiem\, z kost
+ kami twarogu albo chleba. Jadali ją chłopi i szlachta. Rozgrzewała pr
+ zed pracą w mroźnym obejściu. Dziś to ciekawostka\, ale przypomina\,
+  że każde pokolenie miało swój sposób na ciemne poranki.\n\nNa dzi
+ ś: Podgrzej szklankę jasnego piwa z łyżeczką miodu i szczyptą kmin
+ ku.\n\nSzept Jagi: „Każde pokolenie ma swój napój na ciemne poranki
+ . Znajdź swój.”\n\nNiebo dnia: ☽ w Pannie · dzień korzenia · do
+ bry dzień na porządki\n\nUwaga: Zawiera alkohol. Nie dla dzieci\, kobi
+ et w ciąży i kierowców.\n\nPełna kartka\, Księga i niebo dnia: w ap
+ likacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Polewka piwna · śniadanie na mróz
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-30@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:🌿 Rachunek roku · rachunek\, który zamyka rok
+DESCRIPTION:Dziś wieczorem ostatnia kwadra. Księżyc maleje razem z końc
+ zącym się rokiem. To dobra chwila\, by usiąść i policzyć\, co się
+  wydarzyło\, bez wyroków i bez upiększania. Co udało się zebrać\, 
+ co trzeba było oddać\, czego nauczył cię ten rok\, choć wcale o to 
+ nie prosiłaś. Spisany rok przestaje cię gonić.\n\nNa dziś: Zapisz t
+ rzy rzeczy\, z których jesteś dumna w tym roku.\n\nSzept Jagi: „Rok\
+ , który zrozumiesz\, nie będzie cię już straszył.”\n\nNiebo dnia:
+  ☽ w Pannie do 03:26\, potem w Wadze · dzień kwiatu · dobry dzień 
+ na rozmowy o związku\n\nUwaga: Palenie kartek tylko w bezpiecznym miejs
+ cu\, np. w zlewie lub kominku.\n\nPełna kartka\, Księga i niebo dnia: 
+ w aplikacji Czarymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Rachunek roku · rachunek\, który zamyka rok
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2026-12-31@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:🌿 Psoty sylwestrowe · hałas na odejście starego roku
+DESCRIPTION:W noc sylwestrową młodzi płatali figle: zdejmowali bramy z z
+ awiasów\, wynosili wozy na dachy stodół\, zatykali kominy. Strzelano 
+ z batów i bito w garnki. Wierzono\, że zgiełk płoszy złe moce\, kt
+ óre czają się na przełomie roku. Dzisiejsze fajerwerki są dalekim e
+ chem tego zwyczaju. Pożegnaj stary rok głośno\, a przywitaj nowy cich
+ o.\n\nNa dziś: O północy zrób trochę hałasu: dzwonek\, garnek\, ś
+ miech.\n\nSzept Jagi: „Stary rok żegnaj śmiechem\, nowy witaj ciszą
+ .”\n\nNiebo dnia: ☽ w Wadze · dzień kwiatu · dobry dzień na rozm
+ owy o związku\n\nPełna kartka\, Księga i niebo dnia: w aplikacji Czar
+ ymary.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🌿 Psoty sylwestrowe · hałas na odejście starego roku
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jaga-2027-zapis@czaromarownik
+DTSTAMP:20261103T205722Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:✨ Rok 2027 Czaromarownika już się warzy
+DESCRIPTION:Wersja próbna dobiegła końca. Otwórz aplikację Czarymary i
+  zostaw e-mail na ostatniej kartce\, a Jaga da znać o premierze roku 20
+ 27.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:✨ Rok 2027 Czaromarownika już się warzy
+TRIGGER;RELATED=START:PT8H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
