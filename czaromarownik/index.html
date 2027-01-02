@@ -308,6 +308,18 @@
   .langsw{position:fixed; top:calc(8px + env(safe-area-inset-top)); right:10px; z-index:55; background:rgba(20,13,8,.6); display:flex; gap:0; width:max-content; border:1px solid rgba(201,160,106,.45); border-radius:16px; overflow:hidden}
   .langsw button{background:none; border:none; color:#efe2c6; font:600 12px 'Lora',Georgia,serif; padding:4px 11px; cursor:pointer; opacity:.65}
   .langsw button.on{background:rgba(201,160,106,.25); color:#f3d9a2; opacity:1}
+
+  /* === przewracanie jak w zdzieraku: kartka unosi się na zawiasie u góry === */
+  .stack{perspective:2200px !important}
+  .sheet{transform-origin:50% 0 !important; transition:none !important}
+  .sheet.flipped{transform:none !important}
+  .sheet .back{transform:none !important; visibility:hidden}
+  .sheet.flipped .back{visibility:visible}
+  .sheet.flipped .front{visibility:hidden}
+  .sheet .shade{position:absolute; inset:0; pointer-events:none; opacity:0; border-radius:3px;
+    background:linear-gradient(to bottom, rgba(60,40,20,.05), rgba(40,25,10,.45)); z-index:5}
+  .stub{position:fixed; z-index:60; pointer-events:none; background:url(img/ramki/papier.jpg) center/cover #f1e4cb;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 </style>
 </head>
 <body>
@@ -638,7 +650,7 @@ function renderSheet(i){
      <div class="hint">${U('hint')}</div>
    </div>
    <div class="face back ${(mini||x.img)?'hasmini':''}"><img class="band btop" src="img/ramki/${SEASON(x.d)}_gora.webp" alt="">${x.img?`<img class="photo" src="${x.img}" alt="" loading="lazy">`:(mini?`<div class="mini">${ILL[BOOK[x.d].ill]}</div>`:'')}${back}<img class="band bbot" src="img/ramki/${SEASON(x.d)}_dol.webp" alt=""></div>`;
-  el.addEventListener('click',e=>{ if(noClick){noClick=false;return;} const bb=e.target.closest('.bookbtn'); if(bb){ e.stopPropagation(); openBook(bb.dataset.d); return;} if(!el.classList.contains('torn')) el.classList.toggle('flipped'); });
+  el.addEventListener('click',e=>{ if(noClick){noClick=false;return;} const bb=e.target.closest('.bookbtn'); if(bb){ e.stopPropagation(); openBook(bb.dataset.d); return;} if(!el.classList.contains('torn')) flipSheet(el); });
   return el;
 }
 const _t=new Date(); const todayISO=`${_t.getFullYear()}-${String(_t.getMonth()+1).padStart(2,'0')}-${String(_t.getDate()).padStart(2,'0')}`;
@@ -665,7 +677,7 @@ const ui=()=>{ if(typeof busy!=='undefined' && busy) return;
   const j=document.getElementById('jump'); if(j && cur) j.value=x.d;
 };
 document.getElementById('prev').onclick=()=>{ if(idx>0 && !busy){ idx--; mount(); } };
-document.getElementById('flip').onclick=()=>{ if(cur) cur.classList.toggle('flipped'); };
+document.getElementById('flip').onclick=()=>{ if(cur) flipSheet(cur); };
 // ================== TEAR → CRUMPLE → CAULDRON ==================
 const fx=document.getElementById('fx');
 const caul=document.getElementById('cauldron');
@@ -727,6 +739,41 @@ function arc(x0,y0,x1,y1,h,steps=24,spin=720){
   return kf;
 }
 
+
+// ================== PRZEWRACANIE W GÓRĘ (zawias u góry) ==================
+let flipping=false;
+function shadeOf(el){ let sh=el.querySelector(':scope > .shade'); if(!sh){ sh=document.createElement('div'); sh.className='shade'; el.appendChild(sh);} return sh; }
+async function flipSheet(el){
+  if(flipping || (typeof busy!=='undefined' && busy)) return; flipping=true;
+  const sh=shadeOf(el);
+  const up=[{transform:'rotateX(0deg)'},{transform:'rotateX(-38deg) skewX(-1.5deg)',offset:.55},{transform:'rotateX(-84deg) skewX(-2.5deg)'}];
+  sh.animate([{opacity:0},{opacity:.9}],{duration:300,easing:'ease-in',fill:'forwards'});
+  await el.animate(up,{duration:300,easing:'cubic-bezier(.45,.05,.7,.4)'}).finished;
+  el.classList.toggle('flipped');
+  if(el.classList.contains('flipped')){ const b=el.querySelector('.back'); if(b) b.scrollTop=0; }
+  sh.animate([{opacity:.9},{opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'});
+  await el.animate([{transform:'rotateX(-84deg) skewX(2.5deg)'},{transform:'rotateX(-20deg) skewX(.8deg)',offset:.55},{transform:'rotateX(3deg)',offset:.85},{transform:'rotateX(0deg)'}],{duration:480,easing:'cubic-bezier(.2,.6,.3,1)'}).finished;
+  flipping=false;
+}
+// ================== DŹWIĘK I DRGANIE ZRYWANIA ==================
+let _ac=null;
+function ripSound(){
+  try{
+    _ac=_ac||new (window.AudioContext||window.webkitAudioContext)(); const ac=_ac; if(ac.state==='suspended') ac.resume();
+    const dur=.42, n=Math.floor(ac.sampleRate*dur), buf=ac.createBuffer(1,n,ac.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<n;i++){ const t=i/n; const crackle=Math.random()<.5?1:(.25+Math.random()*.5); const env=Math.min(1,t*14)*Math.pow(1-t,1.6)*(0.6+0.4*Math.sin(t*90)); d[i]=(Math.random()*2-1)*crackle*env; }
+    const src=ac.createBufferSource(); src.buffer=buf;
+    const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.setValueAtTime(1800,ac.currentTime); bp.frequency.linearRampToValueAtTime(3600,ac.currentTime+dur); bp.Q.value=.9;
+    const hp=ac.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=500;
+    const g=ac.createGain(); g.gain.value=.55;
+    src.connect(bp).connect(hp).connect(g).connect(ac.destination); src.start();
+  }catch(_){}
+  try{ navigator.vibrate && navigator.vibrate([8,25,14,18,10,30,22]); }catch(_){}
+}
+function jagged(n,amp,top){ // poszarpana krawędź: punkty clip-path
+  const pts=[]; for(let i=0;i<=n;i++){ const x=(i/n*100).toFixed(2); const y=(Math.random()*amp).toFixed(1); pts.push(top?`${x}% ${y}px`:`${x}% calc(100% - ${y}px)`); } return pts;
+}
+
 async function tearAndToss(){
   if(busy || !cur) return;
   busy=true; setButtons(true);
@@ -735,31 +782,44 @@ async function tearAndToss(){
   await wait(sheet.classList.contains('flipped')?0:10);
   // 1) tug on the perforation
   await anim(sheet,[{transform:'rotate(0)'},{transform:'rotate(-1.5deg) translateY(4px)'},{transform:'rotate(1.2deg) translateY(2px)'},{transform:'rotate(-2deg) translateY(6px)'},{transform:'rotate(0) translateY(0)'}],{duration:450,easing:'ease-in-out',fill:'none'});
-  // 2) rip: lift and swing out
+  // 2) rip: kartka odrywa się od perforacji — od lewego rogu do prawego
   const r=sheet.getBoundingClientRect();
+  const DX=-16, DY=34;                       // gdzie kartka ląduje po oderwaniu
   const cx=r.left+r.width/2, cy=r.top+r.height/2;
-  // little paper scraps stay at the perforation
-  for(let i=0;i<6;i++){const sc=document.createElement('div'); sc.className='scrap'; const w=8+Math.random()*16;
-    sc.style.width=w+'px'; sc.style.height=(4+Math.random()*4)+'px'; sc.style.left=(r.left+Math.random()*r.width)+'px'; sc.style.top=(r.top+2)+'px'; fx.appendChild(sc);
-    anim(sc,[{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${(Math.random()-.5)*60}px,${180+Math.random()*120}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1300,easing:'ease-in'}).then(()=>sc.remove());}
-  await anim(sheet,[{transform:'translate(0,0) rotate(0)'},{transform:'translate(10px,-40px) rotate(-8deg)'}],{duration:260,easing:'cubic-bezier(.3,1.4,.6,1)'});
-  // 3) crumple: squish sheet into a ball while a ball fades in at its centre
+  // pasek papieru zostaje pod klipsem (postrzępiony dół)
+  const stub=document.createElement('div'); stub.className='stub';
+  stub.style.left=r.left+'px'; stub.style.top=r.top+'px'; stub.style.width=r.width+'px'; stub.style.height='16px';
+  stub.style.clipPath=`polygon(0 0, 100% 0, ${jagged(34,7,false).reverse().join(',')})`;
+  fx.appendChild(stub);
+  ripSound();
+  sheet.style.clipPath=`polygon(${jagged(34,7,true).join(',')}, 100% 100%, 0 100%)`;
+  // łza biegnie od lewej: lewy róg opada pierwszy, potem puszcza prawy
+  sheet.style.transformOrigin='100% 0';
+  await anim(sheet,[{transform:'rotate(0deg)'},{transform:'rotate(2.5deg) translateY(3px)',offset:.35},{transform:'rotate(4deg) translateY(6px)',offset:.6},{transform:'rotate(6.5deg) translateY(9px)'}],{duration:340,easing:'cubic-bezier(.5,0,.8,.6)'});
+  for(let k=0;k<9;k++){const sc=document.createElement('div'); sc.className='scrap'; const w=5+Math.random()*12;
+    sc.style.width=w+'px'; sc.style.height=(3+Math.random()*4)+'px'; sc.style.left=(r.left+r.width*(k/9)+Math.random()*20)+'px'; sc.style.top=(r.top+10)+'px'; fx.appendChild(sc);
+    anim(sc,[{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${(Math.random()-.5)*70}px,${200+Math.random()*140}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:1200+Math.random()*500,easing:'cubic-bezier(.3,0,.9,.7)'}).then(()=>sc.remove());}
+  await anim(sheet,[{transform:'rotate(6.5deg) translateY(9px)'},{transform:`translate(${DX}px,${DY}px) rotate(11deg)`}],{duration:220,easing:'cubic-bezier(.2,1.3,.5,1)'});
+  stub.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:1600,fill:'forwards'}).finished.then(()=>stub.remove());
+  // 3) zgniatanie w kulkę
+  const bx=cx+DX, by=cy+DY;
   const ball=document.createElement('div'); ball.className='ball'; ball.innerHTML=ballSVG(); fx.appendChild(ball);
   ball.style.left='0px'; ball.style.top='0px';
-  ball.animate([{transform:`translate(${cx+10}px,${cy-40}px) scale(3.2) rotate(0)`,opacity:0},{transform:`translate(${cx+10}px,${cy-40}px) scale(1) rotate(200deg)`,opacity:1}],{duration:520,fill:'forwards',easing:'ease-in'});
+  ball.animate([{transform:`translate(${bx}px,${by}px) scale(3.2) rotate(0)`,opacity:0},{transform:`translate(${bx}px,${by}px) scale(1) rotate(200deg)`,opacity:1}],{duration:520,fill:'forwards',easing:'ease-in'});
+  sheet.style.transformOrigin='50% 50%';
   await anim(sheet,[
-    {transform:'translate(10px,-40px) rotate(-8deg) scale(1,1)',opacity:1,filter:'brightness(1)'},
-    {transform:'translate(10px,-40px) rotate(14deg) scale(.7,.55) skewX(8deg)',opacity:1,filter:'brightness(.92)',offset:.35},
-    {transform:'translate(10px,-40px) rotate(-20deg) scale(.35,.42) skewY(-10deg)',opacity:.8,filter:'brightness(.85)',offset:.7},
-    {transform:'translate(10px,-40px) rotate(30deg) scale(.08)',opacity:0}],{duration:520,easing:'ease-in'});
-  sheet.classList.add('torn'); sheet.getAnimations().forEach(a=>a.cancel());
+    {transform:`translate(${DX}px,${DY}px) rotate(11deg) scale(1,1)`,opacity:1,filter:'brightness(1)'},
+    {transform:`translate(${DX}px,${DY}px) rotate(24deg) scale(.7,.55) skewX(8deg)`,opacity:1,filter:'brightness(.92)',offset:.35},
+    {transform:`translate(${DX}px,${DY}px) rotate(-14deg) scale(.35,.42) skewY(-10deg)`,opacity:.8,filter:'brightness(.85)',offset:.7},
+    {transform:`translate(${DX}px,${DY}px) rotate(40deg) scale(.08)`,opacity:0}],{duration:520,easing:'ease-in'});
+  sheet.classList.add('torn'); sheet.getAnimations().forEach(a=>a.cancel()); sheet.style.clipPath=''; sheet.style.transformOrigin='';
   advance();
   // 4) throw toward the cauldron
   const c=caul.getBoundingClientRect();
   const mx=c.left+c.width/2, my=c.top+c.height*0.22;
   throws++;
   const miss = (throws%4===3) || Math.random()<0.12;   // every ~4th throw misses
-  const x0=cx+10, y0=cy-40;
+  const x0=bx, y0=by;
   await anim(ball,[{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${x0+6}px,${y0+10}px) scale(1.05,.92)`}],{duration:160,easing:'ease-out'});
   if(!miss){
     await anim(ball,arc(x0+6,y0+10,mx,my-6,120,26,900),{duration:850,easing:'linear'});
@@ -819,7 +879,7 @@ stack.addEventListener('touchmove',e=>{
   if(!armed){ if(Math.abs(dy)>8||Math.abs(dx)>8){ moved=true; clearTimeout(holdT); } return; }
   e.preventDefault();
   dragDy=Math.max(0,dy);
-  const base=dragEl.classList.contains('flipped')?' rotateY(180deg)':'';
+  const base='';
   dragEl.style.transition='none';
   dragEl.style.transform=`translateY(${-dragDy}px) rotate(${-Math.min(dragDy/30,6)}deg)${base}`;
 },{passive:false});

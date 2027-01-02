@@ -1,5 +1,5 @@
 // Czaromarownik – service worker: działa offline po pierwszym otwarciu
-const VERSION = 'bj-demo-6';
+const VERSION = 'bj-demo-7';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png',
   './ill/bylica.jpg','./ill/czosnek.jpg','./ill/dzika_roza.jpg','./ill/dziurawiec.jpg','./ill/glog.jpg','./ill/jalowiec.jpg','./ill/kalina.jpg','./ill/konwalia.jpg','./ill/krwawnik.jpg','./ill/macierzanka.jpg','./ill/mak.jpg','./ill/melisa.jpg','./ill/mieta.jpg','./ill/mniszek.jpg','./ill/nagietek.jpg','./ill/pokrzywa.jpg','./ill/rumianek.jpg','./ill/szalwia.jpg','./ill/tatarak.jpg','./ill/wrzos.jpg','./img/drewno.jpg','./img/kot_siedzi.png','./img/kot_skok.png','./img/scena.jpg','./img/ramki/jesien_dol.webp','./img/ramki/jesien_gora.webp','./img/ramki/klips.webp','./img/ramki/ksiezyc.webp','./img/ramki/lato_dol.webp','./img/ramki/lato_gora.webp','./img/ramki/papier.jpg','./img/ramki/przerywnik.webp','./img/ramki/wiosna_dol.webp','./img/ramki/wiosna_gora.webp','./img/ramki/zima_dol.webp','./img/ramki/zima_gora.webp'];
